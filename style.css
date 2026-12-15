@@ -2279,6 +2279,30 @@ button {
   letter-spacing: 0.12em;
 }
 
+/* --- Method timeline: active step --- */
+.process-step__dot {
+  transition: transform var(--transition), box-shadow var(--transition);
+}
+
+.process-step.is-active .process-step__dot {
+  transform: scale(1.3);
+  box-shadow: 0 0 16px rgba(0, 112, 243, 0.9);
+}
+
+.process-step.is-active .process-step__number {
+  color: var(--accent);
+}
+
+/* --- Newsletter dateline --- */
+.newsletter__dateline {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+  margin: -24px auto 32px;
+}
+
 /* --- Orchestrator UI: responsive --- */
 @media (max-width: 1024px) {
   .hero__grid {

@@ -185,6 +185,16 @@
         });
       },
     });
+
+    // Method steps light up as you scroll past them
+    gsap.utils.toArray('.process-step').forEach((step) => {
+      ScrollTrigger.create({
+        trigger: step,
+        start: 'top 70%',
+        onEnter: () => step.classList.add('is-active'),
+        onLeaveBack: () => step.classList.remove('is-active'),
+      });
+    });
   } else {
     // No GSAP or reduced motion — show everything
     document.querySelectorAll('.reveal, .hero__eyebrow, .hero__headline, .hero__subheadline, .hero__ctas, .hero__visual, .hero__stats, .hero__scroll').forEach((el) => {
