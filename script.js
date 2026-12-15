@@ -400,10 +400,11 @@ function prefillForm(message) {
   if (!log) return;
 
   var LINES = [
-    { agent: 'haseeb', text: 'brief: automate client onboarding — no code by hand' },
-    { agent: 'cursor', text: 'drafting the workflow… 3 files changed' },
-    { agent: 'muse', text: 'reviewing… 2 issues found, fixing now' },
+    { agent: 'haseeb', text: 'brief: CRM follow-ups slipping — automate them' },
+    { agent: 'cursor', text: 'scaffolding the CRM… 4 files changed' },
+    { agent: 'muse', text: 'plan checks out — 1 edge case to fix' },
     { agent: 'n8n', text: 'wiring triggers… webhook live' },
+    { agent: 'haseeb', text: 'docker up — CRM and automations running' },
     { agent: 'grokbot', text: 'testing end to end… all green' },
     { agent: 'haseeb', text: 'shipped. logging it in public →' },
   ];
@@ -508,5 +509,74 @@ function prefillForm(message) {
     observer.observe(log);
   } else {
     setTimeout(typeLine, 800);
+  }
+})();
+
+// ---------- Live bits: scroll progress, animated counters, PKT clock ----------
+// Scroll progress bar, count-up stats, and a live Liaquat Pur clock so the
+// page keeps moving. Reduced motion: final values shown, no animation.
+(function () {
+  var reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  // Scroll progress
+  var progress = document.getElementById('scroll-progress');
+  function updateProgress() {
+    if (!progress) return;
+    var h = document.documentElement;
+    var max = h.scrollHeight - h.clientHeight;
+    var ratio = max > 0 ? h.scrollTop / max : 0;
+    progress.style.transform = 'scaleX(' + ratio + ')';
+  }
+  window.addEventListener('scroll', updateProgress, { passive: true });
+  window.addEventListener('resize', updateProgress);
+  updateProgress();
+
+  // Animated counters (.count elements with data-count + optional data-suffix)
+  var counters = document.querySelectorAll('.count');
+  function runCounter(el) {
+    var target = parseInt(el.getAttribute('data-count'), 10);
+    var suffix = el.getAttribute('data-suffix') || '';
+    if (isNaN(target)) return;
+    if (reduced) {
+      el.textContent = target + suffix;
+      return;
+    }
+    var start = null;
+    var duration = 1200;
+    function step(ts) {
+      if (!start) start = ts;
+      var p = Math.min((ts - start) / duration, 1);
+      var eased = 1 - Math.pow(1 - p, 3);
+      el.textContent = Math.round(target * eased) + suffix;
+      if (p < 1) requestAnimationFrame(step);
+    }
+    requestAnimationFrame(step);
+  }
+  if ('IntersectionObserver' in window) {
+    var seen = new WeakSet();
+    var observer = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        if (entry.isIntersecting && !seen.has(entry.target)) {
+          seen.add(entry.target);
+          runCounter(entry.target);
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.4 });
+    counters.forEach(function (el) { observer.observe(el); });
+  } else {
+    counters.forEach(runCounter);
+  }
+
+  // Live PKT clock (Asia/Karachi)
+  var clock = document.getElementById('pkt-clock');
+  if (clock) {
+    var fmt = new Intl.DateTimeFormat('en-GB', {
+      timeZone: 'Asia/Karachi',
+      hour: '2-digit', minute: '2-digit', second: '2-digit', hour12: false,
+    });
+    var tick = function () { clock.textContent = fmt.format(new Date()) + ' PKT'; };
+    tick();
+    setInterval(tick, 1000);
   }
 })();

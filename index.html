@@ -61,6 +61,8 @@
 
 <body>
 
+  <div class="scroll-progress" id="scroll-progress" aria-hidden="true"></div>
+
   <!-- ========== NAVBAR ========== -->
   <header class="navbar" id="navbar">
     <div class="container navbar__inner">
@@ -122,7 +124,7 @@
 
             <p class="hero__availability">
               <span class="hero__avail-dot"></span>
-              Currently: building AI automations for real businesses — night shift, 6 PM to 5 AM PKT
+              Currently: building AI automations for real businesses — night shift, 6 PM to 5 AM PKT · <span class="hero__clock" id="pkt-clock">--:--:-- PKT</span>
             </p>
           </div>
 
@@ -150,10 +152,11 @@
                 <span class="console__agent" data-agent="grokbot">grokbot</span>
               </div>
               <div class="console__log" id="console-log">
-                <p class="console__line"><span class="console__tag" data-agent="haseeb">haseeb</span><span class="console__text">brief: automate client onboarding — no code by hand</span></p>
-                <p class="console__line"><span class="console__tag">cursor</span><span class="console__text">drafting the workflow… 3 files changed</span></p>
-                <p class="console__line"><span class="console__tag">muse</span><span class="console__text">reviewing… 2 issues found, fixing now</span></p>
+                <p class="console__line"><span class="console__tag" data-agent="haseeb">haseeb</span><span class="console__text">brief: CRM follow-ups slipping — automate them</span></p>
+                <p class="console__line"><span class="console__tag">cursor</span><span class="console__text">scaffolding the CRM… 4 files changed</span></p>
+                <p class="console__line"><span class="console__tag">muse</span><span class="console__text">plan checks out — 1 edge case to fix</span></p>
                 <p class="console__line"><span class="console__tag">n8n</span><span class="console__text">wiring triggers… webhook live</span></p>
+                <p class="console__line"><span class="console__tag">haseeb</span><span class="console__text">docker up — CRM and automations running</span></p>
                 <p class="console__line"><span class="console__tag">grokbot</span><span class="console__text">testing end to end… all green</span></p>
                 <p class="console__line"><span class="console__tag" data-agent="haseeb">haseeb</span><span class="console__text">shipped. logging it in public →</span></p>
               </div>
@@ -163,17 +166,17 @@
 
         <div class="hero__stats">
           <div class="hero__stat">
-            <span class="hero__stat-value">5+ Apps</span>
+            <span class="hero__stat-value"><span class="count" data-count="5" data-suffix="+">5+</span> Apps</span>
             <span class="hero__stat-label">Shipped to Real Users</span>
           </div>
           <div class="hero__stat-divider" aria-hidden="true"></div>
           <div class="hero__stat">
-            <span class="hero__stat-value">5 Agents</span>
+            <span class="hero__stat-value"><span class="count" data-count="5">5</span> Agents</span>
             <span class="hero__stat-label">In the Orchestration Loop</span>
           </div>
           <div class="hero__stat-divider" aria-hidden="true"></div>
           <div class="hero__stat">
-            <span class="hero__stat-value">19</span>
+            <span class="hero__stat-value"><span class="count" data-count="19">19</span></span>
             <span class="hero__stat-label">Years Old, Self-Taught Builder</span>
           </div>
         </div>
@@ -216,7 +219,7 @@
     <section class="section" id="about">
       <div class="container">
         <p class="eyebrow">// WHO I AM</p>
-        <h2 class="section-title">A Builder from Pakistan.<br>Building in the Open.</h2>
+        <h2 class="section-title reveal">A Builder from Pakistan.<br>Building in the Open.</h2>
 
 
         <div class="about__grid">
@@ -282,7 +285,7 @@
     <section class="section" id="now">
       <div class="container">
         <p class="eyebrow">// RIGHT NOW</p>
-        <h2 class="section-title">What I'm Doing Now.</h2>
+        <h2 class="section-title reveal">What I'm Doing Now.</h2>
         <p class="section-subtext">Three things. That's the whole list.</p>
 
         <div class="services__grid">
@@ -379,7 +382,7 @@
     <section class="section" id="portfolio">
       <div class="container">
         <p class="eyebrow">// WORK</p>
-        <h2 class="section-title">Things I've Built.</h2>
+        <h2 class="section-title reveal">Things I've Built.</h2>
         <p class="section-subtext">Real apps, shipped to real users. The Flutter years — and the proof I can ship.</p>
 
         <div class="portfolio__list">
@@ -612,12 +615,12 @@
         <div class="portfolio__bottom">
           <div class="portfolio__bottom-stats">
             <div class="portfolio__bottom-stat">
-              <span class="portfolio__bottom-stat-value">5+</span>
+              <span class="portfolio__bottom-stat-value"><span class="count" data-count="5" data-suffix="+">5+</span></span>
               <span class="portfolio__bottom-stat-label">Apps Built</span>
             </div>
             <div class="portfolio__bottom-stat-divider"></div>
             <div class="portfolio__bottom-stat">
-              <span class="portfolio__bottom-stat-value">4</span>
+              <span class="portfolio__bottom-stat-value"><span class="count" data-count="4">4</span></span>
               <span class="portfolio__bottom-stat-label">Featured Here</span>
             </div>
           </div>
@@ -637,7 +640,7 @@
     <section class="section" id="method">
       <div class="container">
         <p class="eyebrow">// HOW I THINK</p>
-        <h2 class="section-title">My Operating System.</h2>
+        <h2 class="section-title reveal">My Operating System.</h2>
         <p class="section-subtext">Every decision goes through five steps, in this exact order. I learned it from
           Elon Musk — and it works.</p>
 
@@ -753,7 +756,7 @@
     <section class="section" id="newsletter">
       <div class="container" style="text-align: center;">
         <p class="eyebrow">// NEWSLETTER</p>
-        <h2 class="section-title">The Build Log, in Your Inbox.</h2>
+        <h2 class="section-title reveal">The Build Log, in Your Inbox.</h2>
         <p class="section-subtext" style="margin-left: auto; margin-right: auto;">One short email when I ship
           something worth reading. No spam, no fluff — just the raw log.</p>
         <p class="newsletter__dateline">Filed from Liaquat Pur — read by humans, written by one.</p>
@@ -789,7 +792,7 @@
     <section class="section" id="contact">
       <div class="container">
         <p class="eyebrow">// CONTACT</p>
-        <h2 class="section-title">Say Hello.</h2>
+        <h2 class="section-title reveal">Say Hello.</h2>
         <p class="section-subtext">Questions, ideas, or just want to talk shop? I read everything.</p>
 
         <div class="contact__grid">
