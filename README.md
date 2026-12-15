@@ -1,6 +1,6 @@
 # mrhaseebkhalid.com — Portfolio Website
 
-Personal portfolio for **Muhammad Haseeb Khalid** — Flutter MVP Developer. Built with pure HTML, CSS, and JavaScript. Deploys directly to GitHub Pages with no build step.
+Personal portfolio for **Muhammad Haseeb Khalid** — Generalist Builder & AI Orchestrator, Tech Lead at Automaxa. A personal-brand page, not a services pitch: who he is, what he's doing now, and where he's headed. Built with pure HTML, CSS, and JavaScript. Deploys directly to GitHub Pages with no build step.
 
 ## Quick Start
 
