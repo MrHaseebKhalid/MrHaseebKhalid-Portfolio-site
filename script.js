@@ -556,11 +556,19 @@ function prefillForm(message) {
     if (!progress) return;
     var h = document.documentElement;
     var max = h.scrollHeight - h.clientHeight;
-    var ratio = max > 0 ? h.scrollTop / max : 0;
-    progress.style.transform = 'scaleX(' + ratio + ')';
+    var scrolled = h.scrollTop || window.scrollY || 0;
+    var ratio = max > 0 ? scrolled / max : 0;
+    if (ratio < 0) ratio = 0;
+    if (ratio > 1) ratio = 1;
+    // Drive rendered width directly (not scaleX): the painted width is the
+    // progress, so it is visible even if transforms are ignored, and a
+    // cached old stylesheet's scaleX(0) cannot hide it.
+    progress.style.width = (ratio * 100).toFixed(2) + '%';
+    progress.style.transform = 'scaleX(1)';
   }
   window.addEventListener('scroll', updateProgress, { passive: true });
   window.addEventListener('resize', updateProgress);
+  window.addEventListener('load', updateProgress);
   updateProgress();
   } catch (e) {}
 

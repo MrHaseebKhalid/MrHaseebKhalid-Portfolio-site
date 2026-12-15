@@ -2819,12 +2819,16 @@ button {
   position: fixed;
   top: 0;
   left: 0;
-  z-index: 200;
-  width: 100%;
+  /* Above the fixed navbar (z-index 1000): the bar used to sit at z-index 200,
+     inside the navbar's 72px strip, so the navbar's opaque scrolled
+     background covered it on every scrolled position. Below the lightbox
+     (z-index 2000) so the modal still covers the page. */
+  z-index: 1100;
+  width: 0;
   height: 3px;
   background: linear-gradient(90deg, var(--accent), #22c55e);
-  transform: scaleX(0);
-  transform-origin: left;
+  box-shadow: 0 0 8px rgba(0, 112, 243, 0.55);
+  transform: none;
   pointer-events: none;
 }
 
