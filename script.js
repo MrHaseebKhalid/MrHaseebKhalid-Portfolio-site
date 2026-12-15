@@ -101,7 +101,7 @@
 
     // Set initial state FIRST before any animation runs
     gsap.set(
-      ['.hero__eyebrow', '.hero__trust', '.hero__headline', '.hero__subheadline', '.hero__ctas', '.hero__availability', '.hero__stats', '.hero__scroll'],
+      ['.hero__eyebrow', '.hero__trust', '.hero__headline', '.hero__subheadline', '.hero__ctas', '.hero__availability', '.hero__visual', '.hero__stats', '.hero__scroll'],
       { y: 28 }
     );
 
@@ -110,6 +110,7 @@
       .to('.hero__trust', { opacity: 1, y: 0, duration: 0.5 }, '-=0.3')
       .to('.hero__headline', { opacity: 1, y: 0, duration: 0.8 }, '-=0.3')
       .to('.hero__subheadline', { opacity: 1, y: 0, duration: 0.7 }, '-=0.4')
+      .to('.hero__visual', { opacity: 1, y: 0, duration: 0.7 }, '-=0.5')
       .to('.hero__ctas', { opacity: 1, y: 0, duration: 0.6 }, '-=0.3')
       .to('.hero__availability', { opacity: 1, y: 0, duration: 0.5 }, '-=0.2')
       .to('.hero__stats', { opacity: 1, y: 0, duration: 0.6 }, '-=0.2')
@@ -186,7 +187,7 @@
     });
   } else {
     // No GSAP or reduced motion — show everything
-    document.querySelectorAll('.reveal, .hero__eyebrow, .hero__headline, .hero__subheadline, .hero__ctas, .hero__stats, .hero__scroll').forEach((el) => {
+    document.querySelectorAll('.reveal, .hero__eyebrow, .hero__headline, .hero__subheadline, .hero__ctas, .hero__visual, .hero__stats, .hero__scroll').forEach((el) => {
       el.style.opacity = '1';
       el.style.transform = 'none';
     });
@@ -377,4 +378,125 @@ function prefillForm(message) {
     if (e.key === 'ArrowLeft') { index = (index - 1 + gallery.length) % gallery.length; update(); }
     if (e.key === 'ArrowRight') { index = (index + 1) % gallery.length; update(); }
   });
+})();
+
+// ---------- Orchestration console (live build log) ----------
+// Types the agent log line by line, in a loop. The agent chips
+// above the log light up while their agent is "working".
+// Reduced motion: the whole log is shown statically, no typing.
+(function () {
+  var log = document.getElementById('console-log');
+  var chips = document.querySelectorAll('#console-agents .console__agent');
+  if (!log) return;
+
+  var LINES = [
+    { agent: 'haseeb', text: 'brief: automate client onboarding — no code by hand' },
+    { agent: 'cursor', text: 'drafting the workflow… 3 files changed' },
+    { agent: 'muse', text: 'reviewing… 2 issues found, fixing now' },
+    { agent: 'n8n', text: 'wiring triggers… webhook live' },
+    { agent: 'grokbot', text: 'testing end to end… all green' },
+    { agent: 'haseeb', text: 'shipped. logging it in public →' },
+  ];
+  var MAX_LINES = 5;
+  var TYPE_MS = 18;
+  var LINE_PAUSE_MS = 450;
+  var LOOP_PAUSE_MS = 3200;
+
+  var reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  function tagHtml(agent) {
+    return '<span class="console__tag" data-agent="' + agent + '">' + agent + '</span>';
+  }
+
+  function setChip(agent, state) {
+    chips.forEach(function (chip) {
+      if (chip.dataset.agent !== agent) return;
+      chip.classList.toggle('is-live', state === 'live');
+      chip.classList.toggle('is-done', state === 'done');
+    });
+  }
+
+  function setAllChipsDone() {
+    chips.forEach(function (chip) {
+      chip.classList.remove('is-live');
+      chip.classList.add('is-done');
+    });
+  }
+
+  function clearChips() {
+    chips.forEach(function (chip) {
+      chip.classList.remove('is-live', 'is-done');
+    });
+  }
+
+  // Reduced motion: show the whole log, no typing.
+  if (reduced) {
+    log.innerHTML = LINES.map(function (line) {
+      return '<p class="console__line">' + tagHtml(line.agent) + '<span class="console__text">' + line.text + '</span></p>';
+    }).join('');
+    setAllChipsDone();
+    return;
+  }
+
+  var lineIndex = 0;
+
+  function typeLine() {
+    if (document.hidden) {
+      setTimeout(typeLine, 500);
+      return;
+    }
+    var line = LINES[lineIndex];
+    var p = document.createElement('p');
+    p.className = 'console__line';
+    p.innerHTML = tagHtml(line.agent) + '<span class="console__text"></span><span class="console__cursor"></span>';
+    log.appendChild(p);
+    while (log.children.length > MAX_LINES) {
+      log.removeChild(log.firstChild);
+    }
+    setChip(line.agent, 'live');
+    var textEl = p.querySelector('.console__text');
+    var i = 0;
+    (function typeChar() {
+      if (document.hidden) {
+        setTimeout(typeChar, 500);
+        return;
+      }
+      if (i <= line.text.length) {
+        textEl.textContent = line.text.slice(0, i);
+        i += 1;
+        setTimeout(typeChar, TYPE_MS);
+      } else {
+        var cursor = p.querySelector('.console__cursor');
+        if (cursor) cursor.remove();
+        setChip(line.agent, 'done');
+        lineIndex += 1;
+        if (lineIndex < LINES.length) {
+          setTimeout(typeLine, LINE_PAUSE_MS);
+        } else {
+          setTimeout(function () {
+            log.innerHTML = '';
+            clearChips();
+            lineIndex = 0;
+            setTimeout(typeLine, 600);
+          }, LOOP_PAUSE_MS);
+        }
+      }
+    })();
+  }
+
+  // Start once the console is near the viewport so the typing is seen.
+  log.innerHTML = '';
+  if ('IntersectionObserver' in window) {
+    var started = false;
+    var observer = new IntersectionObserver(function (entries) {
+      if (entries[0].isIntersecting && !started) {
+        started = true;
+        observer.disconnect();
+        setTimeout(typeLine, 800);
+      }
+    }, { threshold: 0.2 });
+    observer.observe(log);
+  } else {
+    setTimeout(typeLine, 800);
+  }
 })();

@@ -36,7 +36,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link
-    href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..60,700;12..60,800&family=DM+Sans:ital,wght@0,400;0,500;1,400&display=swap"
+    href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..60,700;12..60,800&family=DM+Sans:ital,wght@0,400;0,500;1,400&family=JetBrains+Mono:wght@400;500;600&display=swap"
     rel="stylesheet">
 
 
@@ -95,33 +95,71 @@
       <div class="hero__glow" aria-hidden="true"></div>
 
       <div class="container hero__content">
-        <p class="eyebrow hero__eyebrow">// GENERALIST BUILDER &amp; AI ORCHESTRATOR</p>
+        <div class="hero__grid">
+          <div class="hero__copy">
+            <p class="eyebrow hero__eyebrow">// GENERALIST BUILDER &amp; AI ORCHESTRATOR</p>
 
-        <div class="hero__trust">
-          <span class="hero__trust-dot"></span>
-          <span>Building AI systems for real businesses, in public</span>
+            <div class="hero__trust">
+              <span class="hero__trust-dot"></span>
+              <span>Building AI systems for real businesses, in public</span>
+            </div>
+
+            <h1 class="hero__headline">
+              I used to write the code.<br>
+              <span class="text-accent">Now I direct the AI that does.</span>
+            </h1>
+
+            <p class="hero__subheadline">
+              I'm Haseeb Khalid, 19, from Pakistan. Tech lead at Automaxa, a UK B2B AI automation
+              agency. I build apps, systems, and AI products — and I'm working toward my own
+              startup and Y Combinator.
+            </p>
+
+            <div class="hero__ctas">
+              <a href="#portfolio" class="btn btn--primary">See What I've Built →</a>
+              <a href="#newsletter" class="btn btn--outline">Follow the Journey</a>
+            </div>
+
+            <p class="hero__availability">
+              <span class="hero__avail-dot"></span>
+              Currently: Tech Lead @ Automaxa — B2B AI automations for UK clients
+            </p>
+          </div>
+
+          <div class="hero__visual">
+            <figure class="hero__portrait">
+              <img src="./assets/haseeb-photo-portrait.svg" alt="Haseeb Khalid" width="900" height="1200" fetchpriority="high">
+              <figcaption class="hero__portrait-status">
+                <span class="hero__portrait-dot" aria-hidden="true"></span>
+                ON SHIFT — DIRECTING AGENTS
+              </figcaption>
+              <span class="hero__portrait-caption">HASEEB KHALID — LIAQUAT PUR, PAKISTAN</span>
+            </figure>
+
+            <div class="console" id="console" aria-label="Live orchestration log">
+              <div class="console__head">
+                <span class="console__dots" aria-hidden="true"><i></i><i></i><i></i></span>
+                <span class="console__title">orchestration — live</span>
+                <span class="console__live"><span class="console__live-dot" aria-hidden="true"></span>LIVE</span>
+              </div>
+              <div class="console__agents" id="console-agents">
+                <span class="console__agent" data-agent="haseeb">haseeb</span>
+                <span class="console__agent" data-agent="cursor">cursor</span>
+                <span class="console__agent" data-agent="muse">muse</span>
+                <span class="console__agent" data-agent="n8n">n8n</span>
+                <span class="console__agent" data-agent="grokbot">grokbot</span>
+              </div>
+              <div class="console__log" id="console-log">
+                <p class="console__line"><span class="console__tag" data-agent="haseeb">haseeb</span><span class="console__text">brief: automate client onboarding — no code by hand</span></p>
+                <p class="console__line"><span class="console__tag">cursor</span><span class="console__text">drafting the workflow… 3 files changed</span></p>
+                <p class="console__line"><span class="console__tag">muse</span><span class="console__text">reviewing… 2 issues found, fixing now</span></p>
+                <p class="console__line"><span class="console__tag">n8n</span><span class="console__text">wiring triggers… webhook live</span></p>
+                <p class="console__line"><span class="console__tag">grokbot</span><span class="console__text">testing end to end… all green</span></p>
+                <p class="console__line"><span class="console__tag" data-agent="haseeb">haseeb</span><span class="console__text">shipped. logging it in public →</span></p>
+              </div>
+            </div>
+          </div>
         </div>
-
-        <h1 class="hero__headline">
-          I used to write the code.<br>
-          <span class="text-accent">Now I direct the AI that does.</span>
-        </h1>
-
-        <p class="hero__subheadline">
-          I'm Haseeb Khalid, 19, from Pakistan. Tech lead at Automaxa, a UK B2B AI automation
-          agency. I build apps, systems, and AI products — and I'm working toward my own
-          startup and Y Combinator.
-        </p>
-
-        <div class="hero__ctas">
-          <a href="#portfolio" class="btn btn--primary">See What I've Built →</a>
-          <a href="#newsletter" class="btn btn--outline">Follow the Journey</a>
-        </div>
-
-        <p class="hero__availability">
-          <span class="hero__avail-dot"></span>
-          Currently: Tech Lead @ Automaxa — B2B AI automations for UK clients
-        </p>
 
         <div class="hero__stats">
           <div class="hero__stat">
