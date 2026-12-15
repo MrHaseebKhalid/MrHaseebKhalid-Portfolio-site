@@ -92,8 +92,25 @@
   // ---------- GSAP Animations ----------
   const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-  if (typeof gsap !== 'undefined' && !prefersReducedMotion) {
-    gsap.registerPlugin(ScrollTrigger);
+  // Fallback: show everything if GSAP is missing, reduced motion is on,
+  // or any animation step throws — content must never stay hidden.
+  function showAllAnimated() {
+    document.querySelectorAll('.reveal, .hero__eyebrow, .hero__trust, .hero__headline, .hero__subheadline, .hero__ctas, .hero__availability, .hero__visual, .hero__stats, .hero__scroll').forEach((el) => {
+      el.style.opacity = '1';
+      el.style.transform = 'none';
+    });
+  }
+
+  // ScrollTrigger is a separate CDN file: it can fail while GSAP loads.
+  // Registering an undefined plugin used to throw here and abort the whole
+  // script (clock, counters, console, progress all dead). Guard it, and
+  // isolate any animation failure so it can never kill the rest of the page.
+  const hasGSAP = typeof gsap !== 'undefined' && !prefersReducedMotion;
+  const hasScrollTrigger = hasGSAP && typeof ScrollTrigger !== 'undefined';
+
+  if (hasGSAP) {
+    try {
+      if (hasScrollTrigger) gsap.registerPlugin(ScrollTrigger);
 
     // Hero entrance
     const heroTl = gsap.timeline({ defaults: { ease: 'power3.out' } });
@@ -118,8 +135,9 @@
 
 
 
-    // Section reveals — excludes elements handled individually by ScrollTrigger.batch below,
-    // so no element gets animated by two competing tweens at once
+    // Section reveals — ScrollTrigger only. Without it, show the sections
+    // at once instead of leaving them hidden at opacity 0.
+    if (hasScrollTrigger) {
     gsap.utils.toArray('.reveal').forEach((el) => {
       if (
         el.closest('.services__grid') ||
@@ -195,12 +213,18 @@
         onLeaveBack: () => step.classList.remove('is-active'),
       });
     });
+    } else {
+      document.querySelectorAll('.reveal').forEach((el) => {
+        el.style.opacity = '1';
+        el.style.transform = 'none';
+      });
+    }
+    } catch (e) {
+      showAllAnimated();
+    }
   } else {
     // No GSAP or reduced motion — show everything
-    document.querySelectorAll('.reveal, .hero__eyebrow, .hero__trust, .hero__headline, .hero__subheadline, .hero__ctas, .hero__availability, .hero__visual, .hero__stats, .hero__scroll').forEach((el) => {
-      el.style.opacity = '1';
-      el.style.transform = 'none';
-    });
+    showAllAnimated();
   }
 
   // ---------- Form submit feedback (optional UX) ----------
@@ -246,6 +270,7 @@ function prefillForm(message) {
 
 // ---------- Lightbox ----------
 (function () {
+  try {
   const lightbox = document.getElementById('lightbox');
   if (!lightbox) return;
 
@@ -388,6 +413,7 @@ function prefillForm(message) {
     if (e.key === 'ArrowLeft') { index = (index - 1 + gallery.length) % gallery.length; update(); }
     if (e.key === 'ArrowRight') { index = (index + 1) % gallery.length; update(); }
   });
+  } catch (e) { /* lightbox is optional — never block the rest of the page */ }
 })();
 
 // ---------- Orchestration console (live build log) ----------
@@ -395,6 +421,7 @@ function prefillForm(message) {
 // above the log light up while their agent is "working".
 // Reduced motion: the whole log is shown statically, no typing.
 (function () {
+  try {
   var log = document.getElementById('console-log');
   var chips = document.querySelectorAll('#console-agents .console__agent');
   if (!log) return;
@@ -496,6 +523,9 @@ function prefillForm(message) {
   }
 
   // Start once the console is near the viewport so the typing is seen.
+  // rootMargin: the log sits just below the fold at laptop height
+  // (y ~860 at 794px tall), so a plain threshold never fires on load and
+  // the console sat empty until the visitor scrolled.
   log.innerHTML = '';
   if ('IntersectionObserver' in window) {
     var started = false;
@@ -505,11 +535,12 @@ function prefillForm(message) {
         observer.disconnect();
         setTimeout(typeLine, 800);
       }
-    }, { threshold: 0.2 });
+    }, { threshold: 0.2, rootMargin: '0px 0px 300px 0px' });
     observer.observe(log);
   } else {
     setTimeout(typeLine, 800);
   }
+  } catch (e) { /* console stays as the static HTML log — never block the rest */ }
 })();
 
 // ---------- Live bits: scroll progress, animated counters, PKT clock ----------
@@ -518,7 +549,8 @@ function prefillForm(message) {
 (function () {
   var reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-  // Scroll progress
+  // Scroll progress — isolated: a failure here must not kill counters/clock.
+  try {
   var progress = document.getElementById('scroll-progress');
   function updateProgress() {
     if (!progress) return;
@@ -530,8 +562,10 @@ function prefillForm(message) {
   window.addEventListener('scroll', updateProgress, { passive: true });
   window.addEventListener('resize', updateProgress);
   updateProgress();
+  } catch (e) {}
 
   // Animated counters (.count elements with data-count + optional data-suffix)
+  try {
   var counters = document.querySelectorAll('.count');
   function runCounter(el) {
     var target = parseInt(el.getAttribute('data-count'), 10);
@@ -552,8 +586,17 @@ function prefillForm(message) {
     }
     requestAnimationFrame(step);
   }
+  // Hero stats sit below the fold at laptop height (y ~1050 at 794px tall),
+  // so an IntersectionObserver alone never fires on load and the count-up is
+  // never seen. Start those on load, after a beat so the motion is visible;
+  // every other counter still animates when scrolled into view.
+  var seen = new WeakSet();
+  var heroCounters = document.querySelectorAll('.hero__stats .count');
+  heroCounters.forEach(function (el) {
+    seen.add(el);
+    setTimeout(function () { runCounter(el); }, 600);
+  });
   if ('IntersectionObserver' in window) {
-    var seen = new WeakSet();
     var observer = new IntersectionObserver(function (entries) {
       entries.forEach(function (entry) {
         if (entry.isIntersecting && !seen.has(entry.target)) {
@@ -563,20 +606,38 @@ function prefillForm(message) {
         }
       });
     }, { threshold: 0.4 });
-    counters.forEach(function (el) { observer.observe(el); });
+    counters.forEach(function (el) { if (!seen.has(el)) observer.observe(el); });
   } else {
-    counters.forEach(runCounter);
+    counters.forEach(function (el) { if (!seen.has(el)) runCounter(el); });
   }
+  } catch (e) {}
 
-  // Live PKT clock (Asia/Karachi)
+  // Live PKT clock (Asia/Karachi) — isolated, with a manual UTC+5 fallback:
+  // some browsers (minimal-ICU builds) throw on the timeZone option, which
+  // used to leave the clock stuck at "--:--:--" forever.
+  try {
   var clock = document.getElementById('pkt-clock');
   if (clock) {
-    var fmt = new Intl.DateTimeFormat('en-GB', {
-      timeZone: 'Asia/Karachi',
-      hour: '2-digit', minute: '2-digit', second: '2-digit', hour12: false,
-    });
-    var tick = function () { clock.textContent = fmt.format(new Date()) + ' PKT'; };
+    var fmt = null;
+    try {
+      fmt = new Intl.DateTimeFormat('en-GB', {
+        timeZone: 'Asia/Karachi',
+        hour: '2-digit', minute: '2-digit', second: '2-digit', hourCycle: 'h23',
+      });
+      fmt.format(new Date());
+    } catch (e) { fmt = null; }
+    var pad2 = function (n) { return (n < 10 ? '0' : '') + n; };
+    var tick = function () {
+      var now = new Date();
+      if (fmt) {
+        clock.textContent = fmt.format(now) + ' PKT';
+      } else {
+        var pkt = new Date(now.getTime() + (now.getTimezoneOffset() + 300) * 60000);
+        clock.textContent = pad2(pkt.getHours()) + ':' + pad2(pkt.getMinutes()) + ':' + pad2(pkt.getSeconds()) + ' PKT';
+      }
+    };
     tick();
     setInterval(tick, 1000);
   }
+  } catch (e) {}
 })();

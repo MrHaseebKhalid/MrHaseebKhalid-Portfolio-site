@@ -575,9 +575,10 @@ button {
   color: var(--text-muted);
   margin-top: -40px;
   margin-bottom: 48px;
-  display: flex;
-  align-items: center;
-  gap: 8px;
+  /* Flow as normal text, not flex: the clock used to wrap onto its own
+     line as a dangling flex item. Now the line wraps mid-sentence and the
+     clock (white-space: nowrap) stays glued to the time it belongs to. */
+  display: block;
 }
 
 .hero__avail-dot {
