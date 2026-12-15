@@ -197,7 +197,7 @@
     });
   } else {
     // No GSAP or reduced motion — show everything
-    document.querySelectorAll('.reveal, .hero__eyebrow, .hero__headline, .hero__subheadline, .hero__ctas, .hero__visual, .hero__stats, .hero__scroll').forEach((el) => {
+    document.querySelectorAll('.reveal, .hero__eyebrow, .hero__trust, .hero__headline, .hero__subheadline, .hero__ctas, .hero__availability, .hero__visual, .hero__stats, .hero__scroll').forEach((el) => {
       el.style.opacity = '1';
       el.style.transform = 'none';
     });
