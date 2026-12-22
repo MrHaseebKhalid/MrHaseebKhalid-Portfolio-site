@@ -345,7 +345,11 @@
         }
       });
 
-      return function () { reel.classList.remove('is-reel'); gsap.set(track, { clearProps: 'transform' }); };
+      return function () {
+        reel.classList.remove('is-reel');
+        document.body.classList.remove('in-reel');
+        gsap.set([track].concat(gsap.utils.toArray('.project__body > *, .project__shot img', track)), { clearProps: 'transform' });
+      };
     });
 
     mm.add('(max-width: 1023px)', function () {

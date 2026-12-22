@@ -49,14 +49,14 @@
   function rgba(c, a) { return 'rgba(' + c[0] + ',' + c[1] + ',' + c[2] + ',' + a + ')'; }
 
   function resize() {
-    var rect = canvas.getBoundingClientRect();
+    // offsetWidth ignores transforms, so the hero's scale-in can't skew the map
     dpr = Math.min(window.devicePixelRatio || 1, 2);
-    W = rect.width; H = rect.height;
+    W = canvas.offsetWidth; H = canvas.offsetHeight;
     canvas.width = Math.round(W * dpr);
     canvas.height = Math.round(H * dpr);
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
     cx = W / 2; cy = H / 2;
-    var size = orbit.getBoundingClientRect().width;
+    var size = orbit.offsetWidth;
     R = size * 0.44;
     coreR = size * 0.17;
     if (!motes.length) {
