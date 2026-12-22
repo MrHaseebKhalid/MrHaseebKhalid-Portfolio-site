@@ -2929,6 +2929,8 @@ button {
   }
 }
 
+:focus-visible { outline: 2px solid var(--accent-hover); outline-offset: 3px; }
+
 @media (min-width: 769px) {
   .hero__portrait img { aspect-ratio: 5 / 4; object-position: center 12%; }
 }

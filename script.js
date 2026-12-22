@@ -369,9 +369,17 @@ function prefillForm(message) {
   }
 
   document.querySelectorAll('.portfolio-card__mockup--clickable').forEach(function (el) {
-    el.addEventListener('click', function () {
+    var show = function () {
       var images = JSON.parse(el.dataset.gallery || '[]');
       if (images.length) open(images, 0);
+    };
+    var img = el.querySelector('img');
+    el.setAttribute('role', 'button');
+    el.setAttribute('tabindex', '0');
+    el.setAttribute('aria-label', 'Enlarge screenshot: ' + (img ? img.alt : 'app'));
+    el.addEventListener('click', show);
+    el.addEventListener('keydown', function (e) {
+      if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); show(); }
     });
   });
 
