@@ -43,6 +43,19 @@
   <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
   <link rel="stylesheet" href="style.css">
 
+  <!-- Boot: decide before first paint whether the intro plays and whether
+       entrances start hidden. If GSAP has not arrived in 2.5s, show all. -->
+  <script>
+    (function (d) {
+      var c = d.documentElement.classList;
+      c.add('js');
+      if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+      c.add('motion');
+      try { if (!sessionStorage.getItem('intro-seen')) c.add('intro-on'); } catch (e) {}
+      setTimeout(function () { if (!window.gsap) c.remove('motion', 'intro-on'); }, 2500);
+    })(document);
+  </script>
+
 
 
 <!-- Google tag (gtag.js) -->

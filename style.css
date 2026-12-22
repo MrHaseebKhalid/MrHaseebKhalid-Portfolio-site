@@ -433,7 +433,7 @@ body {
   display: none;
 }
 
-.js .intro.is-on {
+.intro-on .intro {
   position: fixed;
   inset: 0;
   z-index: 200;
@@ -1294,6 +1294,11 @@ body {
 
 @keyframes ticker {
   to { transform: translateX(-50%); }
+}
+
+/* GSAP drives the ticker (speed follows scroll velocity) */
+.motion .ticker__track {
+  animation: none;
 }
 
 /* ---------- About ---------- */
@@ -2610,6 +2615,11 @@ textarea.field {
 
 .motion .hero__line--old {
   --strike: 0;
+  opacity: 0;
+}
+
+.motion .hero__line--new {
+  visibility: hidden;
 }
 
 /* ---------- Reduced motion ---------- */
