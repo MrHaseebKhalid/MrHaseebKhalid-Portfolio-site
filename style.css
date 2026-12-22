@@ -1499,25 +1499,18 @@ body {
   line-height: 1.5;
 }
 
-/* The wire behind the step numbers draws as you scroll (JS sets top) */
+/* The wire behind the step numbers draws as you scroll (JS sets top and --wire-p) */
 .pipeline__wire {
   position: absolute;
   left: var(--pad);
   right: var(--pad);
   top: var(--wire-y, 0px);
-  width: auto;
   height: 2px;
-  overflow: visible;
-}
-
-.pipeline__wire path {
-  fill: none;
-  stroke: var(--amber);
-  stroke-width: 2;
-  stroke-dasharray: 1;
-  stroke-dashoffset: var(--draw, 0);
-  vector-effect: non-scaling-stroke;
-  opacity: 0.6;
+  border-radius: 2px;
+  background: linear-gradient(90deg, var(--amber), var(--peri) 30%, var(--peri) 60%, var(--amber) 70%, var(--peri));
+  opacity: 0.7;
+  transform-origin: left;
+  transform: scaleX(var(--wire-p, 1));
 }
 
 @media (max-width: 960px) {

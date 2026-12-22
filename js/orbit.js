@@ -166,20 +166,6 @@
     });
     ctx.setLineDash([]);
 
-    // A slow sweep, like a radar looking for work
-    if (!reduced) {
-      var sweep = t * 0.6;
-      var g = ctx.createConicGradient ? ctx.createConicGradient(sweep, 0, 0) : null;
-      if (g) {
-        g.addColorStop(0, rgba(AMBER, 0.07));
-        g.addColorStop(0.08, rgba(AMBER, 0));
-        g.addColorStop(1, rgba(AMBER, 0));
-        ctx.beginPath();
-        ctx.arc(0, 0, R * 1.32, 0, Math.PI * 2);
-        ctx.fillStyle = g;
-        ctx.fill();
-      }
-    }
     ctx.restore();
 
     // Motes drifting around the ring

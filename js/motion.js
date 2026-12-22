@@ -269,13 +269,13 @@
       p: 1, ease: 'none',
       scrollTrigger: { trigger: pipe, start: 'top 70%', end: 'bottom 60%', scrub: 0.6 },
       onUpdate: function () {
-        pipe.style.setProperty('--draw', (1 - state.p).toFixed(3));
+        pipe.style.setProperty('--wire-p', state.p.toFixed(3));
         steps.forEach(function (s, i) {
           s.classList.toggle('is-on', state.p >= i / steps.length + 0.02);
         });
       },
     });
-    pipe.style.setProperty('--draw', '1');
+    pipe.style.setProperty('--wire-p', '0');
   });
 
   /* ---------- Now: panels deal in with depth ---------- */
