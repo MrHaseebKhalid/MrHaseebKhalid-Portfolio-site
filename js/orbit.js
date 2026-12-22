@@ -171,7 +171,7 @@
       var sweep = t * 0.6;
       var g = ctx.createConicGradient ? ctx.createConicGradient(sweep, 0, 0) : null;
       if (g) {
-        g.addColorStop(0, rgba(AMBER, 0.12));
+        g.addColorStop(0, rgba(AMBER, 0.07));
         g.addColorStop(0.08, rgba(AMBER, 0));
         g.addColorStop(1, rgba(AMBER, 0));
         ctx.beginPath();

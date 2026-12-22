@@ -66,6 +66,7 @@
       split(headNew, {
         type: 'lines, words',
         mask: 'lines',
+        linesClass: 'ln',
         autoSplit: true,
         onSplit: function (self) {
           gsap.set(headNew, { visibility: 'visible' });
@@ -89,6 +90,19 @@
       .from('.console', { y: 40, opacity: 0, duration: 1 }, 1.1)
       .to('.hero__stats', { opacity: 1, duration: 0.8 }, 1.6)
       .from('.hero__stat', { y: 24, opacity: 0, stagger: 0.08, duration: 0.8 }, 1.6);
+
+    // hero numbers count up as part of the opening, not on scroll
+    gsap.utils.toArray('.hero__stats .count').forEach(function (el, i) {
+      var end = parseFloat(el.dataset.count) || 0;
+      var suffix = el.dataset.suffix || '';
+      var o = { v: 0 };
+      el.dataset.done = '1';
+      el.textContent = '0' + suffix;
+      tl.to(o, {
+        v: end, duration: 1.4, ease: 'power3.out',
+        onUpdate: function () { el.textContent = Math.round(o.v) + suffix; },
+      }, 1.7 + i * 0.08);
+    });
 
     return tl;
   }
@@ -129,6 +143,7 @@
   /* ---------- Count-ups ---------- */
   safe('counters', function () {
     gsap.utils.toArray('.count').forEach(function (el) {
+      if (el.closest('.hero__stats')) return;
       var end = parseFloat(el.dataset.count) || 0;
       var suffix = el.dataset.suffix || '';
       var obj = { v: 0 };
@@ -169,6 +184,7 @@
         split(el, {
           type: 'lines, words',
           mask: 'lines',
+          linesClass: 'ln',
           autoSplit: true,
           onSplit: function (self) {
             return gsap.from(self.lines, {
@@ -234,8 +250,10 @@
 
     function placeWire() {
       var n = steps[0] && steps[0].querySelector('.step__n');
-      if (!n || !wire) return;
-      var y = n.getBoundingClientRect().top - pipe.getBoundingClientRect().top + n.offsetHeight / 2 - 1;
+      var list = pipe.querySelector('.pipeline__steps');
+      if (!n || !wire || !list) return;
+      // layout offsets ignore transforms, so entrance animations can't skew this
+      var y = list.offsetTop + steps[0].offsetTop + n.offsetTop + n.offsetHeight / 2 - 1;
       pipe.style.setProperty('--wire-y', y + 'px');
     }
     placeWire();
@@ -305,6 +323,7 @@
           invalidateOnRefresh: true,
           anticipatePin: 1,
           onUpdate: function (self) { if (bar) gsap.set(bar, { scaleX: self.progress }); },
+          onToggle: function (self) { document.body.classList.toggle('in-reel', self.isActive); },
         },
       });
 
@@ -312,15 +331,18 @@
       gsap.utils.toArray('.project', track).forEach(function (card) {
         var img = card.querySelector('.project__shot img');
         if (img) {
-          gsap.fromTo(img, { xPercent: -8 }, {
-            xPercent: 8, ease: 'none',
+          gsap.fromTo(img, { xPercent: -5, scale: 1.14 }, {
+            xPercent: 5, scale: 1.14, ease: 'none',
             scrollTrigger: { trigger: card, containerAnimation: tween, start: 'left right', end: 'right left', scrub: true },
           });
         }
-        gsap.from(card.querySelector('.project__body'), {
-          opacity: 0, x: 60, duration: 1, ease: 'expo.out',
-          scrollTrigger: { trigger: card, containerAnimation: tween, start: 'left 80%', once: true },
-        });
+        var body = card.querySelector('.project__body');
+        if (body) {
+          gsap.fromTo(body.children, { x: 50 }, {
+            x: 0, stagger: 0.04, ease: 'none',
+            scrollTrigger: { trigger: card, containerAnimation: tween, start: 'left right', end: 'left 35%', scrub: true },
+          });
+        }
       });
 
       return function () { reel.classList.remove('is-reel'); gsap.set(track, { clearProps: 'transform' }); };
@@ -359,8 +381,8 @@
     rules.forEach(function (rule, i) {
       ST.create({
         trigger: rule,
-        start: 'top 62%',
-        end: 'bottom 38%',
+        start: 'top 55%',
+        end: 'bottom 55%',
         onToggle: function (self) {
           rule.classList.toggle('is-active', self.isActive);
           if (self.isActive && big && big.textContent !== String(i + 1)) {

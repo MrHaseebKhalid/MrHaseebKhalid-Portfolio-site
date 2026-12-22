@@ -48,7 +48,7 @@
   /* Space and shape */
   --container: 1200px;
   --gutter: clamp(20px, 4vw, 40px);
-  --section-y: clamp(96px, 12vw, 168px);
+  --section-y: clamp(80px, 9vw, 128px);
   --nav-h: 72px;
   --r-1: 8px;
   --r-2: 14px;
@@ -561,6 +561,14 @@ body {
   }
 }
 
+.shift {
+  transition: opacity var(--t-med);
+}
+
+.in-reel .shift {
+  opacity: 0.15;
+}
+
 .shift__track {
   position: relative;
   width: 2px;
@@ -1028,7 +1036,7 @@ body {
 
 .console {
   width: min(440px, 100%);
-  margin-top: -4%;
+  margin-top: 14px;
   position: relative;
   z-index: 2;
   border: 1px solid var(--line-2);
@@ -1550,8 +1558,7 @@ body {
 
 .now__grid {
   display: grid;
-  grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
-  grid-template-rows: auto auto;
+  grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr) minmax(0, 1fr);
   gap: 18px;
 }
 
@@ -1590,7 +1597,6 @@ body {
 }
 
 .panel--lead {
-  grid-row: span 2;
   background:
     radial-gradient(120% 80% at 100% 0%, rgba(255, 181, 71, 0.12), transparent 55%),
     var(--night-2);
@@ -1687,13 +1693,19 @@ body {
   30%, 100% { color: var(--text-3); border-color: var(--line-2); background: transparent; }
 }
 
-@media (max-width: 880px) {
+@media (max-width: 1100px) {
   .now__grid {
-    grid-template-columns: 1fr;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
   .panel--lead {
-    grid-row: auto;
+    grid-column: 1 / -1;
+  }
+}
+
+@media (max-width: 700px) {
+  .now__grid {
+    grid-template-columns: 1fr;
   }
 }
 
@@ -1790,7 +1802,7 @@ body {
 
 .project {
   display: grid;
-  grid-template-columns: minmax(0, 0.8fr) minmax(0, 1fr);
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
   gap: clamp(24px, 5vw, 64px);
   align-items: center;
 }
@@ -1800,11 +1812,9 @@ body {
   display: block;
   width: 100%;
   aspect-ratio: 4 / 3;
-  border-radius: var(--r-3);
+  border-radius: var(--r-2);
   border: 1px solid var(--line);
-  background:
-    radial-gradient(70% 70% at 50% 100%, rgba(142, 155, 255, 0.2), transparent 70%),
-    var(--night-2);
+  background: #000;
   overflow: hidden;
   cursor: zoom-in;
 }
@@ -1812,13 +1822,12 @@ body {
 .project__shot img {
   width: 100%;
   height: 100%;
-  object-fit: contain;
-  padding: 6%;
-  transition: transform 0.8s var(--ease-out);
+  object-fit: cover;
+  transition: scale 0.8s var(--ease-out);
 }
 
 .project__shot:hover img {
-  transform: scale(1.05);
+  scale: 1.05;
 }
 
 .project__shot::after {
@@ -1968,9 +1977,8 @@ body {
     align-content: center;
   }
 
-  .reel.is-reel .project__shot {
-    aspect-ratio: auto;
-    height: min(62vh, 560px);
+  .reel.is-reel .project {
+    width: min(1060px, 78vw);
   }
 
   .reel.is-reel .reel__progress {
@@ -2484,7 +2492,7 @@ textarea.field {
   font-family: var(--font-display);
   font-variation-settings: 'wdth' 75, 'opsz' 96;
   font-weight: 800;
-  font-size: clamp(2.4rem, 11vw, 10.5rem);
+  font-size: clamp(2.6rem, 15.5vw, 15.5rem);
   line-height: 0.9;
   letter-spacing: -0.045em;
   white-space: nowrap;
@@ -2599,6 +2607,12 @@ textarea.field {
   font-family: var(--font-mono);
   font-size: 0.85rem;
   color: var(--text-3);
+}
+
+/* SplitText line masks clip descenders; give them room */
+.ln-mask {
+  padding-bottom: 0.14em;
+  margin-bottom: -0.14em;
 }
 
 /* ---------- Motion setup ----------
