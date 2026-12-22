@@ -419,6 +419,7 @@ function prefillForm(message) {
 
   var LINES = [
     { agent: 'haseeb', text: 'brief: CRM follow-ups slipping — automate them' },
+    { agent: 'claude', text: 'reading the repo… risks flagged first' },
     { agent: 'cursor', text: 'scaffolding the CRM… 4 files changed' },
     { agent: 'muse', text: 'plan checks out — 1 edge case to fix' },
     { agent: 'n8n', text: 'wiring triggers… webhook live' },

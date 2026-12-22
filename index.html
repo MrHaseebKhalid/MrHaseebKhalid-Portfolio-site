@@ -135,14 +135,15 @@
               <span class="hero__portrait-caption">HASEEB KHALID — LIAQUAT PUR, PAKISTAN</span>
             </figure>
 
-            <div class="console" id="console" aria-label="Live orchestration log">
+            <div class="console" id="console" aria-label="Example orchestration run">
               <div class="console__head">
                 <span class="console__dots" aria-hidden="true"><i></i><i></i><i></i></span>
-                <span class="console__title">orchestration — live</span>
-                <span class="console__live"><span class="console__live-dot" aria-hidden="true"></span>LIVE</span>
+                <span class="console__title">orchestration — example run</span>
+                <span class="console__live"><span class="console__live-dot" aria-hidden="true"></span>REPLAY</span>
               </div>
               <div class="console__agents" id="console-agents">
                 <span class="console__agent" data-agent="haseeb">haseeb</span>
+                <span class="console__agent" data-agent="claude">claude</span>
                 <span class="console__agent" data-agent="cursor">cursor</span>
                 <span class="console__agent" data-agent="muse">muse</span>
                 <span class="console__agent" data-agent="n8n">n8n</span>
@@ -150,6 +151,7 @@
               </div>
               <div class="console__log" id="console-log">
                 <p class="console__line"><span class="console__tag" data-agent="haseeb">haseeb</span><span class="console__text">brief: CRM follow-ups slipping — automate them</span></p>
+                <p class="console__line"><span class="console__tag">claude</span><span class="console__text">reading the repo… risks flagged first</span></p>
                 <p class="console__line"><span class="console__tag">cursor</span><span class="console__text">scaffolding the CRM… 4 files changed</span></p>
                 <p class="console__line"><span class="console__tag">muse</span><span class="console__text">plan checks out — 1 edge case to fix</span></p>
                 <p class="console__line"><span class="console__tag">n8n</span><span class="console__text">wiring triggers… webhook live</span></p>
@@ -169,7 +171,7 @@
           <div class="hero__stat-divider" aria-hidden="true"></div>
           <div class="hero__stat">
             <span class="hero__stat-value"><span class="count" data-count="5">5</span> Agents</span>
-            <span class="hero__stat-label">In the Orchestration Loop</span>
+            <span class="hero__stat-label">Working to My Brief</span>
           </div>
           <div class="hero__stat-divider" aria-hidden="true"></div>
           <div class="hero__stat">
@@ -220,7 +222,7 @@
           <div class="about__text reveal">
             <p>I'm Haseeb Khalid — a 19-year-old self-taught builder from Liaquat Pur, Pakistan.
               I started with Flutter, writing every line of every app myself, one app at a time.</p>
-            <p>Now I direct AI agents to do the building. I brief the work, Cursor writes the code,
+            <p>Now I direct AI agents to do the building. I brief the work, Claude and Cursor write the code,
               Muse plans and reviews it, Antigravity gives a second opinion, n8n wires the automations,
               and Docker keeps it all running.</p>
             <p>What I build now: CRMs, automations, and AI systems for real businesses — and I manage
@@ -236,6 +238,7 @@
               <span class="tag">AI Agents</span>
               <span class="tag">n8n</span>
               <span class="tag">Firebase</span>
+              <span class="tag">Claude</span>
               <span class="tag">Cursor</span>
               <span class="tag">Antigravity</span>
               <span class="tag">Docker</span>
@@ -260,14 +263,31 @@
 
           </div>
 
-          <div class="about__photo reveal">
-            <div class="about__photo-wrap">
-              <img src="./assets/haseeb-photo-square.svg" alt="Haseeb Khalid — Generalist Builder and AI Orchestrator">
-              <div class="about__photo-caption">
-                <span>HASEEB KHALID — LIAQUAT PUR, PAKISTAN</span>
-                <span>FILED ON THE NIGHT SHIFT</span>
-              </div>
-            </div>
+          <div class="loop reveal">
+            <p class="loop__title">How a build runs</p>
+            <ol class="loop__list">
+                <li class="loop__step loop__step--human">
+                  <span class="loop__who">haseeb</span>
+                  <div><h3 class="loop__name">Brief</h3><p class="loop__desc">I define the problem, the limits, and what done looks like.</p></div>
+                </li>
+                <li class="loop__step">
+                  <span class="loop__who">claude + muse</span>
+                  <div><h3 class="loop__name">Plan</h3><p class="loop__desc">Agents read the code, propose a plan, and flag the risks.</p></div>
+                </li>
+                <li class="loop__step">
+                  <span class="loop__who">cursor + claude</span>
+                  <div><h3 class="loop__name">Build</h3><p class="loop__desc">Agents write the change in small commits.</p></div>
+                </li>
+                <li class="loop__step loop__step--human">
+                  <span class="loop__who">haseeb</span>
+                  <div><h3 class="loop__name">Check</h3><p class="loop__desc">I review it, test it, and look at it on real screen sizes.</p></div>
+                </li>
+                <li class="loop__step">
+                  <span class="loop__who">n8n + docker</span>
+                  <div><h3 class="loop__name">Ship</h3><p class="loop__desc">It goes live. I own the result.</p></div>
+                </li>
+            </ol>
+            <p class="loop__note"><span class="loop__key" aria-hidden="true"></span>Green steps are mine. Agents don't approve their own work.</p>
           </div>
         </div>
       </div>
