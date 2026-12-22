@@ -21,8 +21,8 @@
   --font-body: 'DM Sans', sans-serif;
   --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
   --max-width: 1100px;
-  --section-padding: 60px;
-  --section-padding-mobile: 80px;
+  --section-padding: 96px;
+  --section-padding-mobile: 72px;
   --nav-height: 72px;
   --radius-sm: 6px;
   --transition: 0.3s cubic-bezier(0.4, 0, 0.2, 1);
@@ -2927,4 +2927,8 @@ button {
   .text-accent {
     animation: none;
   }
+}
+
+@media (min-width: 769px) {
+  .hero__portrait img { aspect-ratio: 5 / 4; object-position: center 12%; }
 }
