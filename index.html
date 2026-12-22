@@ -26,6 +26,7 @@
   <meta name="author" content="Haseeb Khalid">
   <meta name="robots" content="index, follow">
   <meta name="google-site-verification" content="e7nkcSv1MMqUIS1N06vO4fKYyViBnStobbi-oK-2p1o" />
+  <meta name="theme-color" content="#0a0e1c">
 
   <link rel="canonical" href="https://mrhaseebkhalid.com">
   <title>Haseeb Khalid — Generalist Builder & AI Orchestrator | mrhaseebkhalid.com</title>
@@ -36,10 +37,10 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link
-    href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..60,700;12..60,800&family=DM+Sans:ital,wght@0,400;0,500;1,400&family=JetBrains+Mono:wght@400;500;600&display=swap"
+    href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,400..800&family=Instrument+Sans:ital,wght@0,400..600;1,400&family=JetBrains+Mono:wght@400;500&display=swap"
     rel="stylesheet">
 
-
+  <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
   <link rel="stylesheet" href="style.css">
 
 
@@ -58,12 +59,35 @@
 
 <body>
 
-  <div class="scroll-progress" id="scroll-progress" aria-hidden="true"></div>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <!-- Intro: one short "clock in" sequence on the first visit of a session -->
+  <div class="intro" id="intro" aria-hidden="true">
+    <div class="intro__inner">
+      <p class="intro__line"><span class="intro__time">18:00</span> clocking in from Liaquat Pur</p>
+      <p class="intro__line"><span class="intro__time">18:00</span> waking the agents</p>
+      <p class="intro__line"><span class="intro__time">18:01</span> brief loaded. let's build.</p>
+      <div class="intro__bar"><span></span></div>
+    </div>
+  </div>
+
+  <div class="grain" aria-hidden="true"></div>
+  <div class="sky" aria-hidden="true"><div class="sky__dawn"></div><div class="sky__stars"></div></div>
+  <div class="cursor" aria-hidden="true"><span class="cursor__dot"></span><span class="cursor__ring"></span></div>
+
+  <!-- Shift rail: scroll progress drawn as a night shift, 18:00 to 05:00 -->
+  <div class="shift" id="shift" aria-hidden="true">
+    <span class="shift__end">18:00</span>
+    <div class="shift__track"><span class="shift__fill" id="shift-fill"></span><span class="shift__knob" id="shift-knob"><em id="shift-time">18:00</em></span></div>
+    <span class="shift__end">05:00</span>
+  </div>
 
   <!-- ========== NAVBAR ========== -->
   <header class="navbar" id="navbar">
-    <div class="container navbar__inner">
-      <a href="#" class="navbar__logo">MrHaseebKhalid</a>
+    <div class="navbar__inner">
+      <a href="#" class="navbar__logo" aria-label="MrHaseebKhalid, back to top">
+        <span class="navbar__mark" aria-hidden="true"></span>MrHaseebKhalid
+      </a>
 
       <nav class="navbar__nav" id="nav-menu" aria-label="Main navigation">
         <ul class="navbar__links">
@@ -74,828 +98,597 @@
           <li><a href="#method" class="nav-link">Method</a></li>
           <li><a href="#contact" class="nav-link">Contact</a></li>
         </ul>
-        <a href="#contact" class="btn btn--primary btn--sm navbar__cta-mobile">Say Hello</a>
+        <span class="navbar__pill" aria-hidden="true"></span>
+        <a href="#contact" class="btn btn--primary btn--sm navbar__cta-mobile">Say hello</a>
       </nav>
 
-      <a href="#contact" class="btn btn--primary btn--sm navbar__cta">Say Hello</a>
+      <a href="#contact" class="btn btn--primary btn--sm navbar__cta magnetic">Say hello</a>
 
-      <button class="navbar__toggle" id="nav-toggle" aria-label="Toggle menu" aria-expanded="false">
-        <span class="navbar__toggle-bar"></span>
+      <button class="navbar__toggle" id="nav-toggle" aria-label="Open menu" aria-expanded="false" aria-controls="nav-menu">
         <span class="navbar__toggle-bar"></span>
         <span class="navbar__toggle-bar"></span>
       </button>
     </div>
   </header>
 
-  <main>
+  <main id="main">
 
     <!-- ========== HERO ========== -->
     <section class="hero" id="hero">
-      <div class="hero__grid-bg" aria-hidden="true"></div>
-      <div class="hero__glow" aria-hidden="true"></div>
+      <div class="container hero__grid">
+        <div class="hero__copy">
+          <p class="hero__status">
+            <span class="pulse" aria-hidden="true"></span>
+            On shift in Liaquat Pur · <span class="hero__clock" id="pkt-clock">--:--:-- PKT</span>
+          </p>
 
-      <div class="container hero__content">
-        <div class="hero__grid">
-          <div class="hero__copy">
-            <p class="eyebrow hero__eyebrow">// GENERALIST BUILDER &amp; AI ORCHESTRATOR</p>
+          <h1 class="hero__headline">
+            <span class="hero__line hero__line--old">I used to write the code.</span>
+            <span class="hero__line hero__line--new">Now I direct the AI that does.</span>
+          </h1>
 
-            <div class="hero__trust">
-              <span class="hero__trust-dot"></span>
-              <span>Building AI systems for real businesses, in public</span>
-            </div>
+          <p class="hero__sub">
+            I'm Haseeb Khalid, 19, from Pakistan. I build CRMs, automations, and AI systems for real
+            businesses. AI agents write most of the code. I set the brief, check the work, and
+            decide what ships.
+          </p>
 
-            <h1 class="hero__headline">
-              I used to write the code.<br>
-              <span class="text-accent">Now I direct the AI that does.</span>
-            </h1>
-
-            <p class="hero__subheadline">
-              I'm Haseeb Khalid, 19, from Pakistan. I build CRMs, automations, and AI systems for real
-              businesses. AI agents write most of the code. I set the brief, check the work, and
-              decide what ships.
-            </p>
-
-            <div class="hero__ctas">
-              <a href="#portfolio" class="btn btn--primary">See What I've Built →</a>
-              <a href="#newsletter" class="btn btn--outline">Follow the Build</a>
-            </div>
-
-            <p class="hero__availability">
-              <span class="hero__avail-dot"></span>
-              Currently: building AI automations for real businesses — night shift, 6 PM to 5 AM PKT · <span class="hero__clock" id="pkt-clock">--:--:-- PKT</span>
-            </p>
+          <div class="hero__ctas">
+            <a href="#portfolio" class="btn btn--primary magnetic">See what I've built<svg class="btn__icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+            <a href="#newsletter" class="btn btn--ghost magnetic">Follow the build</a>
           </div>
+        </div>
 
-          <div class="hero__visual">
-            <figure class="hero__portrait">
-              <img src="./assets/haseeb-photo-portrait.svg" alt="Haseeb Khalid" width="900" height="1200" fetchpriority="high">
-              <figcaption class="hero__portrait-status">
-                <span class="hero__portrait-dot" aria-hidden="true"></span>
-                ON SHIFT — DIRECTING AGENTS
-              </figcaption>
-              <span class="hero__portrait-caption">HASEEB KHALID — LIAQUAT PUR, PAKISTAN</span>
+        <!-- The centerpiece: a live map of one build. Haseeb in the middle,
+             agents around him, briefs going out and results coming back. -->
+        <div class="hero__stage">
+          <div class="orbit" id="orbit">
+            <canvas class="orbit__canvas" id="orbit-canvas" aria-hidden="true"></canvas>
+            <figure class="orbit__core">
+              <img src="./assets/haseeb-photo-square.svg" alt="Haseeb Khalid" width="900" height="900" fetchpriority="high">
             </figure>
+            <ul class="orbit__agents" aria-label="The agents I direct">
+              <li class="agent" data-agent="claude" style="--a:-90deg"><span>Claude</span></li>
+              <li class="agent" data-agent="cursor" style="--a:-30deg"><span>Cursor</span></li>
+              <li class="agent" data-agent="muse" style="--a:30deg"><span>Muse</span></li>
+              <li class="agent" data-agent="n8n" style="--a:90deg"><span>n8n</span></li>
+              <li class="agent" data-agent="grokbot" style="--a:150deg"><span>Grokbot</span></li>
+              <li class="agent" data-agent="docker" style="--a:210deg"><span>Docker</span></li>
+            </ul>
+          </div>
 
-            <div class="console" id="console" aria-label="Example orchestration run">
-              <div class="console__head">
-                <span class="console__dots" aria-hidden="true"><i></i><i></i><i></i></span>
-                <span class="console__title">orchestration — example run</span>
-                <span class="console__live"><span class="console__live-dot" aria-hidden="true"></span>REPLAY</span>
-              </div>
-              <div class="console__agents" id="console-agents">
-                <span class="console__agent" data-agent="haseeb">haseeb</span>
-                <span class="console__agent" data-agent="claude">claude</span>
-                <span class="console__agent" data-agent="cursor">cursor</span>
-                <span class="console__agent" data-agent="muse">muse</span>
-                <span class="console__agent" data-agent="n8n">n8n</span>
-                <span class="console__agent" data-agent="grokbot">grokbot</span>
-              </div>
-              <div class="console__log" id="console-log">
-                <p class="console__line"><span class="console__tag" data-agent="haseeb">haseeb</span><span class="console__text">brief: CRM follow-ups slipping — automate them</span></p>
-                <p class="console__line"><span class="console__tag">claude</span><span class="console__text">reading the repo… risks flagged first</span></p>
-                <p class="console__line"><span class="console__tag">cursor</span><span class="console__text">scaffolding the CRM… 4 files changed</span></p>
-                <p class="console__line"><span class="console__tag">muse</span><span class="console__text">plan checks out — 1 edge case to fix</span></p>
-                <p class="console__line"><span class="console__tag">n8n</span><span class="console__text">wiring triggers… webhook live</span></p>
-                <p class="console__line"><span class="console__tag">haseeb</span><span class="console__text">docker up — CRM and automations running</span></p>
-                <p class="console__line"><span class="console__tag">grokbot</span><span class="console__text">testing end to end… all green</span></p>
-                <p class="console__line"><span class="console__tag" data-agent="haseeb">haseeb</span><span class="console__text">shipped. logging it in public →</span></p>
-              </div>
+          <div class="console" id="console" aria-label="Example orchestration run">
+            <div class="console__head">
+              <span class="console__dots" aria-hidden="true"><i></i><i></i><i></i></span>
+              <span class="console__title">orchestration · example run</span>
+              <span class="console__live"><span class="pulse pulse--sm" aria-hidden="true"></span>replay</span>
+            </div>
+            <div class="console__log" id="console-log">
+              <p class="console__line"><span class="console__tag" data-agent="haseeb">haseeb</span><span class="console__text">brief: CRM follow-ups slipping, automate them</span></p>
+              <p class="console__line"><span class="console__tag" data-agent="claude">claude</span><span class="console__text">reading the repo… risks flagged first</span></p>
+              <p class="console__line"><span class="console__tag" data-agent="cursor">cursor</span><span class="console__text">scaffolding the CRM… 4 files changed</span></p>
+              <p class="console__line"><span class="console__tag" data-agent="muse">muse</span><span class="console__text">plan checks out, 1 edge case to fix</span></p>
+              <p class="console__line"><span class="console__tag" data-agent="haseeb">haseeb</span><span class="console__text">shipped. logging it in public</span></p>
             </div>
           </div>
         </div>
-
-        <div class="hero__stats">
-          <div class="hero__stat">
-            <span class="hero__stat-value"><span class="count" data-count="5" data-suffix="+">5+</span> Apps</span>
-            <span class="hero__stat-label">Designed and Built</span>
-          </div>
-          <div class="hero__stat-divider" aria-hidden="true"></div>
-          <div class="hero__stat">
-            <span class="hero__stat-value"><span class="count" data-count="5">5</span> Agents</span>
-            <span class="hero__stat-label">Working to My Brief</span>
-          </div>
-          <div class="hero__stat-divider" aria-hidden="true"></div>
-          <div class="hero__stat">
-            <span class="hero__stat-value"><span class="count" data-count="1">1</span> Live</span>
-            <span class="hero__stat-label">On Google Play</span>
-          </div>
-        </div>
-
       </div>
+
+      <div class="container">
+        <dl class="hero__stats">
+          <div class="hero__stat">
+            <dt>Apps designed and built</dt>
+            <dd><span class="count" data-count="5" data-suffix="+">5+</span></dd>
+          </div>
+          <div class="hero__stat">
+            <dt>Agents working to my brief</dt>
+            <dd><span class="count" data-count="5">5</span></dd>
+          </div>
+          <div class="hero__stat">
+            <dt>App live on Google Play</dt>
+            <dd><span class="count" data-count="1">1</span></dd>
+          </div>
+          <div class="hero__stat">
+            <dt>Night shift, PKT</dt>
+            <dd>18<span class="hero__stat-sep">→</span>05</dd>
+          </div>
+        </dl>
+      </div>
+
+      <a href="#about" class="hero__scroll" aria-label="Scroll to About">
+        <span class="hero__scroll-line" aria-hidden="true"></span>
+      </a>
     </section>
 
     <!-- ========== DISPATCH TICKER ========== -->
     <div class="ticker" aria-hidden="true">
       <div class="ticker__track">
-        <span class="ticker__item">FILED 04:39 PKT — LIAQUAT PUR, PAKISTAN</span>
-        <span class="ticker__sep">◆</span>
-        <span class="ticker__item">BUILD LOG — 5+ APPS BUILT, 1 LIVE ON GOOGLE PLAY</span>
-        <span class="ticker__sep">◆</span>
-        <span class="ticker__item">NOW — DIRECTING AI AGENTS, NOT WRITING EVERY LINE</span>
-        <span class="ticker__sep">◆</span>
-        <span class="ticker__item">NOW — CRMS, AUTOMATIONS & AI SYSTEMS FOR REAL BUSINESSES</span>
-        <span class="ticker__sep">◆</span>
-        <span class="ticker__item">NIGHT SHIFT — 6 PM TO 5 AM PKT, LIAQUAT PUR</span>
-        <span class="ticker__sep">◆</span>
-        <span class="ticker__item">FILED 04:39 PKT — LIAQUAT PUR, PAKISTAN</span>
-        <span class="ticker__sep">◆</span>
-        <span class="ticker__item">BUILD LOG — 5+ APPS BUILT, 1 LIVE ON GOOGLE PLAY</span>
-        <span class="ticker__sep">◆</span>
-        <span class="ticker__item">NOW — DIRECTING AI AGENTS, NOT WRITING EVERY LINE</span>
-        <span class="ticker__sep">◆</span>
-        <span class="ticker__item">NOW — CRMS, AUTOMATIONS & AI SYSTEMS FOR REAL BUSINESSES</span>
-        <span class="ticker__sep">◆</span>
-        <span class="ticker__item">NIGHT SHIFT — 6 PM TO 5 AM PKT, LIAQUAT PUR</span>
-        <span class="ticker__sep">◆</span>
+        <span class="ticker__item">Directing AI agents, not writing every line</span>
+        <span class="ticker__sep"></span>
+        <span class="ticker__item">CRMs, automations and AI systems for real businesses</span>
+        <span class="ticker__sep"></span>
+        <span class="ticker__item">5+ apps built, 1 live on Google Play</span>
+        <span class="ticker__sep"></span>
+        <span class="ticker__item">Night shift, 6 PM to 5 AM PKT</span>
+        <span class="ticker__sep"></span>
+        <span class="ticker__item">Building in public from Liaquat Pur</span>
+        <span class="ticker__sep"></span>
       </div>
     </div>
 
-    <hr class="section-divider">
-
     <!-- ========== ABOUT ========== -->
-    <section class="section" id="about">
+    <section class="section about" id="about">
       <div class="container">
-        <p class="eyebrow">// WHO I AM</p>
-        <h2 class="section-title reveal">A Builder from Pakistan.<br>Building in the Open.</h2>
-
+        <header class="section-head">
+          <p class="section-head__time"><span>18:00</span> Who I am</p>
+          <h2 class="section-title split">A builder from Pakistan, building in the open.</h2>
+        </header>
 
         <div class="about__grid">
-          <div class="about__text reveal">
-            <p>I'm Haseeb Khalid — a 19-year-old self-taught builder from Liaquat Pur, Pakistan.
+          <div class="about__story">
+            <p class="scrub">I'm Haseeb Khalid, a 19-year-old self-taught builder from Liaquat Pur, Pakistan.
               I started with Flutter, writing every line of every app myself, one app at a time.</p>
-            <p>Now I direct AI agents to do the building. I brief the work, Claude and Cursor write the code,
-              Muse plans and reviews it, Antigravity gives a second opinion, n8n wires the automations,
-              and Docker keeps it all running.</p>
-            <p>What I build now: CRMs, automations, and AI systems for real businesses — and I manage
-              those systems day to day. I work the night shift, build fast, ship faster, and write
-              about all of it in public.</p>
+            <p class="scrub">Now I direct AI agents to do the building. I brief the work, Claude and Cursor write
+              the code, Muse plans and reviews it, Antigravity gives a second opinion, n8n wires the
+              automations, and Docker keeps it all running.</p>
+            <p class="scrub">What I build now: CRMs, automations, and AI systems for real businesses, and I manage
+              those systems day to day. I work the night shift, build fast, ship faster, and write about all
+              of it in public.</p>
 
-
-
-            <div class="tags">
-              <span class="tag">Flutter</span>
-              <span class="tag">Dart</span>
-              <span class="tag">Python</span>
-              <span class="tag">AI Agents</span>
-              <span class="tag">n8n</span>
-              <span class="tag">Firebase</span>
-              <span class="tag">Claude</span>
-              <span class="tag">Cursor</span>
-              <span class="tag">Antigravity</span>
-              <span class="tag">Docker</span>
-              <span class="tag">GitHub</span>
-
-            </div>
-
-            <div class="about__reasons">
-              <div class="about__reason">
-                <span class="about__reason-icon">✦</span>
-                <span>Self-taught. I learned by building and shipping.</span>
-              </div>
-              <div class="about__reason">
-                <span class="about__reason-icon">✦</span>
-                <span>AI automations for real businesses — CRMs, workflows, and systems that run daily.</span>
-              </div>
-              <div class="about__reason">
-                <span class="about__reason-icon">✦</span>
-                <span>Building in public — raw build logs on X, LinkedIn, and TikTok.</span>
-              </div>
-            </div>
-
+            <ul class="stack" aria-label="Tools I use">
+              <li>Flutter</li><li>Dart</li><li>Python</li><li>AI agents</li><li>n8n</li><li>Firebase</li>
+              <li>Claude</li><li>Cursor</li><li>Antigravity</li><li>Docker</li><li>GitHub</li>
+            </ul>
           </div>
 
-          <div class="loop reveal">
-            <p class="loop__title">How a build runs</p>
-            <ol class="loop__list">
-                <li class="loop__step loop__step--human">
-                  <span class="loop__who">haseeb</span>
-                  <div><h3 class="loop__name">Brief</h3><p class="loop__desc">I define the problem, the limits, and what done looks like.</p></div>
-                </li>
-                <li class="loop__step">
-                  <span class="loop__who">claude + muse</span>
-                  <div><h3 class="loop__name">Plan</h3><p class="loop__desc">Agents read the code, propose a plan, and flag the risks.</p></div>
-                </li>
-                <li class="loop__step">
-                  <span class="loop__who">cursor + claude</span>
-                  <div><h3 class="loop__name">Build</h3><p class="loop__desc">Agents write the change in small commits.</p></div>
-                </li>
-                <li class="loop__step loop__step--human">
-                  <span class="loop__who">haseeb</span>
-                  <div><h3 class="loop__name">Check</h3><p class="loop__desc">I review it, test it, and look at it on real screen sizes.</p></div>
-                </li>
-                <li class="loop__step">
-                  <span class="loop__who">n8n + docker</span>
-                  <div><h3 class="loop__name">Ship</h3><p class="loop__desc">It goes live. I own the result.</p></div>
-                </li>
-            </ol>
-            <p class="loop__note"><span class="loop__key" aria-hidden="true"></span>Green steps are mine. Agents don't approve their own work.</p>
+          <aside class="about__facts" aria-label="In short">
+            <div class="fact">
+              <span class="fact__k">Learned by</span>
+              <span class="fact__v">Building and shipping. Self-taught.</span>
+            </div>
+            <div class="fact">
+              <span class="fact__k">Builds</span>
+              <span class="fact__v">CRMs, workflows and systems that run daily.</span>
+            </div>
+            <div class="fact">
+              <span class="fact__k">Posts</span>
+              <span class="fact__v">Raw build logs on X, LinkedIn and TikTok.</span>
+            </div>
+          </aside>
+        </div>
+
+        <!-- How a build runs: a real sequence, so it is numbered -->
+        <div class="pipeline" id="pipeline">
+          <div class="pipeline__head">
+            <h3 class="pipeline__title">How a build runs</h3>
+            <p class="pipeline__key"><span class="key key--human"></span>My steps <span class="key key--agent"></span>Agent steps. Agents don't approve their own work.</p>
           </div>
+          <ol class="pipeline__steps">
+            <li class="step step--human">
+              <span class="step__n">1</span>
+              <span class="step__who">haseeb</span>
+              <h4 class="step__name">Brief</h4>
+              <p class="step__desc">I define the problem, the limits, and what done looks like.</p>
+            </li>
+            <li class="step">
+              <span class="step__n">2</span>
+              <span class="step__who">claude + muse</span>
+              <h4 class="step__name">Plan</h4>
+              <p class="step__desc">Agents read the code, propose a plan, and flag the risks.</p>
+            </li>
+            <li class="step">
+              <span class="step__n">3</span>
+              <span class="step__who">cursor + claude</span>
+              <h4 class="step__name">Build</h4>
+              <p class="step__desc">Agents write the change in small commits.</p>
+            </li>
+            <li class="step step--human">
+              <span class="step__n">4</span>
+              <span class="step__who">haseeb</span>
+              <h4 class="step__name">Check</h4>
+              <p class="step__desc">I review it, test it, and look at it on real screen sizes.</p>
+            </li>
+            <li class="step">
+              <span class="step__n">5</span>
+              <span class="step__who">n8n + docker</span>
+              <h4 class="step__name">Ship</h4>
+              <p class="step__desc">It goes live. I own the result.</p>
+            </li>
+          </ol>
+          <svg class="pipeline__wire" viewBox="0 0 1000 20" preserveAspectRatio="none" aria-hidden="true"><path d="M0 10 H1000" pathLength="1"/></svg>
         </div>
       </div>
     </section>
-
-    <hr class="section-divider">
 
     <!-- ========== NOW ========== -->
-    <section class="section" id="now">
+    <section class="section now" id="now">
       <div class="container">
-        <p class="eyebrow">// RIGHT NOW</p>
-        <h2 class="section-title reveal">What I'm Doing Now.</h2>
-        <p class="section-subtext">Three things. That's the whole list.</p>
+        <header class="section-head">
+          <p class="section-head__time"><span>21:00</span> Right now</p>
+          <h2 class="section-title split">What I'm doing now.</h2>
+          <p class="section-sub">Three things. That's the whole list.</p>
+        </header>
 
-        <div class="services__grid">
-
-          <!-- Card 1 — Automexa -->
-          <article class="card service-card reveal" data-service="automaxa">
-            <div class="service-card__top">
-              <span class="service-card__for">Day job</span>
-            </div>
-            <h3 class="service-card__title">Tech Lead @ Automexa</h3>
-            <p class="service-card__desc">I lead the tech at a UK B2B AI automation agency. We turn messy business
+        <div class="now__grid">
+          <article class="panel panel--lead spotlight" data-service="automaxa">
+            <p class="panel__when">Day job</p>
+            <h3 class="panel__title">Tech Lead at Automexa</h3>
+            <p class="panel__desc">I lead the tech at a UK B2B AI automation agency. We turn messy business
               workflows into fast, simple AI systems for real clients.</p>
-
-            <div class="service-card__includes">
-              <p class="service-card__includes-label">What that means:</p>
-              <ul class="service-card__list">
-                <li>✦ AI automations &amp; workflows</li>
-                <li>✦ Client systems, built and shipped</li>
-                <li>✦ Night shift — 6 PM to 5 AM PKT</li>
-              </ul>
+            <ul class="panel__list">
+              <li>AI automations and workflows</li>
+              <li>Client systems, built and shipped</li>
+              <li>Night shift, 6 PM to 5 AM PKT</li>
+            </ul>
+            <a href="https://www.linkedin.com/in/mrhaseebkhalid/" class="link-arrow" target="_blank" rel="noopener noreferrer">See it on LinkedIn<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17L17 7M8 7h9v9"/></svg></a>
+            <div class="panel__flow" aria-hidden="true">
+              <span>lead</span><i></i><span>CRM</span><i></i><span>follow-up</span><i></i><span>booked</span>
             </div>
-
-            <a href="https://www.linkedin.com/in/mrhaseebkhalid/" class="btn btn--outline service-card__cta"
-              target="_blank" rel="noopener noreferrer">
-              See It on LinkedIn →
-            </a>
           </article>
 
-          <!-- Card 2 — Building in Public (Featured) -->
-          <article class="card service-card service-card--featured reveal" data-service="public">
-            <div class="service-card__top">
-              <span class="service-card__for">Every day</span>
-            </div>
-            <h3 class="service-card__title">Building in Public</h3>
-            <p class="service-card__desc">I post the raw log: what I built, what broke, what I learned. No polish,
-              no guru talk — just the work.</p>
-
-            <div class="service-card__includes">
-              <p class="service-card__includes-label">Where to find it:</p>
-              <ul class="service-card__list">
-                <li>✦ X — a build log every day</li>
-                <li>✦ LinkedIn — 3 posts a week</li>
-                <li>✦ TikTok — short videos from the work</li>
-              </ul>
-            </div>
-
-            <a href="#newsletter" class="btn btn--primary service-card__cta">
-              Follow Along →
-            </a>
+          <article class="panel spotlight" data-service="public">
+            <p class="panel__when">Every day</p>
+            <h3 class="panel__title">Building in public</h3>
+            <p class="panel__desc">I post the raw log: what I built, what broke, what I learned. No polish,
+              no guru talk, just the work.</p>
+            <ul class="panel__list">
+              <li>X: a build log every day</li>
+              <li>LinkedIn: 3 posts a week</li>
+              <li>TikTok: short videos from the work</li>
+            </ul>
+            <a href="#newsletter" class="link-arrow">Follow along<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
           </article>
 
-          <!-- Card 3 — Orchestrating AI -->
-          <article class="card service-card reveal" data-service="orchestration">
-            <div class="service-card__top">
-              <span class="service-card__for">The work now</span>
-            </div>
-            <h3 class="service-card__title">Orchestrating AI, Every Day</h3>
-            <p class="service-card__desc">My day is directing agents, not writing every line. I brief the work,
-              review what comes back, and ship — Cursor builds, Muse checks the plan, n8n automates, Docker runs it.</p>
-
-            <div class="service-card__includes">
-              <p class="service-card__includes-label">What that looks like:</p>
-              <ul class="service-card__list">
-                <li>✦ CRMs and business systems</li>
-                <li>✦ Automations running daily</li>
-                <li>✦ Local businesses, managed day to day</li>
-              </ul>
-            </div>
-
-            <a href="#portfolio" class="btn btn--outline service-card__cta">
-              See What I've Built →
-            </a>
+          <article class="panel spotlight" data-service="orchestration">
+            <p class="panel__when">The work now</p>
+            <h3 class="panel__title">Orchestrating AI, every day</h3>
+            <p class="panel__desc">My day is directing agents, not writing every line. I brief the work,
+              review what comes back, and ship. Cursor builds, Muse checks the plan, n8n automates, Docker runs it.</p>
+            <ul class="panel__list">
+              <li>CRMs and business systems</li>
+              <li>Automations running daily</li>
+              <li>Local businesses, managed day to day</li>
+            </ul>
+            <a href="#portfolio" class="link-arrow">See what I've built<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
           </article>
-
         </div>
-
-        <!-- Bottom CTA -->
-        <div class="services__bottom">
-          <p>Want the short version?</p>
-          <a href="#contact" class="btn btn--outline">
-            Say Hello →
-          </a>
-        </div>
-
       </div>
     </section>
-
-    <hr class="section-divider">
-
-
-
 
     <!-- ========== PORTFOLIO ========== -->
-    <section class="section" id="portfolio">
+    <section class="section work" id="portfolio">
       <div class="container">
-        <p class="eyebrow">// WORK</p>
-        <h2 class="section-title reveal">Things I've Built.</h2>
-        <p class="section-subtext">How I work now, then the apps that taught me to ship.</p>
+        <header class="section-head">
+          <p class="section-head__time"><span>00:00</span> Work</p>
+          <h2 class="section-title split">Things I've built.</h2>
+          <p class="section-sub">How I work now, then the apps that taught me to ship.</p>
+        </header>
 
-        <article class="case reveal">
+        <article class="case">
           <div class="case__head">
-            <span class="case__kicker">Case study: this website</span>
+            <p class="case__kicker">Case study: this website</p>
             <h3 class="case__title">Built by agents. Checked by me. Every commit is public.</h3>
+            <a href="https://github.com/MrHaseebKhalid/MrHaseebKhalid-Portfolio-site/commits/main" class="link-arrow" target="_blank" rel="noopener noreferrer">Read the commits<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17L17 7M8 7h9v9"/></svg></a>
           </div>
           <dl class="case__grid">
-            <div><dt>The brief</dt><dd>Turn a Flutter services page into a site about the work I do now.</dd></div>
-            <div><dt>What broke</dt><dd>When the animation library failed to load, parts of the hero stayed invisible.</dd></div>
-            <div><dt>How it was caught</dt><dd>Screenshots of the finished page. The code looked fine, the page didn't.</dd></div>
-            <div><dt>The fix</dt><dd>Content now shows even if every animation fails.</dd></div>
+            <div class="case__item"><dt>The brief</dt><dd>Turn a Flutter services page into a site about the work I do now.</dd></div>
+            <div class="case__item"><dt>What broke</dt><dd>When the animation library failed to load, parts of the hero stayed invisible.</dd></div>
+            <div class="case__item"><dt>How it was caught</dt><dd>Screenshots of the finished page. The code looked fine, the page didn't.</dd></div>
+            <div class="case__item"><dt>The fix</dt><dd>Content now shows even if every animation fails.</dd></div>
           </dl>
-          <a href="https://github.com/MrHaseebKhalid/MrHaseebKhalid-Portfolio-site/commits/main" class="btn btn--outline" target="_blank" rel="noopener noreferrer">Read the Commits →</a>
         </article>
+      </div>
 
-        <div class="portfolio__list">
+      <!-- Desktop: the reel pins and scrolls sideways. Phones: a plain vertical list. -->
+      <div class="reel" id="reel">
+        <div class="reel__track" id="reel-track">
 
-          <!-- APP 01 -->
-          <article class="portfolio-card reveal">
-            <div class="portfolio-card__mockup portfolio-card__mockup--clickable"
-              data-gallery='["./assets/apps/expenzo.webp"]'>
+          <article class="project">
+            <button class="project__shot" type="button" data-gallery='["./assets/apps/expenzo.webp"]' aria-label="Enlarge screenshot: Expenzo - Digital Finance Assistant">
               <img src="./assets/apps/expenzo.webp" alt="Expenzo - Digital Finance Assistant" loading="lazy" decoding="async">
-              <div class="portfolio-card__mockup-overlay">
-                <span class="portfolio-card__mockup-hint">⤢</span>
-              </div>
-            </div>
-            <div class="portfolio-card__content">
-              <div class="portfolio-card__meta-top">
-                <span class="portfolio-card__number">01</span>
-                <span class="portfolio-card__type">Personal Project</span>
-              </div>
-              <h3 class="portfolio-card__title">Expenzo - Digital Finance Assistant</h3>
-              <p class="portfolio-card__desc">Tracks expenses, budgets, and bills. Works offline, syncs through
+            </button>
+            <div class="project__body">
+              <p class="project__meta"><span class="project__n">01</span>Personal project</p>
+              <h3 class="project__title">Expenzo, a digital finance assistant</h3>
+              <p class="project__desc">Tracks expenses, budgets, and bills. Works offline, syncs through
                 Firebase, and exports reports to PDF and CSV.</p>
-              <div class="portfolio-card__footer">
-                <div class="portfolio-card__footer-left">
-                  <div class="portfolio-card__meta-block">
-                    <span class="portfolio-card__micro-label">Role</span>
-                    <span class="portfolio-card__role-val">Built End-to-End</span>
-                  </div>
-                  <div class="portfolio-card__meta-block">
-                    <span class="portfolio-card__micro-label">Stack</span>
-                    <span class="portfolio-card__stack-val">Flutter · Firebase · Provider · Hive · MVVM
-                      Architecture</span>
-                  </div>
-                </div>
-                <div class="portfolio-card__footer-divider"></div>
-                <div class="portfolio-card__footer-right">
-                  <span class="portfolio-card__micro-label">Built in</span>
-                  <span class="portfolio-card__time-val">~5 weeks</span>
-                </div>
-              </div>
-              <div class="portfolio-card__actions">
-                <a href="https://github.com/MrHaseebKhalid/Expenzo" class="btn btn--outline" target="_blank" rel="noopener noreferrer">View the Code →</a>
-              </div>
+              <dl class="project__facts">
+                <div><dt>Role</dt><dd>Built end to end</dd></div>
+                <div><dt>Built in</dt><dd>~5 weeks</dd></div>
+                <div class="project__stack"><dt>Stack</dt><dd>Flutter, Firebase, Provider, Hive, MVVM architecture</dd></div>
+              </dl>
+              <a href="https://github.com/MrHaseebKhalid/Expenzo" class="link-arrow" target="_blank" rel="noopener noreferrer">View the code<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17L17 7M8 7h9v9"/></svg></a>
             </div>
           </article>
 
-          <!-- APP 02 -->
-          <article class="portfolio-card portfolio-card--reverse reveal">
-            <div class="portfolio-card__mockup portfolio-card__mockup--clickable"
-              data-gallery='["./assets/apps/thinkbot.webp"]'>
+          <article class="project">
+            <button class="project__shot" type="button" data-gallery='["./assets/apps/thinkbot.webp"]' aria-label="Enlarge screenshot: ThinkBOT - AI Chat Assistant">
               <img src="./assets/apps/thinkbot.webp" alt="ThinkBOT - AI Chat Assistant" loading="lazy" decoding="async">
-              <div class="portfolio-card__mockup-overlay">
-                <span class="portfolio-card__mockup-hint">⤢</span>
-              </div>
-            </div>
-            <div class="portfolio-card__content">
-              <div class="portfolio-card__meta-top">
-                <span class="portfolio-card__number">02</span>
-                <span class="portfolio-card__type">Freelance Build</span>
-              </div>
-              <h3 class="portfolio-card__title">ThinkBOT - AI Chat Assistant</h3>
-              <p class="portfolio-card__desc">An AI chat assistant built on Gemini. When one model hits its limit or
+            </button>
+            <div class="project__body">
+              <p class="project__meta"><span class="project__n">02</span>Freelance build</p>
+              <h3 class="project__title">ThinkBOT, an AI chat assistant</h3>
+              <p class="project__desc">An AI chat assistant built on Gemini. When one model hits its limit or
                 fails, it switches to a backup model automatically.</p>
-              <div class="portfolio-card__footer">
-                <div class="portfolio-card__footer-left">
-                  <div class="portfolio-card__meta-block">
-                    <span class="portfolio-card__micro-label">Role</span>
-                    <span class="portfolio-card__role-val">Built End-to-End</span>
-                  </div>
-                  <div class="portfolio-card__meta-block">
-                    <span class="portfolio-card__micro-label">Stack</span>
-                    <span class="portfolio-card__stack-val">Flutter · Firebase · RestAPI · Provider · Hive · MVVM
-                      Architecture · AI APIs</span>
-                  </div>
-                </div>
-                <div class="portfolio-card__footer-divider"></div>
-                <div class="portfolio-card__footer-right">
-                  <span class="portfolio-card__micro-label">Delivered in</span>
-                  <span class="portfolio-card__time-val">~4 weeks</span>
-                </div>
-              </div>
+              <dl class="project__facts">
+                <div><dt>Role</dt><dd>Built end to end</dd></div>
+                <div><dt>Delivered in</dt><dd>~4 weeks</dd></div>
+                <div class="project__stack"><dt>Stack</dt><dd>Flutter, Firebase, REST API, Provider, Hive, MVVM architecture, AI APIs</dd></div>
+              </dl>
             </div>
           </article>
 
-          <!-- APP 03 -->
-          <article class="portfolio-card reveal">
-            <div class="portfolio-card__mockup portfolio-card__mockup--clickable"
-              data-gallery='["./assets/apps/onecalc.webp"]'>
+          <article class="project">
+            <button class="project__shot" type="button" data-gallery='["./assets/apps/onecalc.webp"]' aria-label="Enlarge screenshot: One Calc">
               <img src="./assets/apps/onecalc.webp" alt="One Calc" loading="lazy" decoding="async">
-              <div class="portfolio-card__mockup-overlay">
-                <span class="portfolio-card__mockup-hint">⤢</span>
-              </div>
-            </div>
-            <div class="portfolio-card__content">
-              <div class="portfolio-card__meta-top">
-                <span class="portfolio-card__number">03</span>
-                <span class="portfolio-card__type">Personal Project</span>
-              </div>
-              <h3 class="portfolio-card__title">One Calc</h3>
-              <p class="portfolio-card__desc">An all-in-one calculator for everyday math, with a Convert Hub that puts
+            </button>
+            <div class="project__body">
+              <p class="project__meta"><span class="project__n">03</span>Personal project</p>
+              <h3 class="project__title">One Calc</h3>
+              <p class="project__desc">An all-in-one calculator for everyday math, with a Convert Hub that puts
                 the major unit conversions in one place.</p>
-              <div class="portfolio-card__footer">
-                <div class="portfolio-card__footer-left">
-                  <div class="portfolio-card__meta-block">
-                    <span class="portfolio-card__micro-label">Role</span>
-                    <span class="portfolio-card__role-val">Built End-to-End</span>
-                  </div>
-                  <div class="portfolio-card__meta-block">
-                    <span class="portfolio-card__micro-label">Stack</span>
-                    <span class="portfolio-card__stack-val">Flutter · Provider · MVVM Architecture · Unit Conversion</span>
-                  </div>
-                </div>
-                <div class="portfolio-card__footer-divider"></div>
-                <div class="portfolio-card__footer-right">
-                  <span class="portfolio-card__micro-label">Delivered in</span>
-                  <span class="portfolio-card__time-val">~2 weeks</span>
-                </div>
-              </div>
+              <dl class="project__facts">
+                <div><dt>Role</dt><dd>Built end to end</dd></div>
+                <div><dt>Delivered in</dt><dd>~2 weeks</dd></div>
+                <div class="project__stack"><dt>Stack</dt><dd>Flutter, Provider, MVVM architecture, unit conversion</dd></div>
+              </dl>
             </div>
           </article>
 
-          <!-- APP 04 -->
-          <article class="portfolio-card portfolio-card--reverse reveal">
-            <div class="portfolio-card__mockup portfolio-card__mockup--clickable"
-              data-gallery='["./assets/apps/nexdial.webp"]'>
+          <article class="project">
+            <button class="project__shot" type="button" data-gallery='["./assets/apps/nexdial.webp"]' aria-label="Enlarge screenshot: NexDial - Call dialer App">
               <img src="./assets/apps/nexdial.webp" alt="NexDial - Call dialer App" loading="lazy" decoding="async">
-              <div class="portfolio-card__mockup-overlay">
-                <span class="portfolio-card__mockup-hint">⤢</span>
-              </div>
-            </div>
-            <div class="portfolio-card__content">
-              <div class="portfolio-card__meta-top">
-                <span class="portfolio-card__number">04</span>
-                <span class="portfolio-card__type">Client Project</span>
-              </div>
-              <span class="portfolio-card__live-badge">● Live on Play Store</span>
-              <h3 class="portfolio-card__title">NexDial - Call Dialer App</h3>
-              <p class="portfolio-card__desc">A simple, fast call dialer for Android. I handled the release and
+            </button>
+            <div class="project__body">
+              <p class="project__meta"><span class="project__n">04</span>Client project <span class="badge-live"><span class="pulse pulse--sm" aria-hidden="true"></span>Live on Play Store</span></p>
+              <h3 class="project__title">NexDial, a call dialer app</h3>
+              <p class="project__desc">A simple, fast call dialer for Android. I handled the release and
                 deployment on Google Play.</p>
-              <div class="portfolio-card__footer">
-                <div class="portfolio-card__footer-left">
-                  <div class="portfolio-card__meta-block">
-                    <span class="portfolio-card__micro-label">Role</span>
-                    <span class="portfolio-card__role-val">Deploy on Play Store</span>
-                  </div>
-                  <div class="portfolio-card__meta-block">
-                    <span class="portfolio-card__micro-label">Stack</span>
-                    <span class="portfolio-card__stack-val">Play console · Deployment · Account Managed</span>
-                  </div>
-                </div>
-                <div class="portfolio-card__footer-divider"></div>
-                <div class="portfolio-card__footer-right">
-                  <span class="portfolio-card__micro-label">Delivered in</span>
-                  <span class="portfolio-card__time-val">~2 weeks</span>
-                </div>
-              </div>
-
-              <div class="portfolio-card__actions">
-              <a href="https://play.google.com/store/apps/details?id=com.shahzaibtechstudios.nexdial"
-  class="btn btn--outline" target="_blank" rel="noopener noreferrer" style="width:fit-content;">
-                  View on Play Store →
-                </a>
-              </div>
+              <dl class="project__facts">
+                <div><dt>Role</dt><dd>Deploy on Play Store</dd></div>
+                <div><dt>Delivered in</dt><dd>~2 weeks</dd></div>
+                <div class="project__stack"><dt>Stack</dt><dd>Play Console, deployment, account managed</dd></div>
+              </dl>
+              <a href="https://play.google.com/store/apps/details?id=com.shahzaibtechstudios.nexdial" class="link-arrow" target="_blank" rel="noopener noreferrer">View on Play Store<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17L17 7M8 7h9v9"/></svg></a>
             </div>
           </article>
 
-
-
-
-
-
-
-
+          <article class="project project--end">
+            <div class="project__body">
+              <p class="project__end-big"><span class="count" data-count="5" data-suffix="+">5+</span> apps built. 4 featured here.</p>
+              <p class="project__desc">These are the highlights. The work now is AI systems. Follow along to see it ship.</p>
+              <a href="#newsletter" class="btn btn--ghost magnetic">Follow the build</a>
+            </div>
+          </article>
 
         </div>
-
-        <div class="portfolio__bottom">
-          <div class="portfolio__bottom-stats">
-            <div class="portfolio__bottom-stat">
-              <span class="portfolio__bottom-stat-value"><span class="count" data-count="5" data-suffix="+">5+</span></span>
-              <span class="portfolio__bottom-stat-label">Apps Built</span>
-            </div>
-            <div class="portfolio__bottom-stat-divider"></div>
-            <div class="portfolio__bottom-stat">
-              <span class="portfolio__bottom-stat-value"><span class="count" data-count="4">4</span></span>
-              <span class="portfolio__bottom-stat-label">Featured Here</span>
-            </div>
-          </div>
-          <p class="portfolio__bottom-text">These are the highlights. The work now is AI systems — follow along to see it ship.</p>
-          <a href="#newsletter" class="btn btn--outline" style="width:fit-content; padding: 12px 32px;">Follow the
-            Build →</a>
-        </div>
-
+        <div class="reel__progress" aria-hidden="true"><span id="reel-progress"></span></div>
       </div>
     </section>
 
-    <hr class="section-divider">
-
-
-
     <!-- ========== GITHUB ========== -->
-    <section class="section" id="github">
+    <section class="section github" id="github">
       <div class="container">
-        <p class="eyebrow">// GITHUB</p>
-        <h2 class="section-title reveal">Read the Code.</h2>
-        <p class="section-subtext">Client work stays private. These repos are open.</p>
+        <header class="section-head">
+          <p class="section-head__time"><span>02:00</span> GitHub</p>
+          <h2 class="section-title split">Read the code.</h2>
+          <p class="section-sub">Client work stays private. These repos are open.</p>
+        </header>
 
-        <div class="gh reveal">
+        <div class="gh">
           <div class="gh__repos">
-            <a class="repo" href="https://github.com/MrHaseebKhalid/MrHaseebKhalid-Portfolio-site" target="_blank" rel="noopener noreferrer" data-repo="MrHaseebKhalid-Portfolio-site">
+            <a class="repo spotlight" href="https://github.com/MrHaseebKhalid/MrHaseebKhalid-Portfolio-site" target="_blank" rel="noopener noreferrer" data-repo="MrHaseebKhalid-Portfolio-site">
               <span class="repo__name">MrHaseebKhalid-Portfolio-site</span>
               <span class="repo__desc">This website. Plain HTML, CSS, and JavaScript with no build step.</span>
-              <span class="repo__meta"><span class="repo__lang repo__lang--css">CSS</span><span>Updated <time data-pushed>Dec 15, 2026</time></span></span>
+              <span class="repo__meta"><span class="repo__lang repo__lang--css">CSS</span><span>Updated <time data-pushed>Dec 23, 2026</time></span></span>
             </a>
-            <a class="repo" href="https://github.com/MrHaseebKhalid/Expenzo" target="_blank" rel="noopener noreferrer" data-repo="Expenzo">
+            <a class="repo spotlight" href="https://github.com/MrHaseebKhalid/Expenzo" target="_blank" rel="noopener noreferrer" data-repo="Expenzo">
               <span class="repo__name">Expenzo</span>
               <span class="repo__desc">Personal finance app with offline storage, cloud sync, and PDF export.</span>
               <span class="repo__meta"><span class="repo__lang repo__lang--dart">Dart</span><span>Updated <time data-pushed>Dec 9, 2026</time></span></span>
             </a>
-            <a class="repo" href="https://github.com/MrHaseebKhalid/Leetcode-solutions" target="_blank" rel="noopener noreferrer" data-repo="Leetcode-solutions">
+            <a class="repo spotlight" href="https://github.com/MrHaseebKhalid/Leetcode-solutions" target="_blank" rel="noopener noreferrer" data-repo="Leetcode-solutions">
               <span class="repo__name">Leetcode-solutions</span>
               <span class="repo__desc">Python practice. I still train the fundamentals I ask agents to use.</span>
               <span class="repo__meta"><span class="repo__lang repo__lang--python">Python</span><span>Updated <time data-pushed>Aug 19, 2026</time></span></span>
             </a>
           </div>
-          <div class="gh__feed">
-            <div class="gh__feed-head"><span>Latest commits to this site</span><span class="gh__status" id="gh-status">SAVED COPY</span></div>
+
+          <div class="gh__feed terminal">
+            <div class="terminal__head">
+              <span class="console__dots" aria-hidden="true"><i></i><i></i><i></i></span>
+              <span class="terminal__title">git log --oneline · this site</span>
+              <span class="gh__status" id="gh-status">saved copy</span>
+            </div>
             <ul class="gh__commits" id="gh-commits">
-              <li><a href="https://github.com/MrHaseebKhalid/MrHaseebKhalid-Portfolio-site/commit/03ccad6" target="_blank" rel="noopener noreferrer"><code>03ccad6</code><span>Fix invisible scroll progress bar: raise above navbar, drive rendered width</span><time>Dec 16, 2026</time></a></li>
-              <li><a href="https://github.com/MrHaseebKhalid/MrHaseebKhalid-Portfolio-site/commit/ac4b894" target="_blank" rel="noopener noreferrer"><code>ac4b894</code><span>Fix broken live animations: isolate failures, autostart hero counters and console</span><time>Dec 16, 2026</time></a></li>
-              <li><a href="https://github.com/MrHaseebKhalid/MrHaseebKhalid-Portfolio-site/commit/6f747bf" target="_blank" rel="noopener noreferrer"><code>6f747bf</code><span>Add live motion: scroll progress, count-up stats, live PKT clock</span><time>Dec 16, 2026</time></a></li>
-              <li><a href="https://github.com/MrHaseebKhalid/MrHaseebKhalid-Portfolio-site/commit/05199cf" target="_blank" rel="noopener noreferrer"><code>05199cf</code><span>Rewrite Hero, About, and Now with before-to-now copy focused on current work</span><time>Dec 16, 2026</time></a></li>
-              <li><a href="https://github.com/MrHaseebKhalid/MrHaseebKhalid-Portfolio-site/commit/8d9e31a" target="_blank" rel="noopener noreferrer"><code>8d9e31a</code><span>Remove unused old portrait</span><time>Dec 15, 2026</time></a></li>
+              <li><a href="https://github.com/MrHaseebKhalid/MrHaseebKhalid-Portfolio-site/commit/a2f5a92" target="_blank" rel="noopener noreferrer"><code>a2f5a92</code><span>feat: add GitHub showcase with recent commits</span><time>Dec 23, 2026</time></a></li>
+              <li><a href="https://github.com/MrHaseebKhalid/MrHaseebKhalid-Portfolio-site/commit/d991700" target="_blank" rel="noopener noreferrer"><code>d991700</code><span>feat: add case study of this website</span><time>Dec 23, 2026</time></a></li>
+              <li><a href="https://github.com/MrHaseebKhalid/MrHaseebKhalid-Portfolio-site/commit/557c7ed" target="_blank" rel="noopener noreferrer"><code>557c7ed</code><span>feat: show the agent workflow in About</span><time>Dec 23, 2026</time></a></li>
+              <li><a href="https://github.com/MrHaseebKhalid/MrHaseebKhalid-Portfolio-site/commit/e82065c" target="_blank" rel="noopener noreferrer"><code>e82065c</code><span>fix: make screenshot previews usable by keyboard</span><time>Dec 23, 2026</time></a></li>
+              <li><a href="https://github.com/MrHaseebKhalid/MrHaseebKhalid-Portfolio-site/commit/72951b4" target="_blank" rel="noopener noreferrer"><code>72951b4</code><span>style: tighten hero portrait and even out section spacing</span><time>Dec 23, 2026</time></a></li>
             </ul>
           </div>
         </div>
-        <a href="https://github.com/MrHaseebKhalid/" class="btn btn--primary gh__cta" target="_blank" rel="noopener noreferrer">See My GitHub Profile →</a>
+        <a href="https://github.com/MrHaseebKhalid/" class="btn btn--primary magnetic gh__cta" target="_blank" rel="noopener noreferrer">See my GitHub profile<svg class="btn__icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17L17 7M8 7h9v9"/></svg></a>
       </div>
     </section>
-
-    <hr class="section-divider">
 
     <!-- ========== METHOD ========== -->
-    <section class="section" id="method">
-      <div class="container">
-        <p class="eyebrow">// HOW I THINK</p>
-        <h2 class="section-title reveal">My Operating System.</h2>
-        <p class="section-subtext">Every decision goes through five steps, in this exact order. I learned it from
-          Elon Musk — and it works.</p>
+    <section class="section method" id="method">
+      <div class="container method__grid">
+        <header class="section-head method__head">
+          <p class="section-head__time"><span>03:30</span> How I think</p>
+          <h2 class="section-title split">My operating system.</h2>
+          <p class="section-sub">Every decision goes through five steps, in this exact order. I learned it from
+            Elon Musk, and it works.</p>
+          <p class="method__big" aria-hidden="true"><span id="method-n">1</span><small>/5</small></p>
+        </header>
 
-        <div class="process__timeline">
-
-          <article class="process-step reveal">
-            <div class="process-step__left">
-              <span class="process-step__number">01</span>
-              <div class="process-step__dot"></div>
-              <div class="process-step__line"></div>
-            </div>
-            <div class="process-step__right">
-              <div class="process-step__head">
-                <h3 class="process-step__title">Make the Requirements Less Dumb</h3>
-                <span class="process-step__time">Question it</span>
-              </div>
-              <p class="process-step__desc">Question the requirement before building anything. Most of the work
+        <ol class="method__steps">
+          <li class="rule">
+            <span class="rule__n">1</span>
+            <div>
+              <h3 class="rule__title">Make the requirements less dumb</h3>
+              <p class="rule__desc">Question the requirement before building anything. Most of the work
                 disappears right here.</p>
             </div>
-          </article>
-
-          <article class="process-step reveal">
-            <div class="process-step__left">
-              <span class="process-step__number">02</span>
-              <div class="process-step__dot"></div>
-              <div class="process-step__line"></div>
+          </li>
+          <li class="rule">
+            <span class="rule__n">2</span>
+            <div>
+              <h3 class="rule__title">Delete the part</h3>
+              <p class="rule__desc">Delete the step, the feature, the process. If you can cut it, cut it.</p>
             </div>
-            <div class="process-step__right">
-              <div class="process-step__head">
-                <h3 class="process-step__title">Delete the Part</h3>
-                <span class="process-step__time">Cut it</span>
-              </div>
-              <p class="process-step__desc">Delete the step, the feature, the process. If you can cut it, cut it.</p>
+          </li>
+          <li class="rule">
+            <span class="rule__n">3</span>
+            <div>
+              <h3 class="rule__title">Simplify or optimize</h3>
+              <p class="rule__desc">Only what survives gets simplified. Simple scales, complex fails.</p>
             </div>
-          </article>
-
-          <article class="process-step reveal">
-            <div class="process-step__left">
-              <span class="process-step__number">03</span>
-              <div class="process-step__dot"></div>
-              <div class="process-step__line"></div>
+          </li>
+          <li class="rule">
+            <span class="rule__n">4</span>
+            <div>
+              <h3 class="rule__title">Accelerate cycle time</h3>
+              <p class="rule__desc">Move faster. Shorter loops, quicker feedback, faster shipping.</p>
             </div>
-            <div class="process-step__right">
-              <div class="process-step__head">
-                <h3 class="process-step__title">Simplify or Optimize</h3>
-                <span class="process-step__time">Simplify</span>
-              </div>
-              <p class="process-step__desc">Only what survives gets simplified. Simple scales, complex fails.</p>
-            </div>
-          </article>
-
-          <article class="process-step reveal">
-            <div class="process-step__left">
-              <span class="process-step__number">04</span>
-              <div class="process-step__dot"></div>
-              <div class="process-step__line"></div>
-            </div>
-            <div class="process-step__right">
-              <div class="process-step__head">
-                <h3 class="process-step__title">Accelerate Cycle Time</h3>
-                <span class="process-step__time">Speed up</span>
-              </div>
-              <p class="process-step__desc">Move faster. Shorter loops, quicker feedback, faster shipping.</p>
-            </div>
-          </article>
-
-          <article class="process-step reveal">
-            <div class="process-step__left">
-              <span class="process-step__number">05</span>
-              <div class="process-step__dot"></div>
-              <div class="process-step__line"></div>
-            </div>
-            <div class="process-step__right">
-              <div class="process-step__head">
-                <h3 class="process-step__title">Automate</h3>
-                <span class="process-step__time">Automate</span>
-              </div>
-              <p class="process-step__desc">Automate last — never first. Only after deleting, simplifying, and
+          </li>
+          <li class="rule">
+            <span class="rule__n">5</span>
+            <div>
+              <h3 class="rule__title">Automate</h3>
+              <p class="rule__desc">Automate last, never first. Only after deleting, simplifying, and
                 speeding up.</p>
             </div>
-          </article>
-
-        </div>
-
-        <div class="process__summary">
-          <div class="process__summary-stats" style="margin-right: 30px;">
-            <div class="process__summary-stat">
-              <span class="process__summary-val">5 Steps</span>
-              <span class="process__summary-label">One Order, Always</span>
-            </div>
-            <div class="process__summary-divider"></div>
-            <div class="process__summary-stat">
-              <span class="process__summary-val">Ship Fast</span>
-              <span class="process__summary-label">Break Fast, Ship Fast</span>
-            </div>
-            <div class="process__summary-divider"></div>
-            <div class="process__summary-stat">
-              <span class="process__summary-val">Iterate</span>
-              <span class="process__summary-label">Overnight, Every Night</span>
-            </div>
-          </div>
-          <a href="#newsletter" class="btn btn--outline"
-            style="width:fit-content; padding:12px 32px; align-self:center;">Follow the Build →</a>
-        </div>
-
+          </li>
+        </ol>
       </div>
     </section>
 
-    <hr class="section-divider">
+    <!-- ========== DAWN: NEWSLETTER + CONTACT ========== -->
+    <div class="dawn">
 
-
-    <!-- ========== NEWSLETTER ========== -->
-    <section class="section" id="newsletter">
-      <div class="container" style="text-align: center;">
-        <p class="eyebrow">// NEWSLETTER</p>
-        <h2 class="section-title reveal">The Build Log, in Your Inbox.</h2>
-        <p class="section-subtext" style="margin-left: auto; margin-right: auto;">One short email when I ship
-          something worth reading. No spam, no fluff — just the raw log.</p>
-        <p class="newsletter__dateline">Filed from Liaquat Pur — read by humans, written by one.</p>
-
-        <!-- NEWSLETTER SIGNUP:
-          Uses the same Formspree form as the contact form (already set up and working).
-          The hidden "form-type" field tags the submission as a newsletter signup so it
-          is easy to tell apart from contact messages in the inbox. No new account needed.
-        -->
-        <form class="newsletter-form" action="https://formspree.io/f/xojbvgbo" method="POST"
-          style="max-width: 520px; margin: 0 auto; text-align: left;">
-          <input type="hidden" name="form-type" value="newsletter">
-          <input type="hidden" name="_subject" value="New newsletter signup — mrhaseebkhalid.com">
-          <div class="form-group">
-            <label for="newsletter-email">Email Address</label>
-            <input type="email" id="newsletter-email" name="email" required placeholder="you@email.com"
-              autocomplete="email">
+      <section class="section newsletter" id="newsletter">
+        <div class="container newsletter__inner">
+          <div>
+            <p class="section-head__time"><span>04:30</span> Newsletter</p>
+            <h2 class="section-title split">The build log, in your inbox.</h2>
+            <p class="section-sub">One short email when I ship something worth reading. No spam, no fluff, just
+              the raw log. Filed from Liaquat Pur, read by humans, written by one.</p>
           </div>
-          <button type="submit" class="btn btn--primary btn--full">Get the Updates →</button>
-        </form>
 
-        <p class="section-subtext" style="margin-top: 16px; margin-left: auto; margin-right: auto;">No spam.
-          Unsubscribe anytime.</p>
-      </div>
-    </section>
+          <!-- NEWSLETTER SIGNUP:
+            Uses the same Formspree form as the contact form (already set up and working).
+            The hidden "form-type" field tags the submission as a newsletter signup so it
+            is easy to tell apart from contact messages in the inbox. No new account needed.
+          -->
+          <form class="newsletter-form" action="https://formspree.io/f/xojbvgbo" method="POST">
+            <input type="hidden" name="form-type" value="newsletter">
+            <input type="hidden" name="_subject" value="New newsletter signup — mrhaseebkhalid.com">
+            <label for="newsletter-email" class="field__label">Email address</label>
+            <div class="newsletter-form__row">
+              <input type="email" id="newsletter-email" name="email" required placeholder="you@email.com"
+                autocomplete="email" class="field">
+              <button type="submit" class="btn btn--primary">Get the updates</button>
+            </div>
+            <p class="form-note">No spam. Unsubscribe anytime.</p>
+          </form>
+        </div>
+      </section>
 
-    <hr class="section-divider">
+      <section class="section contact" id="contact">
+        <div class="container">
+          <p class="section-head__time"><span>05:00</span> Contact</p>
+          <h2 class="contact__title" aria-label="Say hello.">
+            <span class="contact__word" aria-hidden="true">Say</span>
+            <span class="contact__word" aria-hidden="true">hello.</span>
+          </h2>
+          <p class="section-sub">Questions, ideas, or just want to talk shop? I read everything.</p>
 
-
-
-
-    <!-- ========== CONTACT ========== -->
-    <section class="section" id="contact">
-      <div class="container">
-        <p class="eyebrow">// CONTACT</p>
-        <h2 class="section-title reveal">Say Hello.</h2>
-        <p class="section-subtext">Questions, ideas, or just want to talk shop? I read everything.</p>
-
-        <div class="contact__grid">
-          <div class="contact__form-wrap reveal">
+          <div class="contact__grid">
             <!-- CONTACT FORM SETUP:
-              1. Go to https://formspree.io and sign up for free
-              2. Create a new form — it gives you a Form ID (looks like: xpzgkdnr)
-              3. Replace YOUR_FORM_ID in the action URL below with your actual form ID
-              4. Formspree will send all form submissions directly to your email
+              Formspree form xojbvgbo sends every submission to Haseeb's email.
             -->
             <form class="contact-form" action="https://formspree.io/f/xojbvgbo" method="POST">
               <div class="form-group">
-                <label for="name">Full Name</label>
-                <input type="text" id="name" name="name" required placeholder="Your name" autocomplete="name">
+                <label for="name" class="field__label">Full name</label>
+                <input type="text" id="name" name="name" required placeholder="Your name" autocomplete="name" class="field">
               </div>
               <div class="form-group">
-                <label for="email">Email Address</label>
-                <input type="email" id="email" name="email" required placeholder="you@company.com" autocomplete="email">
+                <label for="email" class="field__label">Email address</label>
+                <input type="email" id="email" name="email" required placeholder="you@company.com" autocomplete="email" class="field">
               </div>
-              <div class="form-group">
-                <label for="message">Your message</label>
-                <textarea id="message" name="message" rows="6" required
+              <div class="form-group form-group--full">
+                <label for="message" class="field__label">Your message</label>
+                <textarea id="message" name="message" rows="5" required class="field"
                   placeholder="What's on your mind?"></textarea>
               </div>
-              <button type="submit" class="btn btn--primary btn--full">Send Message →</button>
+              <button type="submit" class="btn btn--primary btn--full magnetic">Send message</button>
             </form>
+
+            <aside class="contact__panel">
+              <p class="contact__response"><span class="pulse" aria-hidden="true"></span>I read every message, usually within a day.</p>
+              <div class="social-links">
+                <a href="https://www.linkedin.com/in/mrhaseebkhalid/" class="social-link" target="_blank"
+                  rel="noopener noreferrer" aria-label="LinkedIn">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                    stroke-linejoin="round" aria-hidden="true">
+                    <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z" />
+                    <rect x="2" y="9" width="4" height="12" />
+                    <circle cx="4" cy="4" r="2" />
+                  </svg>
+                  <span>LinkedIn</span>
+                </a>
+                <a href="https://github.com/mrhaseebkhalid/" class="social-link" target="_blank" rel="noopener noreferrer"
+                  aria-label="GitHub">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                    stroke-linejoin="round" aria-hidden="true">
+                    <path
+                      d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22" />
+                  </svg>
+                  <span>GitHub</span>
+                </a>
+                <a href="https://www.facebook.com/mrhaseebkhalid/" class="social-link" target="_blank"
+                  rel="noopener noreferrer" aria-label="Facebook">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                    stroke-linejoin="round" aria-hidden="true">
+                    <path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z" />
+                  </svg>
+                  <span>Facebook</span>
+                </a>
+                <a href="https://x.com/mrhaseebkhalid" class="social-link" target="_blank" rel="noopener noreferrer"
+                  aria-label="X">
+                  <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                    <path
+                      d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231 5.451-6.231Zm-1.161 17.52h1.833L7.084 4.126H5.117l11.966 15.644Z" />
+                  </svg>
+                  <span>X</span>
+                </a>
+                <a href="https://www.tiktok.com/@mrhaseebkhalid" class="social-link" target="_blank"
+                  rel="noopener noreferrer" aria-label="TikTok">
+                  <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                    <path
+                      d="M12.525.02c1.31-.02 2.61-.01 3.91-.02.08 1.53.63 3.09 1.75 4.17 1.12 1.11 2.7 1.62 4.24 1.79v4.03c-1.44-.05-2.89-.35-4.2-.97-.57-.26-1.1-.59-1.62-.93-.01 2.92.01 5.84-.02 8.75-.08 1.4-.54 2.79-1.35 3.94-1.31 1.92-3.58 3.17-5.91 3.21-1.43.08-2.86-.31-4.08-1.03-2.02-1.19-3.44-3.37-3.65-5.71-.02-.5-.03-1-.01-1.49.18-1.9 1.12-3.72 2.58-4.96 1.66-1.44 3.98-2.13 6.15-1.72.02 1.48-.04 2.96-.04 4.44-.99-.32-2.15-.23-3.02.37-.63.41-1.11 1.04-1.36 1.75-.21.51-.15 1.07-.14 1.61.24 1.64 1.82 3.02 3.5 2.87 1.12-.01 2.19-.66 2.77-1.61.19-.33.4-.67.41-1.06.1-1.79.06-3.57.07-5.36.01-4.03-.01-8.05.02-12.07Z" />
+                  </svg>
+                  <span>TikTok</span>
+                </a>
+              </div>
+            </aside>
           </div>
-
-          <aside class="contact__panel reveal">
-            <hr class="contact__divider">
-
-            <div class="social-links">
-              <a href="https://www.linkedin.com/in/mrhaseebkhalid/" class="social-link" target="_blank"
-                rel="noopener noreferrer" aria-label="LinkedIn">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
-                  stroke-linejoin="round">
-                  <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z" />
-                  <rect x="2" y="9" width="4" height="12" />
-                  <circle cx="4" cy="4" r="2" />
-                </svg>
-              </a>
-              <a href="https://github.com/mrhaseebkhalid/" class="social-link" target="_blank" rel="noopener noreferrer"
-                aria-label="GitHub">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
-                  stroke-linejoin="round">
-                  <path
-                    d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22" />
-                </svg>
-              </a>
-              <a href="https://www.facebook.com/mrhaseebkhalid/" class="social-link" target="_blank"
-                rel="noopener noreferrer" aria-label="Facebook">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
-                  stroke-linejoin="round">
-                  <path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z" />
-                </svg>
-              </a>
-              <a href="https://x.com/mrhaseebkhalid" class="social-link" target="_blank" rel="noopener noreferrer"
-                aria-label="X">
-                <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-                  <path
-                    d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231 5.451-6.231Zm-1.161 17.52h1.833L7.084 4.126H5.117l11.966 15.644Z" />
-                </svg>
-              </a>
-              <a href="https://www.tiktok.com/@mrhaseebkhalid" class="social-link" target="_blank"
-                rel="noopener noreferrer" aria-label="TikTok">
-                <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-                  <path
-                    d="M12.525.02c1.31-.02 2.61-.01 3.91-.02.08 1.53.63 3.09 1.75 4.17 1.12 1.11 2.7 1.62 4.24 1.79v4.03c-1.44-.05-2.89-.35-4.2-.97-.57-.26-1.1-.59-1.62-.93-.01 2.92.01 5.84-.02 8.75-.08 1.4-.54 2.79-1.35 3.94-1.31 1.92-3.58 3.17-5.91 3.21-1.43.08-2.86-.31-4.08-1.03-2.02-1.19-3.44-3.37-3.65-5.71-.02-.5-.03-1-.01-1.49.18-1.9 1.12-3.72 2.58-4.96 1.66-1.44 3.98-2.13 6.15-1.72.02 1.48-.04 2.96-.04 4.44-.99-.32-2.15-.23-3.02.37-.63.41-1.11 1.04-1.36 1.75-.21.51-.15 1.07-.14 1.61.24 1.64 1.82 3.02 3.5 2.87 1.12-.01 2.19-.66 2.77-1.61.19-.33.4-.67.41-1.06.1-1.79.06-3.57.07-5.36.01-4.03-.01-8.05.02-12.07Z" />
-                </svg>
-              </a>
-            </div>
-
-            <p class="contact__response">⚡ I read every message — usually within a day</p>
-          </aside>
         </div>
-      </div>
-    </section>
+      </section>
+
+    </div>
 
   </main>
 
   <!-- ========== LIGHTBOX ========== -->
-  <div class="lightbox" id="lightbox" aria-hidden="true" role="dialog" aria-modal="true">
+  <div class="lightbox" id="lightbox" aria-hidden="true" role="dialog" aria-modal="true" aria-label="Screenshot preview">
     <div class="lightbox__backdrop" id="lightbox-backdrop"></div>
     <button class="lightbox__close" id="lightbox-close" aria-label="Close preview">✕</button>
     <div class="lightbox__content">
-      <img class="lightbox__img" id="lightbox-img" src="" alt="App preview">
+      <img class="lightbox__img" id="lightbox-img" src="data:," alt="App preview">
       <div class="lightbox__nav" id="lightbox-nav">
         <button class="lightbox__btn lightbox__prev" id="lightbox-prev" aria-label="Previous image">←</button>
         <span class="lightbox__counter" id="lightbox-counter"></span>
@@ -904,13 +697,10 @@
     </div>
   </div>
 
-
-
   <!-- ========== FOOTER ========== -->
   <footer class="footer">
-    <div class="footer__top">
-      <div class="container footer__top-inner">
-        <a href="#" class="footer__logo">MrHaseebKhalid</a>
+    <div class="container">
+      <div class="footer__top">
         <nav class="footer__nav" aria-label="Footer navigation">
           <a href="#about" class="footer__nav-link">About</a>
           <a href="#now" class="footer__nav-link">Now</a>
@@ -919,24 +709,25 @@
           <a href="#method" class="footer__nav-link">Method</a>
           <a href="#contact" class="footer__nav-link">Contact</a>
         </nav>
+        <a href="#" class="footer__top-link">Back to top</a>
       </div>
-    </div>
-    <div class="footer__bottom">
-      <div class="container footer__bottom-inner">
+      <a href="#" class="footer__wordmark" aria-label="MrHaseebKhalid, back to top"><span aria-hidden="true">MrHaseebKhalid</span></a>
+      <div class="footer__bottom">
         <p class="footer__copy">© 2026 Haseeb Khalid. All rights reserved.</p>
-        <div class="footer__avail">
-          <span class="footer__avail-dot"></span>
-          <span>Building in public — follow along</span>
-        </div>
+        <p class="footer__avail"><span class="pulse pulse--sm" aria-hidden="true"></span>Building in public, follow along</p>
         <p class="footer__role">Generalist Builder &amp; AI Orchestrator</p>
       </div>
     </div>
   </footer>
 
-  <!-- GSAP -->
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
-  <script src="script.js"></script>
+  <!-- GSAP (all plugins, SplitText included, are free since 3.13) -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.13.0/gsap.min.js" defer></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.13.0/ScrollTrigger.min.js" defer></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.13.0/SplitText.min.js" defer></script>
+  <script src="script.js" defer></script>
+  <script src="js/orbit.js" defer></script>
+  <script src="js/motion.js" defer></script>
+  <script src="js/interaction.js" defer></script>
 </body>
 
 </html>
