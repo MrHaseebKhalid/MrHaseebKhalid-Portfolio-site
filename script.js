@@ -8,13 +8,6 @@
 
   document.documentElement.classList.add('js');
 
-  // ---------- Lucide Icons ----------
-  function initIcons() {
-    if (typeof lucide !== 'undefined') {
-      lucide.createIcons();
-    }
-  }
-
   // ---------- Navbar scroll state ----------
   const navbar = document.getElementById('navbar');
   const navToggle = document.getElementById('nav-toggle');
@@ -95,7 +88,7 @@
   // Fallback: show everything if GSAP is missing, reduced motion is on,
   // or any animation step throws — content must never stay hidden.
   function showAllAnimated() {
-    document.querySelectorAll('.reveal, .hero__eyebrow, .hero__trust, .hero__headline, .hero__subheadline, .hero__ctas, .hero__availability, .hero__visual, .hero__stats, .hero__scroll').forEach((el) => {
+    document.querySelectorAll('.reveal, .hero__eyebrow, .hero__trust, .hero__headline, .hero__subheadline, .hero__ctas, .hero__availability, .hero__visual, .hero__stats').forEach((el) => {
       el.style.opacity = '1';
       el.style.transform = 'none';
     });
@@ -118,7 +111,7 @@
 
     // Set initial state FIRST before any animation runs
     gsap.set(
-      ['.hero__eyebrow', '.hero__trust', '.hero__headline', '.hero__subheadline', '.hero__ctas', '.hero__availability', '.hero__visual', '.hero__stats', '.hero__scroll'],
+      ['.hero__eyebrow', '.hero__trust', '.hero__headline', '.hero__subheadline', '.hero__ctas', '.hero__availability', '.hero__visual', '.hero__stats'],
       { y: 28 }
     );
 
@@ -130,8 +123,7 @@
       .to('.hero__visual', { opacity: 1, y: 0, duration: 0.7 }, '-=0.5')
       .to('.hero__ctas', { opacity: 1, y: 0, duration: 0.6 }, '-=0.3')
       .to('.hero__availability', { opacity: 1, y: 0, duration: 0.5 }, '-=0.2')
-      .to('.hero__stats', { opacity: 1, y: 0, duration: 0.6 }, '-=0.2')
-      .to('.hero__scroll', { opacity: 1, y: 0, duration: 0.5 }, '-=0.1');
+      .to('.hero__stats', { opacity: 1, y: 0, duration: 0.6 }, '-=0.2');
 
 
 
@@ -239,15 +231,6 @@
     });
   }
 
-  // ---------- Init on DOM ready ----------
-  if (document.readyState === 'loading') {
-    document.addEventListener('DOMContentLoaded', initIcons);
-  } else {
-    initIcons();
-  }
-
-  // Re-init icons after Lucide deferred script loads
-  window.addEventListener('load', initIcons);
 
 
 
