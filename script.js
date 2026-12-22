@@ -641,3 +641,78 @@ function prefillForm(message) {
   }
   } catch (e) {}
 })();
+
+// ---------- GitHub: refresh repo dates and commits from the public API ----------
+// The HTML ships with a saved copy. If GitHub is slow, blocked, or rate limited
+// (60 requests an hour per visitor), that copy simply stays on the page.
+(function () {
+  var list = document.getElementById('gh-commits');
+  var status = document.getElementById('gh-status');
+  if (!list || !status || !window.fetch) return;
+
+  var USER = 'MrHaseebKhalid';
+  var SITE = USER + '-Portfolio-site';
+  var API = 'https://api.github.com/';
+  var TTL = 30 * 60 * 1000;
+
+  function load(path) {
+    var key = 'gh:' + path;
+    try {
+      var hit = JSON.parse(sessionStorage.getItem(key));
+      if (hit && Date.now() - hit.t < TTL) return Promise.resolve(hit.d);
+    } catch (e) {}
+    return fetch(API + path).then(function (r) {
+      if (!r.ok) throw new Error('GitHub ' + r.status);
+      return r.json();
+    }).then(function (d) {
+      try { sessionStorage.setItem(key, JSON.stringify({ t: Date.now(), d: d })); } catch (e) {}
+      return d;
+    });
+  }
+
+  function day(iso) {
+    return new Date(iso).toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric', timeZone: 'Asia/Karachi' });
+  }
+
+  function refresh() {
+    load('repos/' + USER + '/' + SITE + '/commits?per_page=5').then(function (commits) {
+      if (!Array.isArray(commits) || !commits.length) return;
+      var frag = document.createDocumentFragment();
+      commits.forEach(function (c) {
+        var li = document.createElement('li');
+        var a = document.createElement('a');
+        var code = document.createElement('code');
+        var text = document.createElement('span');
+        var time = document.createElement('time');
+        a.href = 'https://github.com/' + USER + '/' + SITE + '/commit/' + encodeURIComponent(c.sha);
+        a.target = '_blank';
+        a.rel = 'noopener noreferrer';
+        code.textContent = c.sha.slice(0, 7);
+        text.textContent = c.commit.message.split('\n')[0];
+        time.textContent = day(c.commit.committer.date);
+        a.append(code, text, time);
+        li.append(a);
+        frag.append(li);
+      });
+      list.replaceChildren(frag);
+      status.textContent = 'LIVE FROM GITHUB';
+      status.classList.add('is-live');
+    }).catch(function () {});
+
+    load('users/' + USER + '/repos?per_page=100').then(function (repos) {
+      repos.forEach(function (r) {
+        var card = document.querySelector('[data-repo="' + r.name + '"] [data-pushed]');
+        if (card) card.textContent = day(r.pushed_at);
+      });
+    }).catch(function () {});
+  }
+
+  if ('IntersectionObserver' in window) {
+    var io = new IntersectionObserver(function (entries) {
+      if (entries.some(function (e) { return e.isIntersecting; })) { io.disconnect(); refresh(); }
+    }, { rootMargin: '600px' });
+    io.observe(document.getElementById('github'));
+  } else {
+    refresh();
+  }
+})();
