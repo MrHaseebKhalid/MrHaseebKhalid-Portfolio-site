@@ -2930,7 +2930,7 @@ button {
 }
 
 /* ============================================
-   PROOF: agent loop
+   PROOF: agent loop, case study
    ============================================ */
 
 :focus-visible { outline: 2px solid var(--accent-hover); outline-offset: 3px; }
@@ -2939,7 +2939,7 @@ button {
   .hero__portrait img { aspect-ratio: 5 / 4; object-position: center 12%; }
 }
 
-.loop {
+.loop, .case {
   background: var(--bg-secondary);
   border: 1px solid var(--border);
   border-radius: 12px;
@@ -2955,7 +2955,19 @@ button {
 .loop__note { display: flex; align-items: baseline; gap: 10px; padding-top: 16px; border-top: 1px solid var(--border-subtle); font-size: 14px; color: var(--text-secondary); }
 .loop__key { flex: none; width: 8px; height: 8px; border-radius: 50%; background: #22c55e; }
 
+.case { padding: 40px; margin-bottom: 80px; }
+.case__kicker { font-family: var(--font-mono); font-size: 13px; color: #22c55e; }
+.case__title { font-family: var(--font-heading); font-size: clamp(26px, 3.2vw, 36px); font-weight: 800; line-height: 1.15; letter-spacing: -0.02em; margin: 10px 0 28px; max-width: 22ch; text-wrap: balance; }
+.case__grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 28px; margin-bottom: 32px; }
+.case__grid dt { font-size: 14px; font-weight: 500; margin-bottom: 6px; }
+.case__grid dd { font-size: 15px; line-height: 1.55; color: var(--text-secondary); }
+
+@media (max-width: 900px) {
+  .case__grid { grid-template-columns: 1fr 1fr; }
+}
 @media (max-width: 576px) {
-  .loop { padding: 24px 20px; }
+  .loop, .case { padding: 24px 20px; }
   .loop__step { grid-template-columns: 1fr; gap: 2px; }
+  .case { margin-bottom: 56px; }
+  .case__grid { grid-template-columns: 1fr; gap: 20px; }
 }
