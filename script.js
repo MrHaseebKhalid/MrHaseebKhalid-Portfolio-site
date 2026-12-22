@@ -1,718 +1,476 @@
 /**
- * mrhaseebkhalid.com — Portfolio Scripts
- * GSAP animations, navbar, mobile menu, smooth scroll
+ * mrhaseebkhalid.com — core site script
+ * Navigation, the live console, clock, GitHub feed, lightbox, forms and
+ * the scroll-driven "night shift" progress. Works without GSAP.
+ * Animation lives in js/motion.js, the hero map in js/orbit.js and
+ * pointer effects in js/interaction.js.
  */
 
 (function () {
   'use strict';
 
-  document.documentElement.classList.add('js');
-
-  // ---------- Navbar scroll state ----------
-  const navbar = document.getElementById('navbar');
-  const navToggle = document.getElementById('nav-toggle');
-  const navMenu = document.getElementById('nav-menu');
-
-  function handleNavbarScroll() {
-    if (window.scrollY > 40) {
-      navbar.classList.add('navbar--scrolled');
-    } else {
-      navbar.classList.remove('navbar--scrolled');
-    }
-  }
-
-  // ---------- Mobile menu ----------
-  function toggleMobileMenu(forceClose) {
-    const isOpen = navMenu.classList.contains('navbar__nav--open');
-    const shouldOpen = forceClose === true ? false : !isOpen;
-
-    navMenu.classList.toggle('navbar__nav--open', shouldOpen);
-    navToggle.classList.toggle('navbar__toggle--active', shouldOpen);
-    navToggle.setAttribute('aria-expanded', shouldOpen);
-    document.body.style.overflow = shouldOpen ? 'hidden' : '';
-  }
-
-  navToggle.addEventListener('click', () => toggleMobileMenu());
-
-  navMenu.querySelectorAll('.nav-link, .navbar__cta-mobile').forEach((link) => {
-    link.addEventListener('click', () => toggleMobileMenu(true));
-  });
-
-  window.addEventListener('scroll', handleNavbarScroll, { passive: true });
-  // Active nav link on scroll
-  const sections = document.querySelectorAll('section[id]');
-  const navLinks = document.querySelectorAll('.nav-link');
-
-  function updateActiveNav() {
-    const scrollY = window.scrollY + navbar.offsetHeight + 40;
-    sections.forEach(section => {
-      const top = section.offsetTop;
-      const height = section.offsetHeight;
-      const id = section.getAttribute('id');
-      if (scrollY >= top && scrollY < top + height) {
-        navLinks.forEach(link => {
-          link.classList.remove('active');
-          if (link.getAttribute('href') === '#' + id) {
-            link.classList.add('active');
-          }
-        });
-      }
-    });
-  }
-
-  window.addEventListener('scroll', updateActiveNav, { passive: true });
-  updateActiveNav();
-
-  handleNavbarScroll();
-
-  // ---------- Smooth scroll offset for fixed navbar ----------
-  document.querySelectorAll('a[href^="#"]').forEach((anchor) => {
-    anchor.addEventListener('click', function (e) {
-      const targetId = this.getAttribute('href');
-      if (targetId === '#') return;
-
-      const target = document.querySelector(targetId);
-      if (!target) return;
-
-      e.preventDefault();
-      const navHeight = navbar.offsetHeight;
-      const top = target.getBoundingClientRect().top + window.scrollY - navHeight;
-
-      window.scrollTo({ top, behavior: 'smooth' });
-    });
-  });
-
-  // ---------- GSAP Animations ----------
-  const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-
-  // Fallback: show everything if GSAP is missing, reduced motion is on,
-  // or any animation step throws — content must never stay hidden.
-  function showAllAnimated() {
-    document.querySelectorAll('.reveal, .hero__eyebrow, .hero__trust, .hero__headline, .hero__subheadline, .hero__ctas, .hero__availability, .hero__visual, .hero__stats').forEach((el) => {
-      el.style.opacity = '1';
-      el.style.transform = 'none';
-    });
-  }
-
-  // ScrollTrigger is a separate CDN file: it can fail while GSAP loads.
-  // Registering an undefined plugin used to throw here and abort the whole
-  // script (clock, counters, console, progress all dead). Guard it, and
-  // isolate any animation failure so it can never kill the rest of the page.
-  const hasGSAP = typeof gsap !== 'undefined' && !prefersReducedMotion;
-  const hasScrollTrigger = hasGSAP && typeof ScrollTrigger !== 'undefined';
-
-  if (hasGSAP) {
-    try {
-      if (hasScrollTrigger) gsap.registerPlugin(ScrollTrigger);
-
-    // Hero entrance
-    const heroTl = gsap.timeline({ defaults: { ease: 'power3.out' } });
-
-
-    // Set initial state FIRST before any animation runs
-    gsap.set(
-      ['.hero__eyebrow', '.hero__trust', '.hero__headline', '.hero__subheadline', '.hero__ctas', '.hero__availability', '.hero__visual', '.hero__stats'],
-      { y: 28 }
-    );
-
-    heroTl
-      .to('.hero__eyebrow', { opacity: 1, y: 0, duration: 0.6, delay: 0.2 })
-      .to('.hero__trust', { opacity: 1, y: 0, duration: 0.5 }, '-=0.3')
-      .to('.hero__headline', { opacity: 1, y: 0, duration: 0.8 }, '-=0.3')
-      .to('.hero__subheadline', { opacity: 1, y: 0, duration: 0.7 }, '-=0.4')
-      .to('.hero__visual', { opacity: 1, y: 0, duration: 0.7 }, '-=0.5')
-      .to('.hero__ctas', { opacity: 1, y: 0, duration: 0.6 }, '-=0.3')
-      .to('.hero__availability', { opacity: 1, y: 0, duration: 0.5 }, '-=0.2')
-      .to('.hero__stats', { opacity: 1, y: 0, duration: 0.6 }, '-=0.2');
-
-
-
-    // Section reveals — ScrollTrigger only. Without it, show the sections
-    // at once instead of leaving them hidden at opacity 0.
-    if (hasScrollTrigger) {
-    gsap.utils.toArray('.reveal').forEach((el) => {
-      if (
-        el.closest('.services__grid') ||
-        el.classList.contains('process-step') ||
-        el.classList.contains('portfolio-card')
-      ) {
-        return;
-      }
-      gsap.to(el, {
-        scrollTrigger: {
-          trigger: el,
-          start: 'top 88%',
-          toggleActions: 'play none none none',
-        },
-        opacity: 1,
-        y: 0,
-        duration: 0.8,
-        ease: 'power3.out',
-      });
-    });
-
-    // Stagger service cards
-    ScrollTrigger.batch('.services__grid .reveal', {
-      start: 'top 85%',
-      onEnter: (batch) => {
-        gsap.to(batch, {
-          opacity: 1,
-          y: 0,
-          duration: 0.7,
-          stagger: 0.1,
-          ease: 'power3.out',
-          overwrite: true,
-        });
-      },
-    });
-
-    // Stagger process steps
-    ScrollTrigger.batch('.process-step.reveal', {
-      start: 'top 88%',
-      onEnter: (batch) => {
-        gsap.to(batch, {
-          opacity: 1,
-          y: 0,
-          duration: 0.7,
-          stagger: 0.12,
-          ease: 'power3.out',
-          overwrite: true,
-        });
-      },
-    });
-
-    // Portfolio cards stagger
-    ScrollTrigger.batch('.portfolio-card.reveal', {
-      start: 'top 85%',
-      onEnter: (batch) => {
-        gsap.to(batch, {
-          opacity: 1,
-          y: 0,
-          duration: 0.85,
-          stagger: 0.15,
-          ease: 'power3.out',
-          overwrite: true,
-        });
-      },
-    });
-
-    // Method steps light up as you scroll past them
-    gsap.utils.toArray('.process-step').forEach((step) => {
-      ScrollTrigger.create({
-        trigger: step,
-        start: 'top 70%',
-        onEnter: () => step.classList.add('is-active'),
-        onLeaveBack: () => step.classList.remove('is-active'),
-      });
-    });
-    } else {
-      document.querySelectorAll('.reveal').forEach((el) => {
-        el.style.opacity = '1';
-        el.style.transform = 'none';
-      });
-    }
-    } catch (e) {
-      showAllAnimated();
-    }
-  } else {
-    // No GSAP or reduced motion — show everything
-    showAllAnimated();
-  }
-
-  // ---------- Form submit feedback (optional UX) ----------
-  const contactForm = document.querySelector('.contact-form');
-  if (contactForm) {
-    contactForm.addEventListener('submit', function () {
-      const btn = this.querySelector('button[type="submit"]');
-      if (btn) {
-        btn.textContent = 'Sending...';
-        btn.disabled = true;
-      }
-    });
-  }
-
-
-
-
-})();
-
-
-// ---------- Service card contact form prefill ----------
-function prefillForm(message) {
-  setTimeout(() => {
-    const textarea = document.querySelector('#message');
-    if (textarea) {
-      textarea.value = message;
-      textarea.focus();
-      textarea.scrollIntoView({ behavior: 'smooth', block: 'center' });
-    }
-  }, 600);
-}
-
-
-
-// ---------- Lightbox ----------
-(function () {
-  try {
-  const lightbox = document.getElementById('lightbox');
-  if (!lightbox) return;
-
-  const lightboxImg = document.getElementById('lightbox-img');
-  const lightboxClose = document.getElementById('lightbox-close');
-  const lightboxBackdrop = document.getElementById('lightbox-backdrop');
-  const lightboxPrev = document.getElementById('lightbox-prev');
-  const lightboxNext = document.getElementById('lightbox-next');
-  const lightboxCounter = document.getElementById('lightbox-counter');
-
-  let gallery = [];
-  let index = 0;
-
-  // --- Zoom / pan state ---
-  let zoomScale = 1;
-  let panX = 0;
-  let panY = 0;
-  let isDragging = false;
-  let dragStartX = 0;
-  let dragStartY = 0;
-  let dragStartPanX = 0;
-  let dragStartPanY = 0;
-  const MIN_SCALE = 1;
-  const MAX_SCALE = 4;
-
-  function applyTransform() {
-    lightboxImg.style.transform =
-      'scale(' + zoomScale + ') translate(' + panX + 'px, ' + panY + 'px)';
-    lightboxImg.style.cursor =
-      zoomScale > 1 ? (isDragging ? 'grabbing' : 'grab') : 'default';
-  }
-
-  function resetZoom() {
-    zoomScale = 1;
-    panX = 0;
-    panY = 0;
-    isDragging = false;
-    applyTransform();
-  }
-
-  // Ctrl + mouse scroll to zoom
-  lightboxImg.addEventListener('wheel', function (e) {
-    if (!e.ctrlKey) return;
-    e.preventDefault();
-    const delta = e.deltaY > 0 ? 0.85 : 1.15;
-    zoomScale = Math.min(MAX_SCALE, Math.max(MIN_SCALE, zoomScale * delta));
-    if (zoomScale === MIN_SCALE) { panX = 0; panY = 0; }
-    applyTransform();
-  }, { passive: false });
-
-  // Double-click to toggle zoom
-  lightboxImg.addEventListener('dblclick', function () {
-    if (zoomScale > 1) {
-      resetZoom();
-    } else {
-      zoomScale = 2;
-      applyTransform();
-    }
-  });
-
-  // Mouse drag to pan
-  lightboxImg.addEventListener('mousedown', function (e) {
-    if (zoomScale <= 1) return;
-    isDragging = true;
-    dragStartX = e.clientX;
-    dragStartY = e.clientY;
-    dragStartPanX = panX;
-    dragStartPanY = panY;
-    lightboxImg.style.cursor = 'grabbing';
-    e.preventDefault();
-  });
-
-  document.addEventListener('mousemove', function (e) {
-    if (!isDragging) return;
-    const dx = (e.clientX - dragStartX) / zoomScale;
-    const dy = (e.clientY - dragStartY) / zoomScale;
-    panX = dragStartPanX + dx;
-    panY = dragStartPanY + dy;
-    applyTransform();
-  });
-
-  document.addEventListener('mouseup', function () {
-    if (!isDragging) return;
-    isDragging = false;
-    applyTransform();
-  });
-
-  // --- Open / close / navigate ---
-  function open(images, i) {
-    gallery = images;
-    index = i;
-    resetZoom();
-    update();
-    lightbox.classList.add('lightbox--open');
-    lightbox.setAttribute('aria-hidden', 'false');
-    document.body.style.overflow = 'hidden';
-  }
-
-  function close() {
-    lightbox.classList.remove('lightbox--open');
-    lightbox.setAttribute('aria-hidden', 'true');
-    document.body.style.overflow = '';
-    resetZoom();
-  }
-
-  function update() {
-    lightboxImg.src = gallery[index];
-    resetZoom();
-    const multiple = gallery.length > 1;
-    lightboxPrev.style.display = multiple ? 'flex' : 'none';
-    lightboxNext.style.display = multiple ? 'flex' : 'none';
-    lightboxCounter.textContent = multiple ? (index + 1) + ' / ' + gallery.length : '';
-  }
-
-  document.querySelectorAll('.portfolio-card__mockup--clickable').forEach(function (el) {
-    var show = function () {
-      var images = JSON.parse(el.dataset.gallery || '[]');
-      if (images.length) open(images, 0);
-    };
-    var img = el.querySelector('img');
-    el.setAttribute('role', 'button');
-    el.setAttribute('tabindex', '0');
-    el.setAttribute('aria-label', 'Enlarge screenshot: ' + (img ? img.alt : 'app'));
-    el.addEventListener('click', show);
-    el.addEventListener('keydown', function (e) {
-      if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); show(); }
-    });
-  });
-
-  lightboxClose.addEventListener('click', close);
-  lightboxBackdrop.addEventListener('click', close);
-
-  lightboxPrev.addEventListener('click', function (e) {
-    e.stopPropagation();
-    index = (index - 1 + gallery.length) % gallery.length;
-    update();
-  });
-
-  lightboxNext.addEventListener('click', function (e) {
-    e.stopPropagation();
-    index = (index + 1) % gallery.length;
-    update();
-  });
-
-  document.addEventListener('keydown', function (e) {
-    if (!lightbox.classList.contains('lightbox--open')) return;
-    if (e.key === 'Escape') close();
-    if (e.key === 'ArrowLeft') { index = (index - 1 + gallery.length) % gallery.length; update(); }
-    if (e.key === 'ArrowRight') { index = (index + 1) % gallery.length; update(); }
-  });
-  } catch (e) { /* lightbox is optional — never block the rest of the page */ }
-})();
-
-// ---------- Orchestration console (live build log) ----------
-// Types the agent log line by line, in a loop. The agent chips
-// above the log light up while their agent is "working".
-// Reduced motion: the whole log is shown statically, no typing.
-(function () {
-  try {
-  var log = document.getElementById('console-log');
-  var chips = document.querySelectorAll('#console-agents .console__agent');
-  if (!log) return;
-
-  var LINES = [
-    { agent: 'haseeb', text: 'brief: CRM follow-ups slipping — automate them' },
-    { agent: 'claude', text: 'reading the repo… risks flagged first' },
-    { agent: 'cursor', text: 'scaffolding the CRM… 4 files changed' },
-    { agent: 'muse', text: 'plan checks out — 1 edge case to fix' },
-    { agent: 'n8n', text: 'wiring triggers… webhook live' },
-    { agent: 'haseeb', text: 'docker up — CRM and automations running' },
-    { agent: 'grokbot', text: 'testing end to end… all green' },
-    { agent: 'haseeb', text: 'shipped. logging it in public →' },
-  ];
-  var MAX_LINES = 5;
-  var TYPE_MS = 18;
-  var LINE_PAUSE_MS = 450;
-  var LOOP_PAUSE_MS = 3200;
+  var root = document.documentElement;
+  root.classList.add('js');
 
   var reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (reduced) root.classList.add('reduced');
 
-  function tagHtml(agent) {
-    return '<span class="console__tag" data-agent="' + agent + '">' + agent + '</span>';
+  // Run each part on its own so one failure can never take the page down.
+  function safe(name, fn) {
+    try { fn(); } catch (e) { if (window.console) console.warn('[site] ' + name + ' failed', e); }
   }
 
-  function setChip(agent, state) {
-    chips.forEach(function (chip) {
-      if (chip.dataset.agent !== agent) return;
-      chip.classList.toggle('is-live', state === 'live');
-      chip.classList.toggle('is-done', state === 'done');
-    });
-  }
+  /* ---------- Navbar: scrolled state, hide on scroll down ---------- */
+  safe('navbar', function () {
+    var navbar = document.getElementById('navbar');
+    var lastY = window.scrollY;
+    var ticking = false;
 
-  function setAllChipsDone() {
-    chips.forEach(function (chip) {
-      chip.classList.remove('is-live');
-      chip.classList.add('is-done');
-    });
-  }
-
-  function clearChips() {
-    chips.forEach(function (chip) {
-      chip.classList.remove('is-live', 'is-done');
-    });
-  }
-
-  // Reduced motion: show the whole log, no typing.
-  if (reduced) {
-    log.innerHTML = LINES.map(function (line) {
-      return '<p class="console__line">' + tagHtml(line.agent) + '<span class="console__text">' + line.text + '</span></p>';
-    }).join('');
-    setAllChipsDone();
-    return;
-  }
-
-  var lineIndex = 0;
-
-  function typeLine() {
-    if (document.hidden) {
-      setTimeout(typeLine, 500);
-      return;
+    function update() {
+      var y = window.scrollY;
+      navbar.classList.toggle('navbar--scrolled', y > 40);
+      var menuOpen = document.body.classList.contains('menu-open');
+      navbar.classList.toggle('is-hidden', !menuOpen && y > 600 && y > lastY + 4);
+      if (y < lastY - 4 || y < 600) navbar.classList.remove('is-hidden');
+      lastY = y;
+      ticking = false;
     }
-    var line = LINES[lineIndex];
-    var p = document.createElement('p');
-    p.className = 'console__line';
-    p.innerHTML = tagHtml(line.agent) + '<span class="console__text"></span><span class="console__cursor"></span>';
-    log.appendChild(p);
-    while (log.children.length > MAX_LINES) {
-      log.removeChild(log.firstChild);
-    }
-    setChip(line.agent, 'live');
-    var textEl = p.querySelector('.console__text');
-    var i = 0;
-    (function typeChar() {
-      if (document.hidden) {
-        setTimeout(typeChar, 500);
-        return;
-      }
-      if (i <= line.text.length) {
-        textEl.textContent = line.text.slice(0, i);
-        i += 1;
-        setTimeout(typeChar, TYPE_MS);
-      } else {
-        var cursor = p.querySelector('.console__cursor');
-        if (cursor) cursor.remove();
-        setChip(line.agent, 'done');
-        lineIndex += 1;
-        if (lineIndex < LINES.length) {
-          setTimeout(typeLine, LINE_PAUSE_MS);
-        } else {
-          setTimeout(function () {
-            log.innerHTML = '';
-            clearChips();
-            lineIndex = 0;
-            setTimeout(typeLine, 600);
-          }, LOOP_PAUSE_MS);
-        }
-      }
-    })();
-  }
 
-  // Start once the console is near the viewport so the typing is seen.
-  // rootMargin: the log sits just below the fold at laptop height
-  // (y ~860 at 794px tall), so a plain threshold never fires on load and
-  // the console sat empty until the visitor scrolled.
-  log.innerHTML = '';
-  if ('IntersectionObserver' in window) {
-    var started = false;
-    var observer = new IntersectionObserver(function (entries) {
-      if (entries[0].isIntersecting && !started) {
-        started = true;
-        observer.disconnect();
-        setTimeout(typeLine, 800);
-      }
-    }, { threshold: 0.2, rootMargin: '0px 0px 300px 0px' });
-    observer.observe(log);
-  } else {
-    setTimeout(typeLine, 800);
-  }
-  } catch (e) { /* console stays as the static HTML log — never block the rest */ }
-})();
-
-// ---------- Live bits: scroll progress, animated counters, PKT clock ----------
-// Scroll progress bar, count-up stats, and a live Liaquat Pur clock so the
-// page keeps moving. Reduced motion: final values shown, no animation.
-(function () {
-  var reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-
-  // Scroll progress — isolated: a failure here must not kill counters/clock.
-  try {
-  var progress = document.getElementById('scroll-progress');
-  function updateProgress() {
-    if (!progress) return;
-    var h = document.documentElement;
-    var max = h.scrollHeight - h.clientHeight;
-    var scrolled = h.scrollTop || window.scrollY || 0;
-    var ratio = max > 0 ? scrolled / max : 0;
-    if (ratio < 0) ratio = 0;
-    if (ratio > 1) ratio = 1;
-    // Drive rendered width directly (not scaleX): the painted width is the
-    // progress, so it is visible even if transforms are ignored, and a
-    // cached old stylesheet's scaleX(0) cannot hide it.
-    progress.style.width = (ratio * 100).toFixed(2) + '%';
-    progress.style.transform = 'scaleX(1)';
-  }
-  window.addEventListener('scroll', updateProgress, { passive: true });
-  window.addEventListener('resize', updateProgress);
-  window.addEventListener('load', updateProgress);
-  updateProgress();
-  } catch (e) {}
-
-  // Animated counters (.count elements with data-count + optional data-suffix)
-  try {
-  var counters = document.querySelectorAll('.count');
-  function runCounter(el) {
-    var target = parseInt(el.getAttribute('data-count'), 10);
-    var suffix = el.getAttribute('data-suffix') || '';
-    if (isNaN(target)) return;
-    if (reduced) {
-      el.textContent = target + suffix;
-      return;
-    }
-    var start = null;
-    var duration = 1200;
-    function step(ts) {
-      if (!start) start = ts;
-      var p = Math.min((ts - start) / duration, 1);
-      var eased = 1 - Math.pow(1 - p, 3);
-      el.textContent = Math.round(target * eased) + suffix;
-      if (p < 1) requestAnimationFrame(step);
-    }
-    requestAnimationFrame(step);
-  }
-  // Hero stats sit below the fold at laptop height (y ~1050 at 794px tall),
-  // so an IntersectionObserver alone never fires on load and the count-up is
-  // never seen. Start those on load, after a beat so the motion is visible;
-  // every other counter still animates when scrolled into view.
-  var seen = new WeakSet();
-  var heroCounters = document.querySelectorAll('.hero__stats .count');
-  heroCounters.forEach(function (el) {
-    seen.add(el);
-    setTimeout(function () { runCounter(el); }, 600);
+    window.addEventListener('scroll', function () {
+      if (!ticking) { ticking = true; requestAnimationFrame(update); }
+    }, { passive: true });
+    update();
   });
-  if ('IntersectionObserver' in window) {
-    var observer = new IntersectionObserver(function (entries) {
-      entries.forEach(function (entry) {
-        if (entry.isIntersecting && !seen.has(entry.target)) {
-          seen.add(entry.target);
-          runCounter(entry.target);
-          observer.unobserve(entry.target);
-        }
-      });
-    }, { threshold: 0.4 });
-    counters.forEach(function (el) { if (!seen.has(el)) observer.observe(el); });
-  } else {
-    counters.forEach(function (el) { if (!seen.has(el)) runCounter(el); });
-  }
-  } catch (e) {}
 
-  // Live PKT clock (Asia/Karachi) — isolated, with a manual UTC+5 fallback:
-  // some browsers (minimal-ICU builds) throw on the timeZone option, which
-  // used to leave the clock stuck at "--:--:--" forever.
-  try {
-  var clock = document.getElementById('pkt-clock');
-  if (clock) {
+  /* ---------- Mobile menu ---------- */
+  safe('menu', function () {
+    var toggle = document.getElementById('nav-toggle');
+    var menu = document.getElementById('nav-menu');
+
+    function setOpen(open) {
+      menu.classList.toggle('navbar__nav--open', open);
+      toggle.classList.toggle('navbar__toggle--active', open);
+      toggle.setAttribute('aria-expanded', String(open));
+      toggle.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
+      document.body.classList.toggle('menu-open', open);
+      document.body.style.overflow = open ? 'hidden' : '';
+    }
+
+    toggle.addEventListener('click', function () {
+      setOpen(!menu.classList.contains('navbar__nav--open'));
+    });
+    menu.querySelectorAll('a').forEach(function (a) {
+      a.addEventListener('click', function () { setOpen(false); });
+    });
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape' && menu.classList.contains('navbar__nav--open')) {
+        setOpen(false);
+        toggle.focus();
+      }
+    });
+    window.addEventListener('resize', function () {
+      if (window.innerWidth > 880) setOpen(false);
+    });
+  });
+
+  /* ---------- Active section: nav link + sliding pill ---------- */
+  safe('active-nav', function () {
+    var links = Array.prototype.slice.call(document.querySelectorAll('.nav-link'));
+    var pill = document.querySelector('.navbar__pill');
+    var list = document.querySelector('.navbar__links');
+    var map = {};
+    links.forEach(function (l) { map[l.getAttribute('href').slice(1)] = l; });
+    // Newsletter sits between Method and Contact; light up Contact for it.
+    map.newsletter = map.contact;
+
+    function movePill(link) {
+      if (!pill || !list) return;
+      if (!link || window.innerWidth <= 880) { pill.style.opacity = '0'; return; }
+      var lr = list.getBoundingClientRect();
+      var r = link.getBoundingClientRect();
+      pill.style.width = r.width + 'px';
+      pill.style.transform = 'translateX(' + (r.left - lr.left) + 'px)';
+      pill.style.opacity = '1';
+    }
+
+    var current = null;
+    function setActive(id) {
+      var link = map[id] || null;
+      if (link === current) return;
+      current = link;
+      links.forEach(function (l) { l.classList.toggle('active', l === link); });
+      movePill(link);
+    }
+
+    if (!('IntersectionObserver' in window)) return;
+    var sections = Object.keys(map).map(function (id) { return document.getElementById(id); }).filter(Boolean);
+    var hero = document.getElementById('hero');
+    var visible = {};
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) { visible[e.target.id] = e.isIntersecting; });
+      var pick = null;
+      sections.forEach(function (s) { if (visible[s.id]) pick = s.id; });
+      if (visible.hero) pick = null;
+      setActive(pick);
+    }, { rootMargin: '-45% 0px -50% 0px' });
+    sections.forEach(function (s) { io.observe(s); });
+    if (hero) io.observe(hero);
+
+    links.forEach(function (l) {
+      l.addEventListener('mouseenter', function () { movePill(l); });
+    });
+    if (list) list.addEventListener('mouseleave', function () { movePill(current); });
+    window.addEventListener('resize', function () { movePill(current); });
+  });
+
+  /* ---------- Night shift: scroll progress → 18:00…05:00 + dawn ---------- */
+  safe('shift', function () {
+    var shift = document.getElementById('shift');
+    var timeEl = document.getElementById('shift-time');
+    var START = 18 * 60;            // 18:00
+    var LENGTH = 11 * 60;           // to 05:00
+    var ticking = false;
+
+    function pad(n) { return (n < 10 ? '0' : '') + n; }
+
+    function update() {
+      var max = document.documentElement.scrollHeight - window.innerHeight;
+      var p = max > 0 ? Math.min(1, Math.max(0, window.scrollY / max)) : 0;
+      if (shift) shift.style.setProperty('--p', p.toFixed(4));
+      // Dawn only starts to show in the last third of the page
+      root.style.setProperty('--dawn-p', Math.max(0, (p - 0.62) / 0.38).toFixed(3));
+      if (timeEl) {
+        var mins = Math.round(START + p * LENGTH) % (24 * 60);
+        timeEl.textContent = pad(Math.floor(mins / 60)) + ':' + pad(mins % 60);
+      }
+      ticking = false;
+    }
+
+    window.addEventListener('scroll', function () {
+      if (!ticking) { ticking = true; requestAnimationFrame(update); }
+    }, { passive: true });
+    window.addEventListener('resize', update);
+    update();
+  });
+
+  /* ---------- Ticker: duplicate the run so the loop is seamless ---------- */
+  safe('ticker', function () {
+    var track = document.querySelector('.ticker__track');
+    if (!track || reduced) return;
+    var items = Array.prototype.slice.call(track.children);
+    items.forEach(function (n) { track.appendChild(n.cloneNode(true)); });
+  });
+
+  /* ---------- Live PKT clock ---------- */
+  safe('clock', function () {
+    var clock = document.getElementById('pkt-clock');
+    if (!clock) return;
     var fmt = null;
     try {
       fmt = new Intl.DateTimeFormat('en-GB', {
-        timeZone: 'Asia/Karachi',
-        hour: '2-digit', minute: '2-digit', second: '2-digit', hourCycle: 'h23',
+        timeZone: 'Asia/Karachi', hour: '2-digit', minute: '2-digit', second: '2-digit', hourCycle: 'h23',
       });
       fmt.format(new Date());
     } catch (e) { fmt = null; }
-    var pad2 = function (n) { return (n < 10 ? '0' : '') + n; };
-    var tick = function () {
+    function pad(n) { return (n < 10 ? '0' : '') + n; }
+    function tick() {
       var now = new Date();
       if (fmt) {
         clock.textContent = fmt.format(now) + ' PKT';
       } else {
         var pkt = new Date(now.getTime() + (now.getTimezoneOffset() + 300) * 60000);
-        clock.textContent = pad2(pkt.getHours()) + ':' + pad2(pkt.getMinutes()) + ':' + pad2(pkt.getSeconds()) + ' PKT';
+        clock.textContent = pad(pkt.getHours()) + ':' + pad(pkt.getMinutes()) + ':' + pad(pkt.getSeconds()) + ' PKT';
       }
-    };
+    }
     tick();
     setInterval(tick, 1000);
-  }
-  } catch (e) {}
-})();
+  });
 
-// ---------- GitHub: refresh repo dates and commits from the public API ----------
-// The HTML ships with a saved copy. If GitHub is slow, blocked, or rate limited
-// (60 requests an hour per visitor), that copy simply stays on the page.
-(function () {
-  var list = document.getElementById('gh-commits');
-  var status = document.getElementById('gh-status');
-  if (!list || !status || !window.fetch) return;
+  /* ---------- Orchestration console ----------
+     Types an example run line by line. Each line fires an "agent:work"
+     event, which js/orbit.js turns into a packet on the hero map. */
+  safe('console', function () {
+    var log = document.getElementById('console-log');
+    if (!log) return;
 
-  var USER = 'MrHaseebKhalid';
-  var SITE = USER + '-Portfolio-site';
-  var API = 'https://api.github.com/';
-  var TTL = 30 * 60 * 1000;
+    var LINES = [
+      { agent: 'haseeb', text: 'brief: CRM follow-ups slipping, automate them' },
+      { agent: 'claude', text: 'reading the repo… risks flagged first' },
+      { agent: 'cursor', text: 'scaffolding the CRM… 4 files changed' },
+      { agent: 'muse', text: 'plan checks out, 1 edge case to fix' },
+      { agent: 'cursor', text: 'edge case fixed in a small commit' },
+      { agent: 'n8n', text: 'wiring triggers… webhook live' },
+      { agent: 'docker', text: 'compose up… CRM and automations running' },
+      { agent: 'grokbot', text: 'testing end to end… all green' },
+      { agent: 'haseeb', text: 'checked on real screens. shipped.' },
+      { agent: 'haseeb', text: 'logging it in public' },
+    ];
+    var MAX = 5;
 
-  function load(path) {
-    var key = 'gh:' + path;
-    try {
-      var hit = JSON.parse(sessionStorage.getItem(key));
-      if (hit && Date.now() - hit.t < TTL) return Promise.resolve(hit.d);
-    } catch (e) {}
-    return fetch(API + path).then(function (r) {
-      if (!r.ok) throw new Error('GitHub ' + r.status);
-      return r.json();
-    }).then(function (d) {
-      try { sessionStorage.setItem(key, JSON.stringify({ t: Date.now(), d: d })); } catch (e) {}
-      return d;
+    function line(agent, text) {
+      var p = document.createElement('p');
+      p.className = 'console__line';
+      var tag = document.createElement('span');
+      tag.className = 'console__tag';
+      tag.dataset.agent = agent;
+      tag.textContent = agent;
+      var t = document.createElement('span');
+      t.className = 'console__text';
+      t.textContent = text || '';
+      p.append(tag, t);
+      return p;
+    }
+
+    function emit(agent, phase) {
+      window.dispatchEvent(new CustomEvent('agent:work', { detail: { agent: agent, phase: phase } }));
+    }
+
+    if (reduced) return; // the static HTML log stays
+
+    var i = 0;
+    function next() {
+      if (document.hidden) { setTimeout(next, 600); return; }
+      var L = LINES[i];
+      var p = line(L.agent, '');
+      var textEl = p.lastChild;
+      var cur = document.createElement('span');
+      cur.className = 'console__cursor';
+      p.appendChild(cur);
+      log.appendChild(p);
+      while (log.children.length > MAX) log.removeChild(log.firstChild);
+      emit(L.agent, 'start');
+
+      var c = 0;
+      (function type() {
+        if (c <= L.text.length) {
+          textEl.textContent = L.text.slice(0, c);
+          c += 1;
+          setTimeout(type, 16 + Math.random() * 18);
+        } else {
+          cur.remove();
+          emit(L.agent, 'done');
+          i += 1;
+          if (i >= LINES.length) {
+            i = 0;
+            setTimeout(function () { log.innerHTML = ''; next(); }, 3000);
+          } else {
+            setTimeout(next, 520);
+          }
+        }
+      })();
+    }
+
+    var started = false;
+    function start() {
+      if (started) return;
+      started = true;
+      log.innerHTML = '';
+      setTimeout(next, 600);
+    }
+    // Start after the intro; never wait more than ~3s for it
+    window.addEventListener('intro:done', start);
+    setTimeout(start, 3200);
+  });
+
+  /* ---------- Count-up numbers (fallback when GSAP is not around) ---------- */
+  safe('counters', function () {
+    if (typeof window.gsap !== 'undefined' && !reduced) return; // motion.js handles them
+    document.querySelectorAll('.count').forEach(function (el) {
+      el.textContent = el.dataset.count + (el.dataset.suffix || '');
     });
-  }
+  });
 
-  function day(iso) {
-    return new Date(iso).toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric', timeZone: 'Asia/Karachi' });
-  }
+  /* ---------- GitHub: refresh repo dates and commits ----------
+     The HTML ships with a saved copy. If GitHub is slow, blocked or rate
+     limited (60 requests an hour per visitor), that copy stays. */
+  safe('github', function () {
+    var list = document.getElementById('gh-commits');
+    var status = document.getElementById('gh-status');
+    if (!list || !status || !window.fetch) return;
 
-  function refresh() {
-    load('repos/' + USER + '/' + SITE + '/commits?per_page=5').then(function (commits) {
-      if (!Array.isArray(commits) || !commits.length) return;
-      var frag = document.createDocumentFragment();
-      commits.forEach(function (c) {
-        var li = document.createElement('li');
-        var a = document.createElement('a');
-        var code = document.createElement('code');
-        var text = document.createElement('span');
-        var time = document.createElement('time');
-        a.href = 'https://github.com/' + USER + '/' + SITE + '/commit/' + encodeURIComponent(c.sha);
-        a.target = '_blank';
-        a.rel = 'noopener noreferrer';
-        code.textContent = c.sha.slice(0, 7);
-        text.textContent = c.commit.message.split('\n')[0];
-        time.textContent = day(c.commit.committer.date);
-        a.append(code, text, time);
-        li.append(a);
-        frag.append(li);
+    var USER = 'MrHaseebKhalid';
+    var SITE = USER + '-Portfolio-site';
+    var API = 'https://api.github.com/';
+    var TTL = 30 * 60 * 1000;
+
+    function load(path) {
+      var key = 'gh:' + path;
+      try {
+        var hit = JSON.parse(sessionStorage.getItem(key));
+        if (hit && Date.now() - hit.t < TTL) return Promise.resolve(hit.d);
+      } catch (e) {}
+      return fetch(API + path).then(function (r) {
+        if (!r.ok) throw new Error('GitHub ' + r.status);
+        return r.json();
+      }).then(function (d) {
+        try { sessionStorage.setItem(key, JSON.stringify({ t: Date.now(), d: d })); } catch (e) {}
+        return d;
       });
-      list.replaceChildren(frag);
-      status.textContent = 'LIVE FROM GITHUB';
-      status.classList.add('is-live');
-    }).catch(function () {});
+    }
 
-    load('users/' + USER + '/repos?per_page=100').then(function (repos) {
-      repos.forEach(function (r) {
-        var card = document.querySelector('[data-repo="' + r.name + '"] [data-pushed]');
-        if (card) card.textContent = day(r.pushed_at);
+    function day(iso) {
+      return new Date(iso).toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric', timeZone: 'Asia/Karachi' });
+    }
+
+    function refresh() {
+      load('repos/' + USER + '/' + SITE + '/commits?per_page=5').then(function (commits) {
+        if (!Array.isArray(commits) || !commits.length) return;
+        var frag = document.createDocumentFragment();
+        commits.forEach(function (c, n) {
+          var li = document.createElement('li');
+          var a = document.createElement('a');
+          var code = document.createElement('code');
+          var text = document.createElement('span');
+          var time = document.createElement('time');
+          a.href = 'https://github.com/' + USER + '/' + SITE + '/commit/' + encodeURIComponent(c.sha);
+          a.target = '_blank';
+          a.rel = 'noopener noreferrer';
+          code.textContent = c.sha.slice(0, 7);
+          text.textContent = c.commit.message.split('\n')[0];
+          time.textContent = day(c.commit.committer.date);
+          a.append(code, text, time);
+          li.append(a);
+          li.style.animation = 'line-in 0.4s ' + (n * 0.07) + 's both cubic-bezier(0.22,1,0.36,1)';
+          frag.append(li);
+        });
+        list.replaceChildren(frag);
+        status.textContent = 'live from GitHub';
+        status.classList.add('is-live');
+      }).catch(function () {});
+
+      load('users/' + USER + '/repos?per_page=100').then(function (repos) {
+        if (!Array.isArray(repos)) return;
+        repos.forEach(function (r) {
+          var card = document.querySelector('[data-repo="' + r.name + '"] [data-pushed]');
+          if (card) card.textContent = day(r.pushed_at);
+        });
+      }).catch(function () {});
+    }
+
+    var section = document.getElementById('github');
+    if ('IntersectionObserver' in window && section) {
+      var io = new IntersectionObserver(function (entries) {
+        if (entries.some(function (e) { return e.isIntersecting; })) { io.disconnect(); refresh(); }
+      }, { rootMargin: '600px' });
+      io.observe(section);
+    } else {
+      refresh();
+    }
+  });
+
+  /* ---------- Forms: show that the send is in progress ---------- */
+  safe('forms', function () {
+    document.querySelectorAll('.contact-form, .newsletter-form').forEach(function (form) {
+      form.addEventListener('submit', function () {
+        var btn = form.querySelector('button[type="submit"]');
+        if (!btn) return;
+        btn.disabled = true;
+        btn.textContent = form.classList.contains('newsletter-form') ? 'Subscribing…' : 'Sending…';
       });
-    }).catch(function () {});
-  }
+    });
+  });
 
-  if ('IntersectionObserver' in window) {
-    var io = new IntersectionObserver(function (entries) {
-      if (entries.some(function (e) { return e.isIntersecting; })) { io.disconnect(); refresh(); }
-    }, { rootMargin: '600px' });
-    io.observe(document.getElementById('github'));
-  } else {
-    refresh();
-  }
+  /* ---------- Lightbox for app screenshots ---------- */
+  safe('lightbox', function () {
+    var box = document.getElementById('lightbox');
+    if (!box) return;
+    var img = document.getElementById('lightbox-img');
+    var btnClose = document.getElementById('lightbox-close');
+    var backdrop = document.getElementById('lightbox-backdrop');
+    var prev = document.getElementById('lightbox-prev');
+    var nextBtn = document.getElementById('lightbox-next');
+    var counter = document.getElementById('lightbox-counter');
+
+    var gallery = [];
+    var index = 0;
+    var opener = null;
+    var scale = 1, panX = 0, panY = 0, dragging = false, sx = 0, sy = 0, spx = 0, spy = 0;
+
+    function apply() {
+      img.style.transform = 'scale(' + scale + ') translate(' + panX + 'px, ' + panY + 'px)';
+      img.style.cursor = scale > 1 ? (dragging ? 'grabbing' : 'grab') : 'zoom-in';
+    }
+    function resetZoom() { scale = 1; panX = 0; panY = 0; dragging = false; apply(); }
+
+    function show() {
+      img.src = gallery[index];
+      resetZoom();
+      var many = gallery.length > 1;
+      prev.style.display = many ? 'flex' : 'none';
+      nextBtn.style.display = many ? 'flex' : 'none';
+      counter.textContent = many ? (index + 1) + ' / ' + gallery.length : '';
+    }
+
+    function open(images, from) {
+      gallery = images;
+      index = 0;
+      opener = from;
+      show();
+      img.alt = from && from.querySelector('img') ? from.querySelector('img').alt : 'App preview';
+      box.classList.add('lightbox--open');
+      box.setAttribute('aria-hidden', 'false');
+      document.body.style.overflow = 'hidden';
+      btnClose.focus();
+    }
+
+    function close() {
+      box.classList.remove('lightbox--open');
+      box.setAttribute('aria-hidden', 'true');
+      document.body.style.overflow = '';
+      resetZoom();
+      if (opener) opener.focus();
+    }
+
+    document.querySelectorAll('[data-gallery]').forEach(function (el) {
+      el.addEventListener('click', function () {
+        var images = [];
+        try { images = JSON.parse(el.dataset.gallery || '[]'); } catch (e) {}
+        if (images.length) open(images, el);
+      });
+    });
+
+    img.addEventListener('wheel', function (e) {
+      if (!e.ctrlKey) return;
+      e.preventDefault();
+      scale = Math.min(4, Math.max(1, scale * (e.deltaY > 0 ? 0.85 : 1.15)));
+      if (scale === 1) { panX = 0; panY = 0; }
+      apply();
+    }, { passive: false });
+
+    img.addEventListener('dblclick', function () {
+      if (scale > 1) resetZoom(); else { scale = 2; apply(); }
+    });
+    img.addEventListener('mousedown', function (e) {
+      if (scale <= 1) return;
+      dragging = true; sx = e.clientX; sy = e.clientY; spx = panX; spy = panY;
+      e.preventDefault(); apply();
+    });
+    document.addEventListener('mousemove', function (e) {
+      if (!dragging) return;
+      panX = spx + (e.clientX - sx) / scale;
+      panY = spy + (e.clientY - sy) / scale;
+      apply();
+    });
+    document.addEventListener('mouseup', function () { if (dragging) { dragging = false; apply(); } });
+
+    btnClose.addEventListener('click', close);
+    backdrop.addEventListener('click', close);
+    prev.addEventListener('click', function () { index = (index - 1 + gallery.length) % gallery.length; show(); });
+    nextBtn.addEventListener('click', function () { index = (index + 1) % gallery.length; show(); });
+
+    document.addEventListener('keydown', function (e) {
+      if (!box.classList.contains('lightbox--open')) return;
+      if (e.key === 'Escape') close();
+      if (e.key === 'ArrowLeft' && gallery.length > 1) { index = (index - 1 + gallery.length) % gallery.length; show(); }
+      if (e.key === 'ArrowRight' && gallery.length > 1) { index = (index + 1) % gallery.length; show(); }
+      if (e.key === 'Tab') {
+        // keep focus inside the dialog
+        var f = Array.prototype.filter.call(box.querySelectorAll('button'), function (b) { return b.offsetParent !== null; });
+        if (!f.length) return;
+        var first = f[0], last = f[f.length - 1];
+        if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+        else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+      }
+    });
+  });
 })();
