@@ -25,18 +25,18 @@ Taken from the LinkedIn banner: black, white and one orange. The full palette, w
 | About | The story lights up word by word as you read; the build pipeline wires itself step by step |
 | Section clocks | Times and labels decode from random glyphs as they scroll in |
 | Now | Panels deal in with depth, tilt and a pointer spotlight |
-| Work | Desktop: the project reel pins and scrolls sideways, screenshots drift in parallax. Phones: a vertical list whose screenshots wipe open |
+| Work | Desktop: the project reel pins and scrolls sideways, screenshots drift in parallax and tilt toward the pointer with an ember glare. Phones: a vertical list whose screenshots wipe open |
 | GitHub | Repo dates and the commit log refresh live from the GitHub API, with a saved copy as fallback |
 | Method | One rule in focus at a time, with a big outlined counter |
-| Contact | Dawn light, rising embers, letters rise in; the footer wordmark gains weight as you arrive and lifts around the pointer |
+| Contact | Dawn light, rising embers, letters rise in while an ember bar draws under the title; social links draw an underline and arrow; the footer wordmark gains weight as you arrive and lifts around the pointer, and Back to top shows scroll progress as a ring |
 | Cards | An ember beam runs around Now panels, repo cards and the case study on hover |
-| Everywhere | Ember scroll progress line, custom cursor, magnetic buttons, ghost buttons that fill from the pointer's side, nav labels that re-decode on hover, sliding nav pill, hide-on-scroll navbar |
+| Everywhere | Weighted smooth scrolling on desktop (Lenis), ember scroll progress line, custom cursor, magnetic buttons, ghost buttons that fill from the pointer's side, nav labels that re-decode on hover, sliding nav pill, hide-on-scroll navbar |
 
 ## Safety nets
 
 - **No JavaScript or GSAP fails to load:** every element is visible by default. The head boot script only hides entrances once it knows motion will run, and shows everything if GSAP hasn't arrived in 2.5s.
-- **Reduced motion:** no intro, no canvas loop (one still frame), no scroll effects, no cursor.
-- **Touch screens:** no custom cursor, magnetic or tilt effects.
+- **Reduced motion:** no intro, no canvas loop (one still frame), no scroll effects, no smooth scrolling, no cursor.
+- **Touch screens:** native scrolling, no custom cursor, magnetic or tilt effects.
 - Each script part runs on its own, so one failure can't stop the rest.
 
 ## Files
@@ -49,6 +49,9 @@ js/orbit.js         Hero orchestration map (canvas)
 js/motion.js        GSAP + ScrollTrigger + SplitText choreography
 js/interaction.js   Cursor, magnetic buttons, button fills, spotlight, tilt
 js/effects.js       Text decode, progress line, Contact embers
+js/smooth-scroll.js Desktop smooth scrolling, synced to ScrollTrigger
+js/vendor/          Lenis 1.3.32 (MIT), vendored so there is no extra CDN
+tools/              make-og-image.py redraws the share image
 docs/brand.md       Black & Ember palette and how to use it
 assets/             Portraits, app screenshots (WebP), OG image
 ```
@@ -57,6 +60,7 @@ assets/             Portraits, app screenshots (WebP), OG image
 
 - HTML5, CSS3, vanilla JavaScript
 - [GSAP 3.13](https://gsap.com/) with ScrollTrigger and SplitText (free since 3.13), from cdnjs
+- [Lenis](https://github.com/darkroomengineering/lenis) for smooth scrolling on desktop, vendored in `js/vendor/`
 - Google Fonts: Bricolage Grotesque (display, narrow width axis), Instrument Sans (body), JetBrains Mono (console)
 - [Formspree](https://formspree.io) for the contact and newsletter forms
 - Google Analytics and Search Console (leave the GA snippet, verification tag, canonical, sitemap and robots as they are)
