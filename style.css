@@ -2809,3 +2809,28 @@ textarea.field {
     background: rgba(var(--ember-rgb), 0.5);
   }
 }
+
+/* ============================================================
+   Smooth scrolling (js/smooth-scroll.js + vendored Lenis)
+   ============================================================ */
+
+/* Lenis eases the scroll itself; native smooth scrolling on top of it
+   would fight for every anchor jump. */
+html.lenis,
+html.lenis body {
+  height: auto;
+  scroll-behavior: auto;
+}
+
+.lenis.lenis-stopped {
+  overflow: clip;
+}
+
+.lenis [data-lenis-prevent] {
+  overscroll-behavior: contain;
+}
+
+.lenis.lenis-smooth iframe {
+  pointer-events: none;
+}
+
