@@ -2419,9 +2419,29 @@ textarea.field {
   display: inline-block;
 }
 
-.contact__word:last-child {
-  color: var(--ember);
-  text-shadow: 0 0 80px rgba(var(--dawn-rgb), 0.45);
+/* The whole title stays Bone; the ember lives in the glow behind it and in
+   a bar that draws underneath as you scroll in (--line-p from motion.js,
+   full width when JS or motion is off). One colored word would read as a
+   template, so the accent belongs to the whole line instead. */
+.contact__title {
+  position: relative;
+  width: fit-content; /* so the ember bar spans the words, not the column */
+  padding-bottom: 0.12em;
+  text-shadow: 0 0 90px rgba(var(--dawn-rgb), 0.35);
+}
+
+.contact__title::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 100%;
+  height: 0.07em;
+  border-radius: 999px;
+  background: linear-gradient(90deg, var(--ember), var(--dawn));
+  box-shadow: 0 0 24px var(--ember-glow);
+  transform: scaleX(var(--line-p, 1));
+  transform-origin: 0 50%;
 }
 
 .contact__grid {
