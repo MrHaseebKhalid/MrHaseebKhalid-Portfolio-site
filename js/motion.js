@@ -448,6 +448,16 @@
       yPercent: 100, opacity: 0, stagger: 0.03, duration: 1, ease: 'expo.out',
       scrollTrigger: { trigger: '.footer', start: 'top 95%', once: true },
     });
+    // Kinetic type: the wordmark gains weight as you reach the end of the page.
+    // Only the weight axis moves, so the width stays inside the viewport
+    // (a wider 'wdth' would push this nowrap line off screen).
+    gsap.fromTo(mark, {
+      fontVariationSettings: "'wdth' 75, 'opsz' 96, 'wght' 400",
+    }, {
+      fontVariationSettings: "'wdth' 75, 'opsz' 96, 'wght' 800",
+      ease: 'none',
+      scrollTrigger: { trigger: '.footer', start: 'top bottom', end: 'bottom bottom', scrub: 0.6 },
+    });
   });
 
   // Fonts change line breaks and heights; measure again once they land.
