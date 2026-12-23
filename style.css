@@ -2378,6 +2378,8 @@ textarea.field {
 }
 
 .contact {
+  position: relative;
+  isolation: isolate; /* keeps the embers canvas behind this section only */
   padding-bottom: clamp(72px, 9vw, 120px);
 }
 
@@ -2712,4 +2714,23 @@ textarea.field {
   background: linear-gradient(90deg, var(--ember), var(--ember-2));
   box-shadow: 0 0 12px var(--ember-glow);
   pointer-events: none;
+}
+
+/* Embers: a canvas of sparks rising behind Contact, the end of the shift.
+   The section's own content sits above it. */
+.contact > .container {
+  position: relative;
+  z-index: 1;
+}
+
+.embers {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  /* fade the sparks out toward the top edge so they never cut off hard */
+  -webkit-mask-image: linear-gradient(to top, #000 55%, transparent);
+  mask-image: linear-gradient(to top, #000 55%, transparent);
 }

@@ -119,4 +119,91 @@
     window.addEventListener('resize', update);
     update();
   });
+
+  /* ---------- Embers rising behind Contact ---------- */
+  safe('embers', function () {
+    if (reduced) return;
+    var section = document.getElementById('contact');
+    if (!section) return;
+    var canvas = document.createElement('canvas');
+    canvas.className = 'embers';
+    canvas.setAttribute('aria-hidden', 'true');
+    section.prepend(canvas);
+    var ctx = canvas.getContext('2d');
+    if (!ctx) return;
+
+    var css = getComputedStyle(document.documentElement);
+    function rgb(name, fb) {
+      var v = css.getPropertyValue(name).split(',').map(function (n) { return parseInt(n, 10); });
+      return v.length === 3 && v.every(function (n) { return !isNaN(n); }) ? v : fb;
+    }
+    var COLORS = [rgb('--ember-rgb', [255, 138, 61]), rgb('--dawn-rgb', [255, 94, 43]), [255, 200, 150]];
+
+    var W = 0, H = 0, dpr = 1, sparks = [], running = false, last = 0;
+
+    function resize() {
+      dpr = Math.min(window.devicePixelRatio || 1, 2);
+      W = canvas.offsetWidth; H = canvas.offsetHeight;
+      canvas.width = Math.round(W * dpr); canvas.height = Math.round(H * dpr);
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      var target = Math.round(Math.min(90, Math.max(28, W / 18)));
+      while (sparks.length < target) sparks.push(spawn(true));
+      sparks.length = target;
+    }
+
+    function spawn(anywhere) {
+      return {
+        x: Math.random() * W,
+        y: anywhere ? Math.random() * H : H + 10,
+        r: 0.6 + Math.random() * 1.8,
+        vy: 14 + Math.random() * 34,
+        sway: 8 + Math.random() * 22,
+        phase: Math.random() * Math.PI * 2,
+        life: 0,
+        c: COLORS[(Math.random() * COLORS.length) | 0],
+      };
+    }
+
+    function tick(now) {
+      if (!running) return;
+      var dt = Math.min(0.05, (now - last) / 1000 || 0.016);
+      last = now;
+      ctx.clearRect(0, 0, W, H);
+      ctx.globalCompositeOperation = 'lighter';
+      for (var i = 0; i < sparks.length; i++) {
+        var s = sparks[i];
+        s.life += dt;
+        s.y -= s.vy * dt;
+        var x = s.x + Math.sin(s.phase + s.life * 1.3) * s.sway;
+        // fade in from the bottom, fade out toward the top
+        var h = s.y / H;
+        var a = Math.max(0, Math.min(1, (1 - h) * 3)) * Math.max(0, Math.min(1, h * 1.6));
+        a *= 0.55 + 0.45 * Math.sin(s.life * 9 + s.phase); // flicker
+        if (s.y < -10) { sparks[i] = spawn(false); continue; }
+        var g = ctx.createRadialGradient(x, s.y, 0, x, s.y, s.r * 5);
+        g.addColorStop(0, 'rgba(' + s.c[0] + ',' + s.c[1] + ',' + s.c[2] + ',' + (0.9 * a).toFixed(3) + ')');
+        g.addColorStop(1, 'rgba(' + s.c[0] + ',' + s.c[1] + ',' + s.c[2] + ',0)');
+        ctx.fillStyle = g;
+        ctx.beginPath();
+        ctx.arc(x, s.y, s.r * 5, 0, Math.PI * 2);
+        ctx.fill();
+      }
+      ctx.globalCompositeOperation = 'source-over';
+      requestAnimationFrame(tick);
+    }
+
+    function start() { if (running) return; running = true; last = performance.now(); requestAnimationFrame(tick); }
+    function stop() { running = false; }
+
+    resize();
+    window.addEventListener('resize', resize);
+    if ('IntersectionObserver' in window) {
+      new IntersectionObserver(function (e) {
+        if (e[0].isIntersecting && !document.hidden) start(); else stop();
+      }, { rootMargin: '120px 0px' }).observe(section);
+    } else {
+      start();
+    }
+    document.addEventListener('visibilitychange', function () { if (document.hidden) stop(); });
+  });
 })();
