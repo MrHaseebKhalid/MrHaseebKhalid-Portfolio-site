@@ -1,157 +1,70 @@
 # mrhaseebkhalid.com — Portfolio Website
 
-Personal portfolio for **Muhammad Haseeb Khalid** — Generalist Builder & AI Orchestrator, Tech Lead at Automaxa. A personal-brand page, not a services pitch: who he is, what he's doing now, and where he's headed. Built with pure HTML, CSS, and JavaScript. Deploys directly to GitHub Pages with no build step.
+Personal site of **Muhammad Haseeb Khalid**, Generalist Builder & AI Orchestrator and Tech Lead at Automexa. Plain HTML, CSS and JavaScript. No build step: GitHub Pages serves the repo as it is.
 
-## Quick Start
+## The idea: one night shift
 
-1. Open `index.html` in your browser to preview locally.
-2. Complete the setup steps below before going live.
-3. Push to GitHub and enable GitHub Pages (see [Deploy to GitHub Pages](#deploy-to-github-pages)).
+The page reads as a single night shift, 18:00 to 05:00 PKT, the hours Haseeb actually works.
 
----
+- Each section carries a time on the shift. The rail on the right (desktop) tracks scroll as a clock.
+- The sky starts at midnight blue and warms to dawn by Contact.
+- Two working colors carry meaning everywhere: **amber** is Haseeb (brief, check, decide), **periwinkle** is the agents (plan, build, run).
 
-## Setup Checklist
+## What moves
 
-### 1. Formspree Contact Form
+| Where | What happens |
+| --- | --- |
+| First visit | A short "clocking in" intro, once per session (click or any key skips it) |
+| Hero | Old line gets struck through, new line rises word by word, stats count up |
+| Hero map | Canvas map: Haseeb in the middle, agents on a ring. The console's run sends briefs out (amber) and results back (periwinkle); agents also hand work to each other |
+| Ticker | Speed and lean follow scroll velocity |
+| About | The story lights up word by word as you read; the build pipeline wires itself step by step |
+| Now | Panels deal in with depth, tilt and a pointer spotlight |
+| Work | Desktop: the project reel pins and scrolls sideways, screenshots drift in parallax. Phones: a vertical list |
+| GitHub | Repo dates and the commit log refresh live from the GitHub API, with a saved copy as fallback |
+| Method | One rule in focus at a time, with a big outlined counter |
+| Contact | Dawn light, letters rise in, footer wordmark lifts around the pointer |
+| Everywhere | Custom cursor, magnetic buttons, sliding nav pill, hide-on-scroll navbar |
 
-1. Sign up at [https://formspree.io](https://formspree.io) (free tier available).
-2. Create a new form and copy your Form ID (e.g. `xpzgkdnr`).
-3. In `index.html`, find the contact form and replace:
-   ```html
-   action="https://formspree.io/f/YOUR_FORM_ID"
-   ```
-   with:
-   ```html
-   action="https://formspree.io/f/xpzgkdnr"
-   ```
-   (use your actual ID).
+## Safety nets
 
-Submissions will be emailed to you automatically.
+- **No JavaScript or GSAP fails to load:** every element is visible by default. The head boot script only hides entrances once it knows motion will run, and shows everything if GSAP hasn't arrived in 2.5s.
+- **Reduced motion:** no intro, no canvas loop (one still frame), no scroll effects, no cursor.
+- **Touch screens:** no custom cursor, magnetic or tilt effects.
+- Each script part runs on its own, so one failure can't stop the rest.
 
-### 2. WhatsApp Number
-
-In `index.html`, find the WhatsApp link:
-
-```html
-href="https://wa.me/YOUR_NUMBER"
-```
-
-Replace `YOUR_NUMBER` with your full international number **without** `+` or spaces.
-
-Example for Pakistan `+92 300 1234567`:
-```html
-href="https://wa.me/923001234567"
-```
-
-### 3. Profile Photo
-
-In the About section, replace the placeholder card with your photo:
-
-```html
-<div class="about__photo reveal">
-  <img src="./assets/your-photo.jpg" alt="Haseeb Khalid — Flutter MVP Developer" style="width:100%; border-radius:4px; border:1px solid var(--border);">
-</div>
-```
-
-Save your image in `assets/` (e.g. `assets/haseeb-photo.jpg`).
-
-### 4. Portfolio Apps
-
-See the comment block at the top of the Portfolio section in `index.html`. For each app:
-
-1. Replace `[Your App Name Here]` with the real app name.
-2. Update the description and tech stack tags.
-3. Add a mockup image to `assets/apps/` (e.g. `app1-mockup.png`).
-4. Replace the placeholder `<div class="mockup-placeholder">` with:
-   ```html
-   <img src="./assets/apps/app1-mockup.png" alt="App Name">
-   ```
-5. When live on Play Store, change the button to:
-   ```html
-   <a href="https://play.google.com/store/apps/details?id=YOUR_APP_ID" class="btn btn--primary" target="_blank" rel="noopener noreferrer">View on Play Store →</a>
-   ```
-
-### 5. Testimonials
-
-Replace `[Client Name]` and update quote text with real client testimonials in `index.html`.
-
----
-
-## File Structure
+## Files
 
 ```
-mrhaseebkhalid.com/
-├── index.html          # Main page (all sections)
-├── style.css           # Styles & responsive layout
-├── script.js           # GSAP animations, navbar, mobile menu
-├── README.md           # This file
-└── assets/
-    ├── apps/           # App mockup screenshots
-    └── icons/          # Optional custom icons
+index.html          All sections, meta, GA, structured data
+style.css           Design system and layout
+script.js           Core: nav, menu, shift rail, console, clock, GitHub feed, forms, lightbox
+js/orbit.js         Hero orchestration map (canvas)
+js/motion.js        GSAP + ScrollTrigger + SplitText choreography
+js/interaction.js   Cursor, magnetic buttons, spotlight, tilt
+assets/             Portraits, app screenshots (WebP), OG image
 ```
 
----
+## Stack
 
-## Deploy to GitHub Pages
+- HTML5, CSS3, vanilla JavaScript
+- [GSAP 3.13](https://gsap.com/) with ScrollTrigger and SplitText (free since 3.13), from cdnjs
+- Google Fonts: Bricolage Grotesque (display, narrow width axis), Instrument Sans (body), JetBrains Mono (console)
+- [Formspree](https://formspree.io) for the contact and newsletter forms
+- Google Analytics and Search Console (leave the GA snippet, verification tag, canonical, sitemap and robots as they are)
 
-1. Create a GitHub repository (e.g. `mrhaseebkhalid` or `mrhaseebkhalid.github.io`).
-2. Push all files to the `main` branch:
-   ```bash
-   git init
-   git add .
-   git commit -m "Initial portfolio site"
-   git branch -M main
-   git remote add origin https://github.com/YOUR_USERNAME/YOUR_REPO.git
-   git push -u origin main
-   ```
-3. Go to **Repository → Settings → Pages**.
-4. Under **Source**, select **Deploy from a branch**.
-5. Choose branch `main` and folder `/ (root)`.
-6. Save. Your site will be live at `https://YOUR_USERNAME.github.io/YOUR_REPO/` within a few minutes.
+## Run locally
 
-For a user/organization site named `mrhaseebkhalid.github.io`, the repo must be named exactly `mrhaseebkhalid.github.io` and the site serves from the root URL.
+Open `index.html` in a browser, or serve the folder:
 
----
+```bash
+npx serve .
+```
 
-## Custom Domain (mrhaseebkhalid.com)
+## Deploy
 
-1. In GitHub repo **Settings → Pages → Custom domain**, enter:
-   ```
-   mrhaseebkhalid.com
-   ```
-2. At your domain registrar (Namecheap, GoDaddy, Cloudflare, etc.), add DNS records:
-
-   **Option A — Apex domain (`mrhaseebkhalid.com`):**
-   | Type | Name | Value |
-   |------|------|-------|
-   | A | @ | `185.199.108.153` |
-   | A | @ | `185.199.109.153` |
-   | A | @ | `185.199.110.153` |
-   | A | @ | `185.199.111.153` |
-
-   **Option B — `www` subdomain:**
-   | Type | Name | Value |
-   |------|------|-------|
-   | CNAME | www | `YOUR_USERNAME.github.io` |
-
-3. Enable **Enforce HTTPS** in GitHub Pages settings after DNS propagates (can take up to 24–48 hours).
-4. Optional: add a `CNAME` file in the repo root containing only:
-   ```
-   mrhaseebkhalid.com
-   ```
-
----
-
-## Tech Used
-
-- HTML5, CSS3, Vanilla JavaScript
-- [GSAP 3.12](https://greensock.com/gsap/) + ScrollTrigger (CDN)
-- [Lucide Icons](https://lucide.dev/) (CDN)
-- [Google Fonts](https://fonts.google.com/) — Syne & DM Sans
-- [Formspree](https://formspree.io) — contact form backend
-
----
+Push to `main`. GitHub Pages serves it at the custom domain in `CNAME` (mrhaseebkhalid.com).
 
 ## License
 
-© 2025 Muhammad Haseeb Khalid. All rights reserved.
+© 2026 Muhammad Haseeb Khalid. All rights reserved.
