@@ -354,10 +354,16 @@
 
     mm.add('(max-width: 1023px)', function () {
       gsap.utils.toArray('.project', track).forEach(function (card) {
-        gsap.from(card, {
-          y: 60, opacity: 0, duration: 1, ease: 'expo.out',
-          scrollTrigger: { trigger: card, start: 'top 85%', once: true },
-        });
+        var shot = card.querySelector('.project__shot');
+        var tl = gsap.timeline({ scrollTrigger: { trigger: card, start: 'top 85%', once: true } });
+        tl.from(card, { y: 60, opacity: 0, duration: 1, ease: 'expo.out' });
+        // the screenshot wipes open from the bottom, a beat after its card
+        if (shot) {
+          tl.fromTo(shot, { clipPath: 'inset(100% 0% 0% 0% round 14px)' }, {
+            clipPath: 'inset(0% 0% 0% 0% round 14px)', duration: 1.3, ease: 'expo.out',
+            clearProps: 'clipPath',
+          }, 0.1);
+        }
       });
     });
   });
