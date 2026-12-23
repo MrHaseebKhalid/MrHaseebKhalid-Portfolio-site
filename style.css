@@ -2605,6 +2605,30 @@ textarea.field {
   color: var(--ember);
 }
 
+/* Back to top carries a small ring that fills with ember as you scroll,
+   reusing --scroll-p from the shift clock (full when JS is off). */
+.footer__top-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.footer__top-link::before {
+  content: '';
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: conic-gradient(var(--ember) calc(var(--scroll-p, 1) * 360deg), var(--line-2) 0);
+  /* punch out the middle so only a 2px ring is left */
+  -webkit-mask: radial-gradient(circle, transparent 6.5px, #000 7px);
+  mask: radial-gradient(circle, transparent 6.5px, #000 7px);
+  transition: transform var(--t-med) var(--ease-out);
+}
+
+.footer__top-link:hover::before {
+  transform: rotate(-90deg) scale(1.15);
+}
+
 .footer__wordmark {
   display: block;
   margin: clamp(32px, 5vw, 56px) 0;
