@@ -432,10 +432,18 @@
         scrollTrigger: { trigger: title, start: 'top 85%', once: true },
       });
     });
-    gsap.fromTo(title, { letterSpacing: '0.02em' }, {
-      letterSpacing: '-0.04em', ease: 'none',
+    // Letters pull together and the ember bar draws under the title on the
+    // same stretch of scroll, so both land at the same moment.
+    var draw = { p: 0 };
+    title.style.setProperty('--line-p', '0');
+    gsap.timeline({
       scrollTrigger: { trigger: title, start: 'top 95%', end: 'top 35%', scrub: true },
-    });
+    })
+      .fromTo(title, { letterSpacing: '0.02em' }, { letterSpacing: '-0.04em', ease: 'none' }, 0)
+      .to(draw, {
+        p: 1, ease: 'none',
+        onUpdate: function () { title.style.setProperty('--line-p', draw.p.toFixed(3)); },
+      }, 0);
     gsap.from('.contact-form, .contact__panel', {
       y: 50, opacity: 0, stagger: 0.12, duration: 1, ease: 'expo.out',
       scrollTrigger: { trigger: '.contact__grid', start: 'top 85%', once: true },

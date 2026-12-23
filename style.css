@@ -1876,9 +1876,32 @@ body {
   scale: 1.05;
 }
 
+/* Ember glare that follows the pointer across a tilted screenshot
+   (--gx/--gy come from js/interaction.js) */
+.project__shot::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  background: radial-gradient(
+    380px circle at var(--gx, 50%) var(--gy, 50%),
+    rgba(var(--ember-rgb), 0.18),
+    transparent 55%
+  );
+  mix-blend-mode: screen;
+  opacity: 0;
+  transition: opacity var(--t-med);
+}
+
+.project__shot:hover::before {
+  opacity: 1;
+}
+
 .project__shot::after {
   content: 'Enlarge';
   position: absolute;
+  z-index: 2; /* above the hover glare */
   right: 14px;
   bottom: 14px;
   padding: 5px 11px;
@@ -2419,9 +2442,29 @@ textarea.field {
   display: inline-block;
 }
 
-.contact__word:last-child {
-  color: var(--ember);
-  text-shadow: 0 0 80px rgba(var(--dawn-rgb), 0.45);
+/* The whole title stays Bone; the ember lives in the glow behind it and in
+   a bar that draws underneath as you scroll in (--line-p from motion.js,
+   full width when JS or motion is off). One colored word would read as a
+   template, so the accent belongs to the whole line instead. */
+.contact__title {
+  position: relative;
+  width: fit-content; /* so the ember bar spans the words, not the column */
+  padding-bottom: 0.12em;
+  text-shadow: 0 0 90px rgba(var(--dawn-rgb), 0.35);
+}
+
+.contact__title::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 100%;
+  height: 0.07em;
+  border-radius: 999px;
+  background: linear-gradient(90deg, var(--ember), var(--dawn));
+  box-shadow: 0 0 24px var(--ember-glow);
+  transform: scaleX(var(--line-p, 1));
+  transform-origin: 0 50%;
 }
 
 .contact__grid {
@@ -2467,6 +2510,7 @@ textarea.field {
 }
 
 .social-link {
+  position: relative;
   display: flex;
   align-items: center;
   gap: 14px;
@@ -2474,7 +2518,33 @@ textarea.field {
   border-bottom: 1px solid var(--line);
   color: var(--text-2);
   font-size: var(--step-1);
-  transition: color var(--t-fast), padding-left var(--t-med) var(--ease-out);
+  /* ember underline that draws across the row on hover (sits on the border) */
+  background: linear-gradient(var(--ember), var(--ember)) 0 100% / 0% 1px no-repeat;
+  transition:
+    color var(--t-fast),
+    padding-left var(--t-med) var(--ease-out),
+    background-size 0.5s var(--ease-out);
+}
+
+/* An arrow slides in at the end of the row, so each link says where it goes */
+.social-link::after {
+  content: '\2197'; /* north-east arrow: opens another site */
+  content: '\2197' / ''; /* same arrow, hidden from screen readers where supported */
+  margin-left: auto;
+  font-family: var(--font-mono);
+  opacity: 0;
+  transform: translate(-10px, 6px);
+  transition: opacity var(--t-med), transform var(--t-med) var(--ease-out);
+}
+
+.social-link:hover::after,
+.social-link:focus-visible::after {
+  opacity: 1;
+  transform: none;
+}
+
+.social-link:focus-visible {
+  background-size: 100% 1px;
 }
 
 .social-link svg {
@@ -2486,6 +2556,7 @@ textarea.field {
 .social-link:hover {
   color: var(--ember);
   padding-left: 10px;
+  background-size: 100% 1px;
 }
 
 @media (max-width: 880px) {
@@ -2532,6 +2603,30 @@ textarea.field {
 .footer__nav-link:hover,
 .footer__top-link:hover {
   color: var(--ember);
+}
+
+/* Back to top carries a small ring that fills with ember as you scroll,
+   reusing --scroll-p from the shift clock (full when JS is off). */
+.footer__top-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.footer__top-link::before {
+  content: '';
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: conic-gradient(var(--ember) calc(var(--scroll-p, 1) * 360deg), var(--line-2) 0);
+  /* punch out the middle so only a 2px ring is left */
+  -webkit-mask: radial-gradient(circle, transparent 6.5px, #000 7px);
+  mask: radial-gradient(circle, transparent 6.5px, #000 7px);
+  transition: transform var(--t-med) var(--ease-out);
+}
+
+.footer__top-link:hover::before {
+  transform: rotate(-90deg) scale(1.15);
 }
 
 .footer__wordmark {
@@ -2809,3 +2904,28 @@ textarea.field {
     background: rgba(var(--ember-rgb), 0.5);
   }
 }
+
+/* ============================================================
+   Smooth scrolling (js/smooth-scroll.js + vendored Lenis)
+   ============================================================ */
+
+/* Lenis eases the scroll itself; native smooth scrolling on top of it
+   would fight for every anchor jump. */
+html.lenis,
+html.lenis body {
+  height: auto;
+  scroll-behavior: auto;
+}
+
+.lenis.lenis-stopped {
+  overflow: clip;
+}
+
+.lenis [data-lenis-prevent] {
+  overscroll-behavior: contain;
+}
+
+.lenis.lenis-smooth iframe {
+  pointer-events: none;
+}
+
