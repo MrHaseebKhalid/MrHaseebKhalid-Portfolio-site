@@ -1,7 +1,7 @@
 /**
  * Hero orchestration map.
  * Haseeb sits in the middle, the agents on a ring around him.
- * Briefs travel out in amber, results come back in periwinkle, and agents
+ * Briefs travel out in ember, results come back in steel, and agents
  * hand work to each other. Driven by the console's "agent:work" events.
  * Plain canvas 2D, paused when off screen, a single still frame for
  * reduced motion.
@@ -17,9 +17,15 @@
   var reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   var finePointer = window.matchMedia('(pointer: fine)').matches;
 
-  var AMBER = [255, 181, 71];
-  var PERI = [142, 155, 255];
-  var OK = [111, 227, 168];
+  // Colors come from the brand palette in style.css, so the map follows it
+  var rootStyle = getComputedStyle(document.documentElement);
+  function brand(name, fallback) {
+    var v = rootStyle.getPropertyValue(name).split(',').map(function (n) { return parseInt(n, 10); });
+    return v.length === 3 && v.every(function (n) { return !isNaN(n); }) ? v : fallback;
+  }
+  var EMBER = brand('--ember-rgb', [255, 138, 61]);
+  var STEEL = brand('--steel-rgb', [200, 204, 216]);
+  var OK = brand('--ok-rgb', [111, 227, 168]);
 
   var agentEls = Array.prototype.slice.call(orbit.querySelectorAll('.agent'));
   var agents = agentEls.map(function (el, i) {
@@ -111,19 +117,19 @@
   window.addEventListener('agent:work', function (e) {
     var d = e.detail || {};
     if (d.agent === 'haseeb') {
-      if (d.phase === 'start') ripple(cx, cy, AMBER, R * 1.3);
+      if (d.phase === 'start') ripple(cx, cy, EMBER, R * 1.3);
       return;
     }
     var a = byName[d.agent];
     if (!a) return;
     if (d.phase === 'start') {
       a.busy += 1;
-      send(coreAnchor(), agentAnchor(a), AMBER);
+      send(coreAnchor(), agentAnchor(a), EMBER);
     } else {
-      send(agentAnchor(a), coreAnchor(), PERI, {
+      send(agentAnchor(a), coreAnchor(), STEEL, {
         onArrive: function () {
           a.busy = Math.max(0, a.busy - 1);
-          ripple(cx, cy, PERI, coreR * 2.2);
+          ripple(cx, cy, STEEL, coreR * 2.2);
         },
       });
     }
@@ -160,7 +166,7 @@
       ctx.setLineDash(i === 0 ? [2, 7] : [1, 10]);
       ctx.lineDashOffset = -t * (i === 1 ? 14 : 8) * (i % 2 ? -1 : 1);
       ctx.arc(0, 0, R * k, 0, Math.PI * 2);
-      ctx.strokeStyle = rgba(PERI, i === 0 ? 0.32 : 0.14);
+      ctx.strokeStyle = rgba(STEEL, i === 0 ? 0.32 : 0.14);
       ctx.lineWidth = 1;
       ctx.stroke();
     });
@@ -175,7 +181,7 @@
       var y = cy + Math.sin(m.a) * m.r * 0.98 + mouse.y * 14 * m.z;
       ctx.beginPath();
       ctx.arc(x, y, 0.6 + m.z * 1.1, 0, Math.PI * 2);
-      ctx.fillStyle = rgba(m.z > 0.7 ? AMBER : PERI, 0.25 + m.z * 0.35);
+      ctx.fillStyle = rgba(m.z > 0.7 ? EMBER : STEEL, 0.25 + m.z * 0.35);
       ctx.fill();
     });
 
@@ -184,8 +190,8 @@
     agents.forEach(function (a) {
       var grad = ctx.createLinearGradient(core.x, core.y, a.x, a.y);
       var hot = a.busy > 0;
-      grad.addColorStop(0, rgba(AMBER, hot ? 0.55 : 0.22));
-      grad.addColorStop(1, rgba(PERI, hot ? 0.7 : 0.18));
+      grad.addColorStop(0, rgba(EMBER, hot ? 0.55 : 0.22));
+      grad.addColorStop(1, rgba(STEEL, hot ? 0.7 : 0.18));
       ctx.beginPath();
       ctx.moveTo(core.x, core.y);
       ctx.lineTo(a.x, a.y);
@@ -250,7 +256,7 @@
       lastHandoff = time;
       var A = agents[Math.floor(Math.random() * agents.length)];
       var B = agents[(agents.indexOf(A) + 1 + Math.floor(Math.random() * (agents.length - 1))) % agents.length];
-      send(agentAnchor(A), agentAnchor(B), PERI, { speed: 0.7 });
+      send(agentAnchor(A), agentAnchor(B), STEEL, { speed: 0.7 });
     }
   }
 
