@@ -2699,3 +2699,17 @@ textarea.field {
 .decode {
   font-variant-numeric: tabular-nums;
 }
+
+/* Scroll progress: a hairline of ember across the very top of the page.
+   Useful on phones, where the shift rail on the right is hidden. */
+.progress-line {
+  position: fixed;
+  inset: 0 0 auto 0;
+  z-index: 120; /* above the navbar, under the mobile menu and lightbox */
+  height: 2px;
+  transform: scaleX(0);
+  transform-origin: 0 50%;
+  background: linear-gradient(90deg, var(--ember), var(--ember-2));
+  box-shadow: 0 0 12px var(--ember-glow);
+  pointer-events: none;
+}
