@@ -336,10 +336,29 @@ body {
   backdrop-filter: blur(6px);
 }
 
-.btn--ghost:hover {
-  border-color: var(--steel);
-  color: var(--steel-2);
-  box-shadow: 0 0 0 4px var(--steel-glow);
+/* Ember fill that grows from the pointer's entry point (set by
+   js/interaction.js; without it the circle grows from the center). */
+.btn--ghost::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: var(--ember);
+  clip-path: circle(0% at var(--fx, 50%) var(--fy, 50%));
+  transition: clip-path 0.5s var(--ease-out);
+}
+
+.btn--ghost:hover,
+.btn--ghost:focus-visible {
+  border-color: var(--ember);
+  color: var(--on-ember);
+  box-shadow: 0 10px 34px -12px rgba(var(--ember-rgb), 0.55);
+}
+
+.btn--ghost:hover::before,
+.btn--ghost:focus-visible::before {
+  clip-path: circle(150% at var(--fx, 50%) var(--fy, 50%));
+  transition-duration: 0.6s;
 }
 
 .btn--sm {

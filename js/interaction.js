@@ -1,7 +1,8 @@
 /**
  * Pointer effects for mouse and trackpad users only:
- * a two-part cursor, magnetic buttons, a spotlight that follows the
- * pointer across cards, and a light 3D tilt on the Now panels.
+ * a two-part cursor, magnetic buttons, ghost buttons that fill from the
+ * side the pointer came in, a spotlight that follows the pointer across
+ * cards, and a light 3D tilt on the Now panels.
  * Touch screens and reduced motion get none of this.
  */
 (function () {
@@ -72,6 +73,19 @@
       btn.style.setProperty('--mx', '0px');
       btn.style.setProperty('--my', '0px');
     });
+  });
+
+  /* ---------- Ghost buttons fill from where the pointer enters ---------- */
+  // The CSS grows an ember circle from --fx/--fy; recording the entry and
+  // exit points makes the fill open toward and drain away from the pointer.
+  document.querySelectorAll('.btn--ghost').forEach(function (btn) {
+    function mark(e) {
+      var r = btn.getBoundingClientRect();
+      btn.style.setProperty('--fx', ((e.clientX - r.left) / r.width * 100).toFixed(1) + '%');
+      btn.style.setProperty('--fy', ((e.clientY - r.top) / r.height * 100).toFixed(1) + '%');
+    }
+    btn.addEventListener('pointerenter', mark);
+    btn.addEventListener('pointerleave', mark);
   });
 
   /* ---------- Tilt on the Now panels ---------- */
