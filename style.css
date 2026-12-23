@@ -408,7 +408,7 @@ body {
   font-size: var(--step--1);
 }
 
-.section-head__time span {
+.section-head__time > span:not(.decode) { /* the clock pill, not the decoded label */
   font-family: var(--font-mono);
   font-size: 0.8rem;
   color: var(--ember);
@@ -2689,4 +2689,13 @@ textarea.field {
     color: inherit;
     opacity: 1;
   }
+}
+
+/* ============================================================
+   Effects layer (js/effects.js)
+   ============================================================ */
+
+/* Decoded text keeps its width steady while letters flicker */
+.decode {
+  font-variant-numeric: tabular-nums;
 }
