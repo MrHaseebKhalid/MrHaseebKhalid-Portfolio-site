@@ -2,7 +2,7 @@
  * Pointer effects for mouse and trackpad users only:
  * a two-part cursor, magnetic buttons, ghost buttons that fill from the
  * side the pointer came in, a spotlight that follows the pointer across
- * cards, and a light 3D tilt on the Now panels.
+ * cards, a light 3D tilt on the Now panels and project screenshots.
  * Touch screens and reduced motion get none of this.
  */
 (function () {
@@ -100,6 +100,28 @@
       panel.style.transform = '';
     });
   });
+
+  /* ---------- Project screenshots: 3D tilt with an ember glare ----------
+     The screenshot <img> already carries GSAP's parallax transform, so the
+     tilt goes on its frame (.project__shot) instead; the two never touch.
+     quickTo eases toward each new pointer position instead of snapping. */
+  if (window.gsap) {
+    document.querySelectorAll('.project__shot').forEach(function (shot) {
+      var rx = window.gsap.quickTo(shot, 'rotationX', { duration: 0.6, ease: 'power3.out' });
+      var ry = window.gsap.quickTo(shot, 'rotationY', { duration: 0.6, ease: 'power3.out' });
+      window.gsap.set(shot, { transformPerspective: 900 });
+      shot.addEventListener('pointermove', function (e) {
+        var r = shot.getBoundingClientRect();
+        var px = (e.clientX - r.left) / r.width;   // 0 at the left edge, 1 at the right
+        var py = (e.clientY - r.top) / r.height;
+        ry((px - 0.5) * 10);                        // at most 5deg either way
+        rx((0.5 - py) * 8);
+        shot.style.setProperty('--gx', (px * 100).toFixed(1) + '%');
+        shot.style.setProperty('--gy', (py * 100).toFixed(1) + '%');
+      });
+      shot.addEventListener('pointerleave', function () { rx(0); ry(0); });
+    });
+  }
 
   /* ---------- Footer wordmark: letters lift around the pointer ---------- */
   var mark = document.querySelector('.footer__wordmark');

@@ -1876,9 +1876,32 @@ body {
   scale: 1.05;
 }
 
+/* Ember glare that follows the pointer across a tilted screenshot
+   (--gx/--gy come from js/interaction.js) */
+.project__shot::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  background: radial-gradient(
+    380px circle at var(--gx, 50%) var(--gy, 50%),
+    rgba(var(--ember-rgb), 0.18),
+    transparent 55%
+  );
+  mix-blend-mode: screen;
+  opacity: 0;
+  transition: opacity var(--t-med);
+}
+
+.project__shot:hover::before {
+  opacity: 1;
+}
+
 .project__shot::after {
   content: 'Enlarge';
   position: absolute;
+  z-index: 2; /* above the hover glare */
   right: 14px;
   bottom: 14px;
   padding: 5px 11px;
