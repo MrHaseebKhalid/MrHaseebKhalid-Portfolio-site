@@ -42,6 +42,7 @@
     }
   }
 
+  // SplitText wrapper so every caller handles a missing plugin the same way
   function split(el, opts) {
     if (!hasSplit) return null;
     return window.SplitText.create(el, opts);
@@ -140,7 +141,9 @@
     });
   });
 
-  /* ---------- Count-ups ---------- */
+  /* ---------- Count-ups ----------
+     Real numbers only, read from data-count. The hero's stats count inside
+     the opening timeline instead, so they're skipped here. */
   safe('counters', function () {
     gsap.utils.toArray('.count').forEach(function (el) {
       if (el.closest('.hero__stats')) return;
@@ -165,13 +168,15 @@
     var skew = gsap.quickTo(items, 'skewX', { duration: 0.5, ease: 'power3.out' });
     ST.create({
       onUpdate: function (self) {
+        // Velocity is in px/s. Faster scrolling speeds the loop up (capped at
+        // 7x), scrolling up runs it backwards, and the items lean into it.
         var v = self.getVelocity();
         var boost = gsap.utils.clamp(-6, 6, v / 400);
         gsap.to(loop, { timeScale: (self.direction === -1 ? -1 : 1) * (1 + Math.abs(boost)), duration: 0.3, overwrite: true });
         skew(gsap.utils.clamp(-10, 10, -v / 300));
       },
     });
-    // settle back to normal speed
+    // Ease the speed back to 1x by 3% a frame once scrolling stops
     gsap.ticker.add(function () {
       if (Math.abs(loop.timeScale()) > 1.01) loop.timeScale(loop.timeScale() * 0.97);
     });
@@ -222,6 +227,8 @@
       end: 'bottom 55%',
       scrub: true,
       onUpdate: function (self) {
+        // Light the first n words; only toggle the ones that changed since
+        // the last frame, so long paragraphs stay cheap to scrub.
         var n = Math.round(self.progress * words.length);
         if (n === lit) return;
         for (var i = Math.min(n, lit); i < Math.max(n, lit); i++) {
@@ -270,6 +277,7 @@
       scrollTrigger: { trigger: pipe, start: 'top 70%', end: 'bottom 60%', scrub: 0.6 },
       onUpdate: function () {
         pipe.style.setProperty('--wire-p', state.p.toFixed(3));
+        // A step switches on just after the wire's light passes its number
         steps.forEach(function (s, i) {
           s.classList.toggle('is-on', state.p >= i / steps.length + 0.02);
         });
