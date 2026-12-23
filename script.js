@@ -20,15 +20,22 @@
     try { fn(); } catch (e) { if (window.console) console.warn('[site] ' + name + ' failed', e); }
   }
 
+  // Two-digit clock parts: 5 -> "05".
+  function pad(n) { return (n < 10 ? '0' : '') + n; }
+
   /* ---------- Navbar: scrolled state, hide on scroll down ---------- */
   safe('navbar', function () {
     var navbar = document.getElementById('navbar');
     var lastY = window.scrollY;
     var ticking = false;
 
+    // Runs at most once per frame (see the scroll listener below).
     function update() {
       var y = window.scrollY;
+      // Glass background once the page has moved off the very top
       navbar.classList.toggle('navbar--scrolled', y > 40);
+      // Tuck the bar away while reading downward, bring it back on any
+      // upward scroll; the 4px slack ignores trackpad jitter.
       var menuOpen = document.body.classList.contains('menu-open');
       navbar.classList.toggle('is-hidden', !menuOpen && y > 600 && y > lastY + 4);
       if (y < lastY - 4 || y < 600) navbar.classList.remove('is-hidden');
@@ -53,6 +60,7 @@
       toggle.setAttribute('aria-expanded', String(open));
       toggle.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
       document.body.classList.toggle('menu-open', open);
+      // Lock page scroll behind the full-screen menu
       document.body.style.overflow = open ? 'hidden' : '';
     }
 
@@ -68,6 +76,7 @@
         toggle.focus();
       }
     });
+    // 880px is the breakpoint where the inline desktop links come back
     window.addEventListener('resize', function () {
       if (window.innerWidth > 880) setOpen(false);
     });
@@ -106,6 +115,9 @@
     var sections = Object.keys(map).map(function (id) { return document.getElementById(id); }).filter(Boolean);
     var hero = document.getElementById('hero');
     var visible = {};
+    // The root margin shrinks the viewport to a thin band around its middle,
+    // so a section counts as "current" while it crosses the center line.
+    // The last visible section in page order wins; the hero clears the pill.
     var io = new IntersectionObserver(function (entries) {
       entries.forEach(function (e) { visible[e.target.id] = e.isIntersecting; });
       var pick = null;
@@ -131,12 +143,12 @@
     var LENGTH = 11 * 60;           // to 05:00
     var ticking = false;
 
-    function pad(n) { return (n < 10 ? '0' : '') + n; }
-
     function update() {
       var max = document.documentElement.scrollHeight - window.innerHeight;
       var p = max > 0 ? Math.min(1, Math.max(0, window.scrollY / max)) : 0;
       if (shift) shift.style.setProperty('--p', p.toFixed(4));
+      // Same number drives the ember progress line at the top (style.css)
+      root.style.setProperty('--scroll-p', p.toFixed(4));
       // Dawn only starts to show in the last third of the page
       root.style.setProperty('--dawn-p', Math.max(0, (p - 0.62) / 0.38).toFixed(3));
       if (timeEl) {
@@ -171,8 +183,7 @@
         timeZone: 'Asia/Karachi', hour: '2-digit', minute: '2-digit', second: '2-digit', hourCycle: 'h23',
       });
       fmt.format(new Date());
-    } catch (e) { fmt = null; }
-    function pad(n) { return (n < 10 ? '0' : '') + n; }
+    } catch (e) { fmt = null; } // very old browsers: fall back to UTC+5 maths below
     function tick() {
       var now = new Date();
       if (fmt) {
@@ -193,6 +204,8 @@
     var log = document.getElementById('console-log');
     if (!log) return;
 
+    // One example run, in order: Haseeb briefs, agents work, Haseeb ships.
+    // "agent" must match a data-agent on the hero map for the packet to fly.
     var LINES = [
       { agent: 'haseeb', text: 'brief: CRM follow-ups slipping, automate them' },
       { agent: 'claude', text: 'reading the repo… risks flagged first' },
@@ -205,7 +218,7 @@
       { agent: 'haseeb', text: 'checked on real screens. shipped.' },
       { agent: 'haseeb', text: 'logging it in public' },
     ];
-    var MAX = 5;
+    var MAX = 5; // lines kept on screen before the oldest scrolls off
 
     function line(agent, text) {
       var p = document.createElement('p');
@@ -240,6 +253,7 @@
       while (log.children.length > MAX) log.removeChild(log.firstChild);
       emit(L.agent, 'start');
 
+      // Type one character at a time with a little human jitter
       var c = 0;
       (function type() {
         if (c <= L.text.length) {
@@ -291,8 +305,10 @@
     var USER = 'MrHaseebKhalid';
     var SITE = USER + '-Portfolio-site';
     var API = 'https://api.github.com/';
-    var TTL = 30 * 60 * 1000;
+    var TTL = 30 * 60 * 1000; // reuse answers for 30 minutes to stay under the rate limit
 
+    // GET a GitHub API path, caching the JSON in sessionStorage.
+    // Storage can throw (private mode, quota), so every access is guarded.
     function load(path) {
       var key = 'gh:' + path;
       try {
@@ -347,6 +363,7 @@
       }).catch(function () {});
     }
 
+    // Only call GitHub when the visitor gets near the section (600px ahead)
     var section = document.getElementById('github');
     if ('IntersectionObserver' in window && section) {
       var io = new IntersectionObserver(function (entries) {
@@ -361,6 +378,8 @@
   /* ---------- Forms: show that the send is in progress ---------- */
   safe('forms', function () {
     document.querySelectorAll('.contact-form, .newsletter-form').forEach(function (form) {
+      // The form still posts normally to Formspree; this only gives feedback
+      // and stops a double send while the request is in flight.
       form.addEventListener('submit', function () {
         var btn = form.querySelector('button[type="submit"]');
         if (!btn) return;
@@ -381,9 +400,10 @@
     var nextBtn = document.getElementById('lightbox-next');
     var counter = document.getElementById('lightbox-counter');
 
-    var gallery = [];
+    var gallery = [];   // image URLs of the project that was opened
     var index = 0;
-    var opener = null;
+    var opener = null;  // the button that opened the lightbox, to return focus
+    // Zoom and drag-to-pan state: scale, current pan, and where a drag started
     var scale = 1, panX = 0, panY = 0, dragging = false, sx = 0, sy = 0, spx = 0, spy = 0;
 
     function apply() {
@@ -399,6 +419,13 @@
       prev.style.display = many ? 'flex' : 'none';
       nextBtn.style.display = many ? 'flex' : 'none';
       counter.textContent = many ? (index + 1) + ' / ' + gallery.length : '';
+    }
+
+    // Move through the gallery, wrapping at both ends
+    function step(dir) {
+      if (gallery.length < 2) return;
+      index = (index + dir + gallery.length) % gallery.length;
+      show();
     }
 
     function open(images, from) {
@@ -429,6 +456,7 @@
       });
     });
 
+    // Pinch on a trackpad arrives as ctrl+wheel; plain wheel keeps scrolling
     img.addEventListener('wheel', function (e) {
       if (!e.ctrlKey) return;
       e.preventDefault();
@@ -455,14 +483,14 @@
 
     btnClose.addEventListener('click', close);
     backdrop.addEventListener('click', close);
-    prev.addEventListener('click', function () { index = (index - 1 + gallery.length) % gallery.length; show(); });
-    nextBtn.addEventListener('click', function () { index = (index + 1) % gallery.length; show(); });
+    prev.addEventListener('click', function () { step(-1); });
+    nextBtn.addEventListener('click', function () { step(1); });
 
     document.addEventListener('keydown', function (e) {
       if (!box.classList.contains('lightbox--open')) return;
       if (e.key === 'Escape') close();
-      if (e.key === 'ArrowLeft' && gallery.length > 1) { index = (index - 1 + gallery.length) % gallery.length; show(); }
-      if (e.key === 'ArrowRight' && gallery.length > 1) { index = (index + 1) % gallery.length; show(); }
+      if (e.key === 'ArrowLeft') step(-1);
+      if (e.key === 'ArrowRight') step(1);
       if (e.key === 'Tab') {
         // keep focus inside the dialog
         var f = Array.prototype.filter.call(box.querySelectorAll('button'), function (b) { return b.offsetParent !== null; });

@@ -42,6 +42,7 @@
     }
   }
 
+  // SplitText wrapper so every caller handles a missing plugin the same way
   function split(el, opts) {
     if (!hasSplit) return null;
     return window.SplitText.create(el, opts);
@@ -140,7 +141,9 @@
     });
   });
 
-  /* ---------- Count-ups ---------- */
+  /* ---------- Count-ups ----------
+     Real numbers only, read from data-count. The hero's stats count inside
+     the opening timeline instead, so they're skipped here. */
   safe('counters', function () {
     gsap.utils.toArray('.count').forEach(function (el) {
       if (el.closest('.hero__stats')) return;
@@ -165,13 +168,15 @@
     var skew = gsap.quickTo(items, 'skewX', { duration: 0.5, ease: 'power3.out' });
     ST.create({
       onUpdate: function (self) {
+        // Velocity is in px/s. Faster scrolling speeds the loop up (capped at
+        // 7x), scrolling up runs it backwards, and the items lean into it.
         var v = self.getVelocity();
         var boost = gsap.utils.clamp(-6, 6, v / 400);
         gsap.to(loop, { timeScale: (self.direction === -1 ? -1 : 1) * (1 + Math.abs(boost)), duration: 0.3, overwrite: true });
         skew(gsap.utils.clamp(-10, 10, -v / 300));
       },
     });
-    // settle back to normal speed
+    // Ease the speed back to 1x by 3% a frame once scrolling stops
     gsap.ticker.add(function () {
       if (Math.abs(loop.timeScale()) > 1.01) loop.timeScale(loop.timeScale() * 0.97);
     });
@@ -222,6 +227,8 @@
       end: 'bottom 55%',
       scrub: true,
       onUpdate: function (self) {
+        // Light the first n words; only toggle the ones that changed since
+        // the last frame, so long paragraphs stay cheap to scrub.
         var n = Math.round(self.progress * words.length);
         if (n === lit) return;
         for (var i = Math.min(n, lit); i < Math.max(n, lit); i++) {
@@ -270,6 +277,7 @@
       scrollTrigger: { trigger: pipe, start: 'top 70%', end: 'bottom 60%', scrub: 0.6 },
       onUpdate: function () {
         pipe.style.setProperty('--wire-p', state.p.toFixed(3));
+        // A step switches on just after the wire's light passes its number
         steps.forEach(function (s, i) {
           s.classList.toggle('is-on', state.p >= i / steps.length + 0.02);
         });
@@ -354,10 +362,16 @@
 
     mm.add('(max-width: 1023px)', function () {
       gsap.utils.toArray('.project', track).forEach(function (card) {
-        gsap.from(card, {
-          y: 60, opacity: 0, duration: 1, ease: 'expo.out',
-          scrollTrigger: { trigger: card, start: 'top 85%', once: true },
-        });
+        var shot = card.querySelector('.project__shot');
+        var tl = gsap.timeline({ scrollTrigger: { trigger: card, start: 'top 85%', once: true } });
+        tl.from(card, { y: 60, opacity: 0, duration: 1, ease: 'expo.out' });
+        // the screenshot wipes open from the bottom, a beat after its card
+        if (shot) {
+          tl.fromTo(shot, { clipPath: 'inset(100% 0% 0% 0% round 14px)' }, {
+            clipPath: 'inset(0% 0% 0% 0% round 14px)', duration: 1.3, ease: 'expo.out',
+            clearProps: 'clipPath',
+          }, 0.1);
+        }
       });
     });
   });
@@ -447,6 +461,16 @@
     gsap.from(mark.children, {
       yPercent: 100, opacity: 0, stagger: 0.03, duration: 1, ease: 'expo.out',
       scrollTrigger: { trigger: '.footer', start: 'top 95%', once: true },
+    });
+    // Kinetic type: the wordmark gains weight as you reach the end of the page.
+    // Only the weight axis moves, so the width stays inside the viewport
+    // (a wider 'wdth' would push this nowrap line off screen).
+    gsap.fromTo(mark, {
+      fontVariationSettings: "'wdth' 75, 'opsz' 96, 'wght' 400",
+    }, {
+      fontVariationSettings: "'wdth' 75, 'opsz' 96, 'wght' 800",
+      ease: 'none',
+      scrollTrigger: { trigger: '.footer', start: 'top bottom', end: 'bottom bottom', scrub: 0.6 },
     });
   });
 
