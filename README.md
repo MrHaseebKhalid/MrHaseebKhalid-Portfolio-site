@@ -7,8 +7,12 @@ Personal site of **Muhammad Haseeb Khalid**, Generalist Builder & AI Orchestrato
 The page reads as a single night shift, 18:00 to 05:00 PKT, the hours Haseeb actually works.
 
 - Each section carries a time on the shift. The rail on the right (desktop) tracks scroll as a clock.
-- The sky starts at midnight blue and warms to dawn by Contact.
-- Two working colors carry meaning everywhere: **amber** is Haseeb (brief, check, decide), **periwinkle** is the agents (plan, build, run).
+- The black warms into an ember dawn by Contact.
+- Two working colors carry meaning everywhere: **ember** is Haseeb (brief, check, decide), **steel** is the agents (plan, build, run).
+
+## Brand palette: Black & Ember
+
+Taken from the LinkedIn banner: black, white and one orange. The full palette, with roles and how to reuse it on banners, posts and slides, is in [`docs/brand.md`](docs/brand.md). Every color is a CSS variable at the top of `style.css`, and the hero map reads the same variables.
 
 ## What moves
 
@@ -16,15 +20,17 @@ The page reads as a single night shift, 18:00 to 05:00 PKT, the hours Haseeb act
 | --- | --- |
 | First visit | A short "clocking in" intro, once per session (click or any key skips it) |
 | Hero | Old line gets struck through, new line rises word by word, stats count up |
-| Hero map | Canvas map: Haseeb in the middle, agents on a ring. The console's run sends briefs out (amber) and results back (periwinkle); agents also hand work to each other |
+| Hero map | Canvas map: Haseeb in the middle, agents on a ring. The console's run sends briefs out (ember) and results back (steel); agents also hand work to each other |
 | Ticker | Speed and lean follow scroll velocity |
 | About | The story lights up word by word as you read; the build pipeline wires itself step by step |
+| Section clocks | Times and labels decode from random glyphs as they scroll in |
 | Now | Panels deal in with depth, tilt and a pointer spotlight |
-| Work | Desktop: the project reel pins and scrolls sideways, screenshots drift in parallax. Phones: a vertical list |
+| Work | Desktop: the project reel pins and scrolls sideways, screenshots drift in parallax. Phones: a vertical list whose screenshots wipe open |
 | GitHub | Repo dates and the commit log refresh live from the GitHub API, with a saved copy as fallback |
 | Method | One rule in focus at a time, with a big outlined counter |
-| Contact | Dawn light, letters rise in, footer wordmark lifts around the pointer |
-| Everywhere | Custom cursor, magnetic buttons, sliding nav pill, hide-on-scroll navbar |
+| Contact | Dawn light, rising embers, letters rise in; the footer wordmark gains weight as you arrive and lifts around the pointer |
+| Cards | An ember beam runs around Now panels, repo cards and the case study on hover |
+| Everywhere | Ember scroll progress line, custom cursor, magnetic buttons, ghost buttons that fill from the pointer's side, nav labels that re-decode on hover, sliding nav pill, hide-on-scroll navbar |
 
 ## Safety nets
 
@@ -41,7 +47,9 @@ style.css           Design system and layout
 script.js           Core: nav, menu, shift rail, console, clock, GitHub feed, forms, lightbox
 js/orbit.js         Hero orchestration map (canvas)
 js/motion.js        GSAP + ScrollTrigger + SplitText choreography
-js/interaction.js   Cursor, magnetic buttons, spotlight, tilt
+js/interaction.js   Cursor, magnetic buttons, button fills, spotlight, tilt
+js/effects.js       Text decode, progress line, Contact embers
+docs/brand.md       Black & Ember palette and how to use it
 assets/             Portraits, app screenshots (WebP), OG image
 ```
 
