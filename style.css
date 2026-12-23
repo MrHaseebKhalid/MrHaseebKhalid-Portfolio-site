@@ -1757,6 +1757,7 @@ body {
 /* ---------- Work ---------- */
 
 .case {
+  position: relative; /* anchor for the hover border beam */
   display: grid;
   grid-template-columns: minmax(0, 1fr) minmax(0, 1.3fr);
   gap: clamp(28px, 5vw, 72px);
@@ -2752,4 +2753,59 @@ textarea.field {
   /* fade the sparks out toward the top edge so they never cut off hard */
   -webkit-mask-image: linear-gradient(to top, #000 55%, transparent);
   mask-image: linear-gradient(to top, #000 55%, transparent);
+}
+
+/* Border beam: on hover a short ember light runs around the edge of a card.
+   The ring is a conic gradient masked down to the 1px border, and the angle
+   is a registered property so the browser can animate it smoothly. */
+@property --beam {
+  syntax: '<angle>';
+  inherits: false;
+  initial-value: 0deg;
+}
+
+.panel::after,
+.repo::after,
+.case::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  padding: 1px; /* the visible width of the beam */
+  border-radius: inherit;
+  pointer-events: none;
+  background: conic-gradient(
+    from var(--beam),
+    transparent 0deg 300deg,
+    rgba(var(--ember-rgb), 0.15) 320deg,
+    var(--ember) 350deg,
+    var(--ember-2) 360deg
+  );
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
+  opacity: 0;
+  transition: opacity var(--t-med);
+}
+
+.panel:hover::after,
+.repo:hover::after,
+.repo:focus-visible::after,
+.case:hover::after {
+  opacity: 1;
+  animation: beam-run 2.4s linear infinite;
+}
+
+@keyframes beam-run {
+  to { --beam: 360deg; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  /* keep a visible change, just no travelling light */
+  .panel:hover::after,
+  .repo:hover::after,
+  .repo:focus-visible::after,
+  .case:hover::after {
+    animation: none;
+    background: rgba(var(--ember-rgb), 0.5);
+  }
 }
