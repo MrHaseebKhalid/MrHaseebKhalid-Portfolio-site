@@ -2487,6 +2487,7 @@ textarea.field {
 }
 
 .social-link {
+  position: relative;
   display: flex;
   align-items: center;
   gap: 14px;
@@ -2494,7 +2495,33 @@ textarea.field {
   border-bottom: 1px solid var(--line);
   color: var(--text-2);
   font-size: var(--step-1);
-  transition: color var(--t-fast), padding-left var(--t-med) var(--ease-out);
+  /* ember underline that draws across the row on hover (sits on the border) */
+  background: linear-gradient(var(--ember), var(--ember)) 0 100% / 0% 1px no-repeat;
+  transition:
+    color var(--t-fast),
+    padding-left var(--t-med) var(--ease-out),
+    background-size 0.5s var(--ease-out);
+}
+
+/* An arrow slides in at the end of the row, so each link says where it goes */
+.social-link::after {
+  content: '\2197'; /* north-east arrow: opens another site */
+  content: '\2197' / ''; /* same arrow, hidden from screen readers where supported */
+  margin-left: auto;
+  font-family: var(--font-mono);
+  opacity: 0;
+  transform: translate(-10px, 6px);
+  transition: opacity var(--t-med), transform var(--t-med) var(--ease-out);
+}
+
+.social-link:hover::after,
+.social-link:focus-visible::after {
+  opacity: 1;
+  transform: none;
+}
+
+.social-link:focus-visible {
+  background-size: 100% 1px;
 }
 
 .social-link svg {
@@ -2506,6 +2533,7 @@ textarea.field {
 .social-link:hover {
   color: var(--ember);
   padding-left: 10px;
+  background-size: 100% 1px;
 }
 
 @media (max-width: 880px) {
