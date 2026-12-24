@@ -1,6 +1,6 @@
 # mrhaseebkhalid.com — Portfolio Website
 
-Personal site of **Muhammad Haseeb Khalid**, Generalist Builder & AI Orchestrator and Tech Lead at Automexa. Plain HTML, CSS and JavaScript. No build step: GitHub Pages serves the repo as it is.
+Personal site of **Muhammad Haseeb Khalid**, Generalist Builder & AI Orchestrator. Plain HTML, CSS and JavaScript. No build step: GitHub Pages serves the repo as it is.
 
 ## The idea: one night shift
 
