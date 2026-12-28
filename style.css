@@ -57,7 +57,7 @@
   /* Space and shape */
   --container: 1200px;
   --gutter: clamp(20px, 4vw, 40px);
-  --section-y: clamp(80px, 9vw, 128px);
+  --section-y: clamp(60px, 7.5vw, 112px); /* top and bottom padding of every section */
   --nav-h: 72px;
   --r-1: 8px;
   --r-2: 14px;
