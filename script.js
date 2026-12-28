@@ -329,8 +329,14 @@
     }
 
     function refresh() {
-      load('repos/' + USER + '/' + SITE + '/commits?per_page=5').then(function (commits) {
-        if (!Array.isArray(commits) || !commits.length) return;
+      // Ask for a few extra so merge commits ("Merge pull request #…") can be
+      // dropped and the log still shows five real changes.
+      load('repos/' + USER + '/' + SITE + '/commits?per_page=15').then(function (commits) {
+        if (!Array.isArray(commits)) return;
+        commits = commits.filter(function (c) {
+          return !(c.parents && c.parents.length > 1) && !/^Merge /.test(c.commit.message);
+        }).slice(0, 5);
+        if (!commits.length) return;
         var frag = document.createDocumentFragment();
         commits.forEach(function (c, n) {
           var li = document.createElement('li');
