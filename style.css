@@ -1771,6 +1771,105 @@ body {
   }
 }
 
+/* ---------- Services ----------
+   Reuses the Now panels (spotlight, border beam); adds a numbered label and
+   a strip that explains how a project runs, with the main hire button. */
+
+.services__grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 18px;
+}
+
+.offer__n {
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  color: var(--ember);
+}
+
+.offer .panel__title {
+  font-size: var(--step-2);
+}
+
+.services__how {
+  display: grid;
+  grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.4fr);
+  gap: clamp(28px, 5vw, 72px);
+  align-items: start;
+  margin-top: clamp(28px, 4vw, 44px);
+  padding: clamp(26px, 3.4vw, 44px);
+  border: 1px solid rgba(var(--ember-rgb), 0.25);
+  border-radius: var(--r-3);
+  background:
+    radial-gradient(90% 120% at 0% 0%, rgba(var(--ember-rgb), 0.1), transparent 60%),
+    var(--ink-2);
+}
+
+.services__lead {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 18px;
+}
+
+.services__status {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-size: var(--step--1);
+  color: var(--text-2);
+}
+
+.services__title {
+  font-family: var(--font-display);
+  font-variation-settings: 'wdth' 82;
+  font-weight: 700;
+  font-size: var(--step-3);
+  line-height: 1.02;
+  letter-spacing: -0.02em;
+  text-wrap: balance;
+}
+
+.services__steps {
+  display: grid;
+  counter-reset: step;
+}
+
+.services__steps li {
+  position: relative;
+  padding: 16px 0 16px 48px;
+  border-top: 1px solid var(--line);
+  color: var(--text-2);
+  counter-increment: step;
+}
+
+.services__steps li:last-child {
+  border-bottom: 1px solid var(--line);
+}
+
+/* step number in the mono ember style of the section clocks */
+.services__steps li::before {
+  content: counter(step, decimal-leading-zero);
+  position: absolute;
+  left: 0;
+  top: 18px;
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  color: var(--ember);
+}
+
+.services__steps b {
+  color: var(--text);
+  font-weight: 600;
+}
+
+@media (max-width: 1000px) {
+  .services__grid,
+  .services__how {
+    grid-template-columns: 1fr;
+  }
+}
+
 /* ---------- Work ---------- */
 
 .case {

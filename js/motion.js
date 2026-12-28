@@ -295,6 +295,18 @@
     });
   });
 
+  /* ---------- Services: offers rise in, then the how-it-runs strip ---------- */
+  safe('services', function () {
+    gsap.from('.services .offer', {
+      y: 60, opacity: 0, stagger: 0.1, duration: 1, ease: 'expo.out',
+      scrollTrigger: { trigger: '.services__grid', start: 'top 85%', once: true },
+    });
+    gsap.from('.services__how', {
+      y: 40, opacity: 0, duration: 1, ease: 'expo.out',
+      scrollTrigger: { trigger: '.services__how', start: 'top 88%', once: true },
+    });
+  });
+
   /* ---------- Work: case study opens, reel goes sideways on desktop ---------- */
   safe('case', function () {
     gsap.fromTo('.case', { clipPath: 'inset(12% 12% 12% 12% round 24px)', opacity: 0.3 }, {
