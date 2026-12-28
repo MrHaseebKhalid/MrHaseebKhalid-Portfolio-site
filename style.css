@@ -1791,6 +1791,13 @@ body {
   font-size: var(--step-2);
 }
 
+/* Offers don't tilt like the Now panels, and a CSS transition on transform
+   fights GSAP's rise-in (each frame eases toward the last one), which can
+   leave the cards sitting low. Only transition the border here. */
+.panel.offer {
+  transition: border-color var(--t-med);
+}
+
 .services__how {
   display: grid;
   grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.4fr);
