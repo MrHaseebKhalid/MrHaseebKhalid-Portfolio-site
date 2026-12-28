@@ -448,7 +448,7 @@ body {
 }
 
 .section-sub {
-  margin-top: 22px;
+  margin-top: 28px; /* clears descenders of the title above */
   max-width: 58ch;
   color: var(--text-2);
   font-size: var(--step-1);
@@ -2758,10 +2758,12 @@ textarea.field {
   color: var(--text-3);
 }
 
-/* SplitText line masks clip descenders; give them room */
+/* SplitText line masks clip descenders (g, p, y) at the display font's
+   tight 0.98 line-height; 0.14em still cut them, 0.24em clears them. The
+   negative margin cancels the padding so line spacing doesn't change. */
 .ln-mask {
-  padding-bottom: 0.14em;
-  margin-bottom: -0.14em;
+  padding-bottom: 0.24em;
+  margin-bottom: -0.24em;
 }
 
 /* ---------- Motion setup ----------
