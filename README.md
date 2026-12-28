@@ -6,7 +6,7 @@ Personal site of **Muhammad Haseeb Khalid**, Generalist Builder & AI Orchestrato
 
 The page reads as a single night shift, 18:00 to 05:00 PKT, the hours Haseeb actually works.
 
-- Each section carries a time on the shift. The rail on the right (desktop) tracks scroll as a clock.
+- Each section carries a time on the shift. The rail on the right (wide screens, 1380px and up) tracks scroll as a clock and hides while the project reel is pinned.
 - The black warms into an ember dawn by Contact.
 - Two working colors carry meaning everywhere: **ember** is Haseeb (brief, check, decide), **steel** is the agents (plan, build, run).
 
@@ -25,8 +25,9 @@ Taken from the LinkedIn banner: black, white and one orange. The full palette, w
 | About | The story lights up word by word as you read; the build pipeline wires itself step by step |
 | Section clocks | Times and labels decode from random glyphs as they scroll in |
 | Now | Panels deal in with depth, tilt and a pointer spotlight |
+| Services | Three offers rise in, then the how-a-project-runs strip with the Start a project button. Each offer's link pre-picks the project type in the contact form |
 | Work | Desktop: the project reel pins and scrolls sideways, screenshots drift in parallax and tilt toward the pointer with an ember glare. Phones: a vertical list whose screenshots wipe open |
-| GitHub | Repo dates and the commit log refresh live from the GitHub API, with a saved copy as fallback |
+| GitHub | Repo dates and the commit log refresh live from the GitHub API (merge commits skipped), with a saved copy as fallback |
 | Method | One rule in focus at a time, with a big outlined counter |
 | Contact | Dawn light, rising embers, letters rise in while an ember bar draws under the title; social links draw an underline and arrow; the footer wordmark gains weight as you arrive and lifts around the pointer, and Back to top shows scroll progress as a ring |
 | Cards | An ember beam runs around Now panels, repo cards and the case study on hover |
