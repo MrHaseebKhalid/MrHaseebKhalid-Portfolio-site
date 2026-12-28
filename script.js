@@ -297,6 +297,18 @@
   /* ---------- GitHub: refresh repo dates and commits ----------
      The HTML ships with a saved copy. If GitHub is slow, blocked or rate
      limited (60 requests an hour per visitor), that copy stays. */
+  /* ---------- Services links pre-pick the project type in the form ---------- */
+  safe('need', function () {
+    document.querySelectorAll('a[data-need]').forEach(function (link) {
+      link.addEventListener('click', function () {
+        var want = link.getAttribute('data-need');
+        if (!want) return; // "Start a project" leaves the choice to the visitor
+        var radio = document.querySelector('.need input[value="' + want + '"]');
+        if (radio) radio.checked = true;
+      });
+    });
+  });
+
   safe('github', function () {
     var list = document.getElementById('gh-commits');
     var status = document.getElementById('gh-status');

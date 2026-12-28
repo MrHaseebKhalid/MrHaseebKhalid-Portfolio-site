@@ -2515,6 +2515,63 @@ body {
   background: rgba(var(--void-rgb), 0.85);
 }
 
+/* Project-type chips in the contact form: real radio buttons, drawn as pills */
+.need {
+  border: 0;
+  padding: 0;
+  margin: 0;
+  min-width: 0;
+}
+
+.need__opt {
+  color: var(--text-3);
+}
+
+.need__options {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.need__chip {
+  position: relative;
+  cursor: pointer;
+}
+
+/* keep the input focusable and readable by screen readers, just not visible */
+.need__chip input {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  margin: 0;
+  cursor: pointer;
+}
+
+.need__chip span {
+  display: inline-block;
+  padding: 8px 14px;
+  border: 1px solid var(--line-2);
+  border-radius: var(--r-pill);
+  font-size: 0.9rem;
+  color: var(--text-2);
+  transition: color var(--t-fast), border-color var(--t-fast), background-color var(--t-fast);
+}
+
+.need__chip:hover span {
+  border-color: rgba(var(--line-rgb), 0.38);
+  color: var(--text);
+}
+
+.need__chip input:checked + span {
+  color: var(--ember);
+  border-color: var(--ember);
+  background: rgba(var(--ember-rgb), 0.08);
+}
+
+.need__chip input:focus-visible + span {
+  box-shadow: 0 0 0 4px var(--ember-glow);
+}
+
 textarea.field {
   resize: vertical;
   min-height: 140px;
