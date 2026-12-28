@@ -30,8 +30,11 @@
     if (opts.lockWidth) el.style.width = el.getBoundingClientRect().width + 'px';
     var pool = /^[\d:]+$/.test(final) ? DIGITS : GLYPHS;
 
-    function frame(now) {
-      var p = Math.min(1, (now - start) / duration);
+    // Read the clock ourselves instead of trusting the rAF timestamp: some
+    // browsers (and headless ones) hand rAF a frame time that lags
+    // performance.now(), which could leave the label scrambled.
+    function frame() {
+      var p = Math.min(1, (performance.now() - start) / duration);
       var out = '';
       for (var i = 0; i < final.length; i++) {
         var ch = final[i];
@@ -49,6 +52,16 @@
       }
     }
     el._decodeRaf = requestAnimationFrame(frame);
+
+    // Safety net: if frames stall (background tab, throttled renderer), still
+    // land on the real text shortly after the animation should have ended.
+    clearTimeout(el._decodeDone);
+    el._decodeDone = setTimeout(function () {
+      if (el._decodeRaf) cancelAnimationFrame(el._decodeRaf);
+      el._decodeRaf = null;
+      el.textContent = final;
+      if (opts.lockWidth) el.style.width = '';
+    }, duration + 150);
   }
 
   function textNodesOf(el) {
