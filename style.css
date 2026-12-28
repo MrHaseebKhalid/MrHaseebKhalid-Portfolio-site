@@ -1712,8 +1712,8 @@ body {
 .panel__flow {
   display: flex;
   align-items: center;
-  gap: 8px;
-  flex-wrap: wrap;
+  gap: 6px;
+  flex-wrap: nowrap; /* one row: lead to booked reads as a single pipeline */
   margin-top: 18px;
   padding-top: 22px;
   border-top: 1px dashed var(--line-2);
@@ -1723,6 +1723,8 @@ body {
 }
 
 .panel__flow span {
+  flex: none;
+  white-space: nowrap;
   padding: 4px 9px;
   border: 1px solid var(--line-2);
   border-radius: var(--r-1);
@@ -1734,9 +1736,18 @@ body {
 .panel__flow span:nth-of-type(4) { animation-delay: 3s; }
 
 .panel__flow i {
-  width: 22px;
+  /* connectors stretch or shrink to fill the row instead of wrapping it */
+  flex: 1 1 22px;
+  min-width: 8px;
+  max-width: 40px;
   height: 1px;
   background: var(--line-2);
+}
+
+@media (max-width: 380px) {
+  .panel__flow {
+    flex-wrap: wrap;
+  }
 }
 
 @keyframes flow-step {
